@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CloudStage } from "./cloud-stage";
 
 type Panel = "Product" | "Technology" | "Benchmarks" | "Docs" | "Enter the swarm" | "Menu";
@@ -29,19 +29,19 @@ const information: Record<Exclude<Panel, "Menu">, { title: string; description: 
   },
 };
 
-function Icon({ name, children }: { name: string; children?: ReactNode }) {
-  const paths: Record<string, ReactNode> = {
-    arrow: <path d="M3 12h17m-7-7 7 7-7 7" />,
-    laptop: <path d="M4 19V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12M2 19h20" />,
-    layers: <path d="m12 2 10 5-10 5L2 7l10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5" />,
-    menu: <path d="M4 8h16M4 16h16" />,
-    close: <path d="m6 6 12 12M18 6 6 18" />,
-  };
+const iconPaths = {
+  arrow: "M3 12h17m-7-7 7 7-7 7",
+  laptop: "M4 19V7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12M2 19h20",
+  layers: "m12 2 10 5-10 5L2 7l10-5Zm-10 10 10 5 10-5M2 17l10 5 10-5",
+  menu: "M4 8h16M4 16h16",
+  close: "m6 6 12 12M18 6 6 18",
+};
 
+function Icon({ name }: { name: keyof typeof iconPaths }) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3"
       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      {children ?? paths[name]}
+      <path d={iconPaths[name]} />
     </svg>
   );
 }
@@ -103,7 +103,7 @@ export function Hero() {
           </div>
         </header>
 
-        <main className="hero__main" id="main-content">
+        <main className="hero__main" id="main-content" tabIndex={-1}>
           <div className="hero__copy">
             <p className="eyebrow intro">Distributed computing platform</p>
             <h1 className="headline intro">
