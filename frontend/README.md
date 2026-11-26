@@ -15,9 +15,9 @@ Open [the local preview](http://127.0.0.1:3000). Use `npm run check` to generate
 
 ## Rendering and visual system
 
-The server prerenders the hero and the responsive picture. The browser decodes the artwork before asynchronously loading Three.js. Three draw calls render the cloud surface, point field, and selected network connections. A shared flow field moves the textured cloud mesh along with the points and lines. Slow ambient motion and a bounded, eased lift over the cloud preserve the silhouette. The pointer response fades at its last position on exit. A luminance mask guides seeded point placement for each responsive shot. When the picture source or theme changes, the browser rebuilds the mask and texture together. The HTML picture supplies the fallback and native HTML keeps the controls accessible.
+The server prerenders the hero artwork. A transparent Canvas 2D layer follows hand-placed routes through the desktop and mobile folds. One stream arrives at a junction and splits into two branches. A quieter foreground stream follows after a pause. The picture stays fixed while the signals travel on the overlay.
 
-Desktop starts with 16,000 points, and compact layouts start with 7,000. Persistent slow frames reduce draw count and pixel ratio, with a lower frame-rate cap if needed. The renderer pauses for hidden or out-of-view stages and frees its buffers and listeners on teardown. Reduced motion skips WebGL initialization. If a context is unavailable or lost, the artwork remains visible. This phase uses no bloom or other post-processing pass.
+The overlay caps pixel density and backing area and pauses for hidden or out-of-view stages. The pause button freezes the overlay at its current position. Reduced motion skips animation initialization and leaves the picture visible.
 
 Color, typography, layout gutters, and interaction timing are CSS tokens in `app/globals.css`. Cormorant Garamond, Bodoni Moda, and DM Sans are self-hosted through the locked Fontsource packages, which include their SIL Open Font License files. The mark and icon paths are separate from the generated raster artwork.
 
@@ -25,12 +25,12 @@ Color, typography, layout gutters, and interaction timing are CSS tokens in `app
 
 | Asset | Use |
 | --- | --- |
-| `public/images/swarm-cloud.webp` | Desktop atmospheric layer, live particle density source, and WebGL fallback. 1586 × 992, 218,368 bytes. |
+| `public/images/swarm-cloud.webp` | Desktop cloud artwork and route reference. 1586 × 992, 218,368 bytes. |
 | `public/images/swarm-cloud-small.webp` | Smaller version of the desktop art for the intermediate breakpoint. 1024 × 640, 87,436 bytes. |
 | `public/images/swarm-cloud-mobile.webp` | Dedicated uncropped mobile cloud study. 1100 × 880, 112,360 bytes. |
 | `public/images/swarm-devices.webp` | Generated studio artwork for the introduction to browser workers. 1200 × 800, 34,312 bytes. |
 | `public/images/swarm-fractal.webp` | Generated illustrative workload result, shown tile by tile and reused in the closing scene. 740 × 740, 192,578 bytes. |
-| `public/images/swarm-cloud-light.webp` | Daylight desktop artwork and source for the light-mode WebGL density field. 1585 × 992, 251,492 bytes. |
+| `public/images/swarm-cloud-light.webp` | Daylight desktop cloud artwork and route reference. 1585 × 992, 251,492 bytes. |
 | `public/images/swarm-cloud-light-mobile.webp` | Daylight mobile artwork with the full silhouette in frame. 1100 × 880, 129,384 bytes. |
 | `public/images/swarm-devices-light.webp` | Daylight edition of the device studio photograph. 1200 × 800, 36,978 bytes. |
 | `public/swarm-mark.svg` | Scalable particle mark for the wordmark and favicon. |
@@ -47,8 +47,7 @@ The mobile asset was generated separately using the desktop artwork as the visua
 
 | Before | After | Why |
 | --- | --- | --- |
-| Static atmospheric prototype | Luminance-guided WebGL points, a sparse live connection layer, and pointer-driven deformation | Preserves the approved folds while adding visible depth motion. |
-| The detailed folds stayed fixed under the moving points | A textured mesh carries the artwork through the same flow field as the points | Makes the main silhouette move with the cursor and ambient motion. |
+| The cloud bent when the cursor moved | Timed signals carry moving points and trails through a stationary cloud | Gives the eye a path to follow and preserves the approved silhouette. |
 | Bodoni's sharper hairlines dominated the headline | A lighter Cormorant Garamond display setting with recalibrated tracking and leading | Brings the curves and proportions closer to the approved lettering. |
 | The mobile crop cut through the cloud and squeezed its metrics | A separate full-silhouette mobile image, in-flow artwork position, and balanced metric labels | Gives the cloud its own room without competing with the CTA or text. |
 | The tablet ridge competed with the headline | Shifted the artwork right and extended the text scrim | Preserves the contrast of the serif at intermediate widths. |

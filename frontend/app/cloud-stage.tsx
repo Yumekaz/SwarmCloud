@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { mountCloudTraffic } from "./cloud-traffic";
 import { useTheme } from "./theme";
 
 export function CloudStage() {
@@ -8,63 +9,62 @@ export function CloudStage() {
   const light = theme === "light";
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const art = useRef<HTMLImageElement>(null);
+  const animation = useRef<ReturnType<typeof mountCloudTraffic>>(undefined);
+  const pausePreference = useRef(false);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
     const element = stage.current;
     const surface = canvas.current;
-    const poster = art.current;
-    if (!element || !surface || !poster) return;
+    if (!element || !surface) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let revision = 0;
-    let requestedSource = "";
-    let unmount: (() => void) | undefined;
-
-    const refresh = async () => {
-      const version = ++revision;
-      unmount?.();
-      unmount = undefined;
-      element.dataset.rendererState = motion.matches ? "reduced-motion" : "loading";
-      if (motion.matches) return;
-      try {
-        requestedSource = poster.currentSrc;
-        await poster.decode();
-        const { mountSwarm } = await import("./swarm-renderer");
-        if (version !== revision) return;
-        requestedSource = poster.currentSrc;
-        unmount = mountSwarm(element, surface, poster, light);
-      } catch {
-        if (version === revision) element.dataset.rendererState = "fallback";
+    const refresh = () => {
+      animation.current?.dispose();
+      animation.current = undefined;
+      if (motion.matches) {
+        element.dataset.rendererState = "reduced-motion";
+        return;
       }
+      animation.current = mountCloudTraffic(element, surface, light);
+      animation.current?.pause(pausePreference.current);
+      element.dataset.rendererState = animation.current ? "live" : "fallback";
     };
 
-    const onArtLoad = () => {
-      if (!motion.matches && poster.currentSrc !== requestedSource) void refresh();
-    };
-
-    void refresh();
+    refresh();
     motion.addEventListener("change", refresh);
-    poster.addEventListener("load", onArtLoad);
     return () => {
-      revision++;
       motion.removeEventListener("change", refresh);
-      poster.removeEventListener("load", onArtLoad);
-      unmount?.();
+      animation.current?.dispose();
+      animation.current = undefined;
     };
   }, [light]);
 
+  function toggleMotion() {
+    pausePreference.current = !pausePreference.current;
+    animation.current?.pause(pausePreference.current);
+    setPaused(pausePreference.current);
+  }
+
   return (
-    <div className="hero__visual" aria-hidden="true">
-      <div className="hero__stage" data-art-theme={theme} ref={stage}>
-        <picture className="hero__plate">
-          <source media="(max-width: 600px)" srcSet={light ? "/images/swarm-cloud-light-mobile.webp" : "/images/swarm-cloud-mobile.webp"} />
-          {!light && <source media="(max-width: 700px)" srcSet="/images/swarm-cloud-small.webp" />}
-          <img ref={art} src={light ? "/images/swarm-cloud-light.webp" : "/images/swarm-cloud.webp"}
-            alt="" width={1586} height={992} fetchPriority="high" />
-        </picture>
-        <canvas ref={canvas} className="hero__canvas" />
+    <>
+      <div className="hero__visual" aria-hidden="true">
+        <div className="hero__stage" data-art-theme={theme} ref={stage}>
+          <picture className="hero__plate">
+            <source media="(max-width: 600px)" srcSet={light ? "/images/swarm-cloud-light-mobile.webp" : "/images/swarm-cloud-mobile.webp"} />
+            {!light && <source media="(max-width: 700px)" srcSet="/images/swarm-cloud-small.webp" />}
+            <img src={light ? "/images/swarm-cloud-light.webp" : "/images/swarm-cloud.webp"}
+              alt="" width={1586} height={992} fetchPriority="high" />
+          </picture>
+          <canvas ref={canvas} className="hero__canvas" />
+        </div>
       </div>
-    </div>
+      <button className="hero__motion" type="button" onClick={toggleMotion}
+        aria-label={paused ? "Play cloud animation" : "Pause cloud animation"}>
+        <svg viewBox="0 0 20 20" fill={paused ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" aria-hidden="true">
+          <path d={paused ? "M7 5l8 5-8 5z" : "M7 5v10m6-10v10"} />
+        </svg>
+      </button>
+    </>
   );
 }

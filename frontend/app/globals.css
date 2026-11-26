@@ -109,6 +109,25 @@ button, a { -webkit-tap-highlight-color: transparent; }
   opacity: 1;
   transition: opacity .75s var(--ease-out);
 }
+.hero__motion {
+  display: none;
+  position: absolute;
+  inset: auto var(--gutter) clamp(1rem, 3.05svh, 2.25rem) auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  color: var(--soft-ivory);
+  background: rgb(var(--page-rgb) / .64);
+  transition: color var(--quick) var(--ease-out), border-color var(--quick) var(--ease-out);
+}
+.hero__visual:has([data-renderer-state="live"]) + .hero__motion { display: grid; }
+.hero__motion svg { width: 1.1rem; }
+.hero__motion:hover { color: var(--cyan); border-color: var(--cyan); }
+@media (prefers-reduced-motion: reduce) {
+  .hero__visual:has([data-renderer-state="live"]) + .hero__motion { display: none; }
+}
 
 .hero__visual::after {
   content: "";

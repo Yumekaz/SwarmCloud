@@ -79,8 +79,6 @@ export function Hero() {
     <>
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="hero" id="top">
-        <CloudStage />
-
         <header className="masthead">
           <a className="wordmark intro" href="#top" aria-label="SwarmCloud home">
             <img src="/swarm-mark.svg" alt="" width="40" height="40" />
@@ -143,6 +141,7 @@ export function Hero() {
         <div className="hero__scroll intro">
           <a href="#product" aria-label="Scroll to the product story">Scroll</a>
         </div>
+        <CloudStage />
       </div>
 
       <dialog className="information" ref={dialog} onClose={restoreFocus} aria-labelledby="panel-title">
