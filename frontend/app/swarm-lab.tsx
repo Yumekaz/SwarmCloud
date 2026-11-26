@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { NetworkLink } from "./arrival";
 import { TopologyLinks } from "./topology-links";
 import {
   devices, disconnectDesktop, readySimulation, startSimulation, stepSimulation,
@@ -44,7 +45,10 @@ export function SwarmLab() {
       <header className="lab-intro">
         <p className="story-label">Swarm simulator</p>
         <h2 className="story-title" id="lab-title">Run it yourself.</h2>
-        <p className="story-copy">Add a phone, run the workload, or disconnect a worker and watch the remaining browsers finish the image.</p>
+        <div className="lab-intro__summary">
+          <p className="story-copy">Add a phone, run the workload, or disconnect a worker and watch the others finish the image.</p>
+          <NetworkLink className="story-link" href="/workspace">Explore the workspace</NetworkLink>
+        </div>
       </header>
 
       <figure className="lab-frame" ref={frame} data-moving={moving}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { NetworkLink } from "./arrival";
 import { clamp, tileChapters, tileGeometry, tilePose, type Curve } from "./tile-choreography";
 
 function line(context: CanvasRenderingContext2D, [a, b, c, d]: Curve, end = 1) {
@@ -199,7 +200,7 @@ export function TileJourney() {
             <p className="tile-film__chapter">{step.label}</p>
             <h2>{step.title}</h2>
             <p>{step.description}</p>
-            {chapter === 5 && <a className="story-link" href="#swarm-lab">Try the simulator <span aria-hidden="true">↘</span></a>}
+            {chapter === 5 && <NetworkLink className="story-link" href="/workspace">Run it in the workspace</NetworkLink>}
           </div>
           <div className="tile-film__stage" ref={stage} aria-hidden="true" data-assembled="false" data-offline="false">
             <canvas ref={canvas} className="tile-film__routes" />

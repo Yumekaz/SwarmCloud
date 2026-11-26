@@ -125,6 +125,7 @@
 }
 .lab-intro .story-label { grid-column: 1 / -1; }
 .lab-intro .story-copy { max-width: 33ch; margin-bottom: .18rem; }
+.lab-intro__summary .story-link { margin-top: .7rem; }
 .lab-frame {
   min-width: 0;
   margin: clamp(1.7rem, 4vw, 3.4rem) 0 0;
