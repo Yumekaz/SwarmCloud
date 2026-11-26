@@ -8,7 +8,7 @@ type Panel = "Benchmarks" | "Docs" | "Menu";
 
 const navigation = [
   { label: "Product", to: "#product" },
-  { label: "Technology", to: "#swarm-lab" },
+  { label: "Technology", to: "#tile-journey" },
   { label: "Benchmarks", panel: "Benchmarks" },
   { label: "Docs", panel: "Docs" },
 ] as const;

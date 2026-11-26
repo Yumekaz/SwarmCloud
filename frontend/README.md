@@ -1,6 +1,6 @@
 # SwarmCloud frontend
 
-The landing page combines the Phase 1A hero with the Phase 1B product story. The hero metrics show unavailable values and a Preview label. Its primary action leads to the browser-local swarm simulation.
+The landing page combines the Phase 1A hero with the Phase 1B product story. The hero metrics show unavailable values and a Preview label. Its primary action leads to the browser-local swarm simulation. The Technology link opens the scroll-controlled journey of tile 06.
 
 ## Run locally
 
@@ -58,9 +58,9 @@ The visual review used the supplied concept for the layout, Lusion’s full-view
 
 ## Phase 1B story and demonstration
 
-The product introduction leads into four chapters covering joining, partitioning, assembling results, and recovery. A pinned diagram tracks the chapter at the reading line. The chapter controls let the reader jump directly to any step. The closing section explains when sharing compute can help and acknowledges data-transfer overhead.
+The product introduction leads into a scroll-controlled animation that follows tile 06 through split, dispatch, disconnect, reassignment, return, and assembly. The same tile and image grid remain in the scene throughout, and the grid expands to show the final result. Chapter controls provide direct access to each scene. With reduced motion enabled or on a short mobile viewport, those controls switch between still states without extending the scroll area.
 
-The simulation uses deterministic local state, synthetic worker durations, and fixed illustrative artwork. It assigns at most one active tile to a worker. Disconnecting the desktop returns its unfinished tile to the queue and leaves completed tiles intact. The simulation pauses outside the viewport or in a hidden tab. Its visible Simulation label persists throughout the run.
+The separate hands-on simulator uses deterministic local state, synthetic worker durations, and the same illustrative artwork. It assigns at most one active tile to a worker. Disconnecting the desktop returns its unfinished tile to the queue and leaves completed tiles intact. The simulation pauses outside the viewport or in a hidden tab. Both experiences carry a visible Simulation label.
 
 The story uses the browser’s CSS view timelines for editorial reveals. The topology renderer uses three cubic Bézier curves, with packets positioned on those same curves. Disconnected routes use a subdued dashed stroke. Reduced motion keeps the chapters and recovery controls usable with static routes. The story reuses the Phase 1A typography and motion tokens across both themes. [Chrome guidance on scroll-driven animations](https://developer.chrome.com/docs/css-ui/scroll-driven-animations)
 

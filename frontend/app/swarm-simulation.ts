@@ -5,7 +5,6 @@ export const devices = [
 ] as const;
 
 export type Device = (typeof devices)[number]["id"];
-export type Chapter = "join" | "split" | "combine" | "recover";
 type Tile = { state: "queued" | "running" | "done"; device?: Device; ticks?: number };
 
 export type Simulation = {
@@ -82,16 +81,10 @@ export function stepSimulation(sim: Simulation): Simulation {
   return { ...sim, tiles: assigned, notice, dropIn: sim.dropIn === null ? null : sim.dropIn - 1 };
 }
 
-export function chapterPreview(chapter: Chapter, phone: boolean): Simulation {
-  if (chapter === "join" || chapter === "split") return {
-    ...startSimulation(chapter === "split" || phone, false),
+export function readySimulation(phone: boolean): Simulation {
+  return {
+    ...startSimulation(phone, false),
     tiles: queued(),
-    notice: chapter === "join"
-      ? phone ? "Phone joined the private swarm." : "Laptop and desktop are ready. The phone is waiting to join."
-      : "The workload is divided into nine independent tiles.",
+    notice: phone ? "Phone joined the private swarm." : "Laptop and desktop are ready. The phone is waiting to join.",
   };
-  let sample = startSimulation(true, false);
-  for (let i = 0; i < 4; i++) sample = stepSimulation(sample);
-  if (chapter === "combine") return { ...sample, notice: "Completed tiles are returning to the coordinator." };
-  return disconnectDesktop(sample);
 }
