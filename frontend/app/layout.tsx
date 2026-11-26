@@ -1,0 +1,23 @@
+import type { Metadata, Viewport } from "next";
+import "@fontsource-variable/bodoni-moda";
+import "@fontsource-variable/bodoni-moda/wght-italic.css";
+import "@fontsource-variable/dm-sans";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "SwarmCloud — Compute without boundaries",
+  description: "Turn idle devices into collective computing power.",
+  icons: { icon: "/swarm-mark.svg" },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#06090b",
+};
+
+export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}
