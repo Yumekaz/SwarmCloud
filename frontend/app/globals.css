@@ -63,7 +63,14 @@ body {
   touch-action: none;
   contain: strict;
 }
-.arrival-overlay[data-lite] { --pass-in: 285ms; --pass-out: 220ms; }
+.arrival-overlay[data-lite] {
+  --pass-in: 285ms;
+  --pass-out: 220ms;
+  inset: 0 auto auto 0;
+  contain: none;
+  overflow: visible;
+  pointer-events: none;
+}
 .arrival-overlay[data-history] { --pass-out: 220ms; }
 .arrival-overlay[data-phase="bridge"] { background: var(--obsidian); }
 .arrival-traces, .arrival-packet {
