@@ -8,6 +8,19 @@ const rhythm = [
 ];
 const cycle = 13.4;
 const clamp = (value: number) => Math.max(0, Math.min(1, value));
+type Route = ReturnType<typeof cloudRoutes>[number];
+
+function pointOnRoute(route: Route, t: number, offset: number) {
+  const position = t * 128;
+  const index = Math.min(127, Math.floor(position));
+  const a = route[index];
+  const b = route[index + 1];
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const length = Math.hypot(dx, dy) || 1;
+  const mix = position - index;
+  return { x: a.x + dx * mix - dy * offset / length, y: a.y + dy * mix + dx * offset / length };
+}
 
 export function mountCloudTraffic(stage: HTMLElement, canvas: HTMLCanvasElement, light: boolean) {
   const ctx = canvas.getContext("2d");
@@ -23,6 +36,7 @@ export function mountCloudTraffic(stage: HTMLElement, canvas: HTMLCanvasElement,
   let size = 1;
   const core = light ? "#075474" : "#e9ffff";
   const signal = light ? "#08638b" : "#3be9ff";
+  const dust = light ? "#396f86" : "#9ad8ef";
   const halo = document.createElement("canvas");
   halo.width = halo.height = 40;
   const haloCtx = halo.getContext("2d");
@@ -35,15 +49,40 @@ export function mountCloudTraffic(stage: HTMLElement, canvas: HTMLCanvasElement,
     haloCtx.fillRect(0, 0, 40, 40);
   }
 
+  function drift() {
+    if (!ctx) return;
+    ctx.fillStyle = dust;
+    routes.forEach((route, lane) => {
+      const near = lane === 3;
+      const count = near ? 24 : 13;
+      for (let i = 0; i < count; i++) {
+        // Stable phases keep specks in motion between the larger signals.
+        const seed = i * 2.39996 + lane * 1.62;
+        const phase = (i * .618034 + lane * .217) % 1;
+        const time = elapsed / cycle;
+        const t = (phase + time * (near ? .78 : 1)) % 1;
+        const spread = near ? 26 : 15;
+        const offset = (Math.sin(seed) * spread + Math.sin(t * 10 + seed) * 3) * size;
+        const { x, y } = pointOnRoute(route, t, offset);
+        const fade = clamp(t * 9) * clamp((1 - t) * 9) * (near ? .36 : .27);
+        ctx.globalAlpha = fade * (.68 + Math.cos(seed) * .32);
+        ctx.beginPath();
+        ctx.arc(x, y, (.58 + (i % 4) * .23) * size, 0, 2 * Math.PI);
+        ctx.fill();
+      }
+    });
+  }
+
   function draw() {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
+    drift();
 
     rhythm.forEach(({ start, duration }, index) => {
       const route = routes[index];
-      const age = elapsed - start;
+      const age = elapsed % cycle - start;
       if (!route || age < 0 || age > duration + .72) return;
       const progress = age / duration;
       const strength = index === 3 ? .62 : 1;
@@ -64,23 +103,18 @@ export function mountCloudTraffic(stage: HTMLElement, canvas: HTMLCanvasElement,
         ctx.stroke();
       }
 
-      for (let i = 0; i < 18; i++) {
-        const t = progress - i * .009;
+      for (let i = 0; i < 30; i++) {
+        const t = progress - i * .0065;
         if (t < 0 || t > 1) continue;
-        const position = t * 128;
-        const a = route[Math.floor(position)];
-        const b = route[Math.min(128, Math.floor(position) + 1)];
-        const mix = position % 1;
         const radius = (i === 0 ? 2.9 : .8 + (i % 3) * .27) * size;
-        const flick = i === 0 ? 0 : Math.sin(i * 2.4 + age * 4) * i * .16 * size;
-        const x = a.x + (b.x - a.x) * mix + flick;
-        const y = a.y + (b.y - a.y) * mix - flick;
+        const spread = Math.sin(i * 2.4 + age * 3) * i * .27 * size;
+        const { x, y } = pointOnRoute(route, t, spread);
         if (i === 0) {
           const glow = 12 * size;
           ctx.globalAlpha = .85 * strength;
           ctx.drawImage(halo, x - glow, y - glow, glow * 2, glow * 2);
         }
-        ctx.globalAlpha = clamp(1 - i * .041) * strength;
+        ctx.globalAlpha = (1 - i * .026) * strength;
         ctx.fillStyle = i === 0 ? core : signal;
         ctx.beginPath();
         ctx.arc(x, y, radius, 0, 2 * Math.PI);
@@ -102,7 +136,7 @@ export function mountCloudTraffic(stage: HTMLElement, canvas: HTMLCanvasElement,
   }
 
   function tick(now: number) {
-    elapsed = (elapsed + Math.min(.045, (now - (previous ?? now)) / 1000)) % cycle;
+    elapsed += Math.min(.045, (now - (previous ?? now)) / 1000);
     previous = now;
     draw();
     frame = requestAnimationFrame(tick);

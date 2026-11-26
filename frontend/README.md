@@ -15,7 +15,7 @@ Open [the local preview](http://127.0.0.1:3000). Use `npm run check` to generate
 
 ## Rendering and visual system
 
-The server prerenders the hero artwork. A transparent Canvas 2D layer follows hand-placed routes through the desktop and mobile folds. One stream arrives at a junction and splits into two branches. A quieter foreground stream follows after a pause. The picture stays fixed while the signals travel on the overlay.
+The server prerenders the hero artwork. A transparent Canvas 2D layer follows hand-placed routes through the desktop and mobile folds. One stream arrives at a junction and splits into two branches. A quieter foreground stream follows after a pause, with smaller particles drifting along the folds between the larger signals. The picture stays fixed while the signals travel on the overlay.
 
 The overlay caps pixel density and backing area and pauses for hidden or out-of-view stages. The pause button freezes the overlay at its current position. Reduced motion skips animation initialization and leaves the picture visible.
 
