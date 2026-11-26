@@ -23,7 +23,7 @@ export function ThemeToggle() {
   const light = theme === "light";
 
   useEffect(() => {
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#f2f7f7" : "#06090b");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content", light ? "#dfe6e9" : "#06090b");
   }, [light]);
 
   function toggle() {

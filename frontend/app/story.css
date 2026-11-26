@@ -22,23 +22,27 @@
 }
 
 :root[data-theme="light"] .product-story {
-  --lab-shell: #fbfdfd;
-  --lab-stage: #eaf2f2;
-  --lab-surface: #f9fcfc;
-  --lab-broker-surface: #f3fbfa;
-  --lab-border: #adbec1;
-  --lab-grid: rgb(26 93 99 / .15);
-  --lab-highlight: #005e67;
-  --lab-active-plate: #d8efed;
-  --lab-active-border: #588e91;
+  --lab-shell: #e9eff1;
+  --lab-stage: #d8e3e8;
+  --lab-surface: #e6edf0;
+  --lab-broker-surface: #e1eaef;
+  --lab-border: #9eafb8;
+  --lab-grid: rgb(41 87 106 / .16);
+  --lab-highlight: #16556d;
+  --lab-active-plate: #cbdfe7;
+  --lab-active-border: #638c9d;
   --lab-retry: #875509;
-  --route-idle: #477b84;
-  --route-active: #007681;
-  --route-offline: #849ba0;
+  --route-idle: #4e869a;
+  --route-active: #146681;
+  --route-offline: #718994;
 }
 
 :root[data-theme="light"] .wordmark img,
-:root[data-theme="light"] .lab-broker img { filter: brightness(.49) saturate(1.18); }
+:root[data-theme="light"] .lab-broker img { filter: brightness(.49) saturate(.76); }
+
+:root[data-theme="light"] :is(.story-opening__art, .story-finale__art) img {
+  filter: saturate(.68) brightness(.96);
+}
 .story-title {
   margin: 0;
   font: 340 clamp(3.3rem, 6.1vw, 7.25rem) / .85 var(--display-serif);

@@ -22,18 +22,18 @@
 
 :root[data-theme="light"] {
   color-scheme: light;
-  --obsidian: #f2f7f7;
-  --page-rgb: 242 247 247;
-  --graphite: #e7eeee;
-  --cyan: #006e79;
-  --ivory: #102a31;
-  --soft-ivory: #304b53;
-  --muted: #506a72;
-  --hairline: rgb(20 58 66 / 25%);
-  --on-accent: #fff;
-  --accent-hover: #005761;
-  --dialog: #f8fbfb;
-  --backdrop: rgb(22 53 62 / 38%);
+  --obsidian: #dfe6e9;
+  --page-rgb: 223 230 233;
+  --graphite: #d5dfe4;
+  --cyan: #146681;
+  --ivory: #172d3a;
+  --soft-ivory: #344e60;
+  --muted: #496473;
+  --hairline: rgb(23 45 58 / 26%);
+  --on-accent: #f0f5f7;
+  --accent-hover: #104e64;
+  --dialog: #e9eff1;
+  --backdrop: rgb(23 45 58 / 38%);
 }
 
 :root[data-theme="light"] [data-art-theme="dark"],
@@ -96,6 +96,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 .hero__plate img { display: block; width: 100%; height: 100%; }
+:root[data-theme="light"] .hero__stage {
+  filter: saturate(.56) contrast(.96) brightness(.955);
+}
 .hero__canvas {
   display: block;
   width: 100%;
