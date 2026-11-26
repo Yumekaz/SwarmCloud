@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/bodoni-moda/standard.css";
 import "@fontsource-variable/bodoni-moda/standard-italic.css";
+import "@fontsource-variable/cormorant-garamond";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
 

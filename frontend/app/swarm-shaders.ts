@@ -5,23 +5,52 @@ const displacement = /* glsl */ `
   uniform vec2 uParallax;
   uniform float uInfluence;
   uniform float uAspect;
+  uniform vec2 uWake;
+
+  vec2 flow(vec2 p) {
+    float phase = uTime * .48;
+    float ridge = sin(p.x * 6.8 + p.y * 4.6 - phase);
+    vec2 drift = vec2(
+      sin(p.y * 5.0 - p.x * 2.6 + phase * .73) * .017 + ridge * .009,
+      cos(p.x * 5.2 - p.y * 2.2 + phase) * .026 - ridge * .011
+    );
+    vec2 delta = p - uPointer;
+    vec2 screenDelta = delta * vec2(uAspect, 1.0);
+    float focus = exp(-dot(screenDelta, screenDelta) * 4.4) * uInfluence;
+    vec2 curl = vec2(-screenDelta.y / uAspect, screenDelta.x);
+    return p + drift + (delta * .31 + curl * .24 + uWake * .11) * focus
+      + uParallax * .034;
+  }
 
   vec2 swirl(vec3 p) {
-    float ripple = sin(p.x * 9.0 + p.y * 5.0 + p.z * 4.0 + uTime * 0.65);
     vec2 drift = vec2(
-      sin(p.y * 6.0 - p.z * 3.0 + uTime * 0.49) + ripple * .38,
-      cos(p.x * 5.8 + p.z * 2.3 + uTime * .45) - ripple * .51
-    );
-    vec2 delta = p.xy - uPointer;
-    vec2 screenDelta = delta * vec2(uAspect, 1.0);
-    float focus = exp(-dot(screenDelta, screenDelta) * 7.0) * uInfluence;
-    vec2 curl = vec2(-screenDelta.y / uAspect, screenDelta.x);
-    vec2 centre = vec2(.27, -.03);
-    return centre + (p.xy - centre) * (1.0 + p.z * .035)
-      + drift * (.010 + p.z * .005)
-      + (delta * .23 + curl * .12) * focus
-      + uParallax * (.013 + p.z * .018)
-      + (p.xy - centre) * (1.0 - uReveal) * .086;
+      sin(p.y * 8.0 + p.z * 9.0 + uTime * .67),
+      cos(p.x * 9.0 - p.z * 8.0 + uTime * .55)
+    ) * (.009 + abs(p.z) * .013);
+    vec2 depth = uParallax * p.z * .041;
+    return flow(p.xy) + drift + depth + p.xy * (1.0 - uReveal) * .055;
+  }
+`;
+
+// Warp the artwork on a subdivided mesh so the larger folds move with the
+// points, while the mesh's padded edges keep the canvas covered.
+export const cloudVertex = /* glsl */ `
+  ${displacement}
+  varying vec2 vCloudUv;
+
+  void main() {
+    vCloudUv = position.xy * .5 + .5;
+    gl_Position = vec4(flow(position.xy), 0.0, 1.0);
+  }
+`;
+
+export const cloudFragment = /* glsl */ `
+  uniform sampler2D uCloud;
+  varying vec2 vCloudUv;
+
+  void main() {
+    gl_FragColor = texture2D(uCloud, vCloudUv);
+    #include <colorspace_fragment>
   }
 `;
 

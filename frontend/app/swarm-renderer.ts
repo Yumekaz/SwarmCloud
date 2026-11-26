@@ -1,9 +1,9 @@
 import {
-  AdditiveBlending, BufferAttribute, BufferGeometry, Camera, LineSegments,
-  Points, Scene, ShaderMaterial, Vector2, WebGLRenderer,
+  AdditiveBlending, BufferAttribute, BufferGeometry, Camera, LineSegments, Mesh,
+  PlaneGeometry, Points, Scene, ShaderMaterial, SRGBColorSpace, Texture, Vector2, WebGLRenderer,
 } from "three";
 import { particleCapacity, sampleSwarm } from "./swarm-geometry";
-import { lineFragment, lineVertex, particleFragment, particleVertex } from "./swarm-shaders";
+import { cloudFragment, cloudVertex, lineFragment, lineVertex, particleFragment, particleVertex } from "./swarm-shaders";
 
 export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: HTMLImageElement) {
   const context = canvas.getContext("webgl2", {
@@ -25,6 +25,7 @@ export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: H
     uReveal: { value: 0 },
     uPointer: { value: new Vector2() },
     uParallax: { value: new Vector2() },
+    uWake: { value: new Vector2() },
     uInfluence: { value: 0 },
   };
   const geometry = new BufferGeometry();
@@ -32,6 +33,15 @@ export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: H
   geometry.setAttribute("aTraits", new BufferAttribute(mask.traits, 3));
   const lines = new BufferGeometry();
   lines.setAttribute("position", new BufferAttribute(mask.segments, 3));
+  const cloudSurface = new PlaneGeometry(2.26, 2.34, 72, 44);
+  const cloudTexture = new Texture(art);
+  cloudTexture.colorSpace = SRGBColorSpace;
+  cloudTexture.needsUpdate = true;
+  const cloudMaterial = new ShaderMaterial({
+    uniforms: { ...uniforms, uCloud: { value: cloudTexture } },
+    vertexShader: cloudVertex, fragmentShader: cloudFragment,
+    depthTest: false, depthWrite: false,
+  });
 
   const materials = [new ShaderMaterial({
     uniforms, vertexShader: particleVertex, fragmentShader: particleFragment,
@@ -42,11 +52,13 @@ export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: H
   })];
   const particles = new Points(geometry, materials[0]);
   const links = new LineSegments(lines, materials[1]);
+  const cloud = new Mesh(cloudSurface, cloudMaterial);
   particles.frustumCulled = false;
   links.frustumCulled = false;
+  cloud.frustumCulled = false;
   const scene = new Scene();
   const camera = new Camera();
-  scene.add(links, particles);
+  scene.add(cloud, links, particles);
 
   const input = new Vector2();
   const smoothed = new Vector2();
@@ -98,6 +110,7 @@ export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: H
     smoothed.lerp(input, ease);
     uniforms.uPointer.value.copy(smoothed);
     uniforms.uParallax.value.copy(smoothed).multiplyScalar(.6);
+    uniforms.uWake.value.copy(input).sub(smoothed).clampLength(0, .72);
     uniforms.uInfluence.value += (targetInfluence - uniforms.uInfluence.value) * ease;
     renderer.render(scene, camera);
     if (stage.dataset.rendererState !== "live") stage.dataset.rendererState = "live";
@@ -186,6 +199,9 @@ export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: H
     canvas.removeEventListener("webglcontextrestored", onContextRestored);
     geometry.dispose();
     lines.dispose();
+    cloudSurface.dispose();
+    cloudMaterial.dispose();
+    cloudTexture.dispose();
     materials.forEach((material) => material.dispose());
     renderer.dispose();
   };
