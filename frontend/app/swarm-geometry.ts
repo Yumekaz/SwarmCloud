@@ -11,7 +11,7 @@ function seededRandom() {
   };
 }
 
-export function sampleSwarm(art: HTMLImageElement) {
+export function sampleSwarm(art: HTMLImageElement, lightTheme: boolean) {
   const mask = document.createElement("canvas");
   mask.width = 256;
   mask.height = 160;
@@ -26,8 +26,9 @@ export function sampleSwarm(art: HTMLImageElement) {
   for (let i = 0; i < cumulative.length; i++) {
     const offset = 4 * i;
     const brightness = (pixels[offset] * .19 + pixels[offset + 1] * .62 + pixels[offset + 2] * .19) / 255;
-    light[i] = brightness;
-    total += Math.pow(Math.max(0, brightness - .05), 1.55);
+    const density = lightTheme ? Math.min(1, Math.max(0, .90 - brightness) * 1.4) : brightness;
+    light[i] = density;
+    total += Math.pow(Math.max(0, density - .05), 1.55);
     cumulative[i] = total;
   }
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
+import { TopologyLinks } from "./topology-links";
 import {
   chapterPreview, devices, disconnectDesktop, startSimulation, stepSimulation,
   type Chapter, type Simulation,
@@ -149,18 +150,7 @@ export function SwarmLab() {
                 <div className="lab-broker__ring"><img src="/swarm-mark.svg" alt="" width={37} height={37} /></div>
                 <span>Coordinator</span>
               </div>
-              <div className="lab-links" aria-hidden="true">
-                {devices.map(({ id }, index) => {
-                  const online = preview.online.includes(id);
-                  const working = preview.tiles.some((tile) => tile.device === id && tile.state === "running");
-                  return (
-                    <div key={id} className="lab-wire" data-online={online} data-working={working}
-                      style={{ "--wire-rise": index - 1 } as CSSProperties}>
-                      <i /><b />
-                    </div>
-                  );
-                })}
-              </div>
+              <TopologyLinks simulation={preview} moving={moving} />
               <ul className="lab-workers">
                 {devices.map(({ id, name }) => {
                   const index = preview.tiles.findIndex((tile) => tile.device === id && tile.state === "running");

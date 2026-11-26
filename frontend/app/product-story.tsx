@@ -1,4 +1,5 @@
 import { SwarmLab } from "./swarm-lab";
+import { DeviceArt } from "./device-art";
 import "./story.css";
 
 export function ProductStory() {
@@ -14,8 +15,7 @@ export function ProductStory() {
           <a className="story-link" href="#swarm-lab">See how a device joins <span aria-hidden="true">↘</span></a>
         </div>
         <figure className="story-opening__art">
-          <img src="/images/swarm-devices.webp" alt="A laptop, desktop, and phone together in a dark studio"
-            width={1200} height={800} loading="lazy" decoding="async" />
+          <DeviceArt />
           <figcaption>Open an invite <span aria-hidden="true">→</span> Opt in <span aria-hidden="true">→</span> Join the swarm</figcaption>
         </figure>
       </section>

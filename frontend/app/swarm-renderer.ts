@@ -1,11 +1,11 @@
 import {
   AdditiveBlending, BufferAttribute, BufferGeometry, Camera, LineSegments, Mesh,
-  PlaneGeometry, Points, Scene, ShaderMaterial, SRGBColorSpace, Texture, Vector2, WebGLRenderer,
+  NormalBlending, PlaneGeometry, Points, Scene, ShaderMaterial, SRGBColorSpace, Texture, Vector2, WebGLRenderer,
 } from "three";
 import { particleCapacity, sampleSwarm } from "./swarm-geometry";
 import { cloudFragment, cloudVertex, lineFragment, lineVertex, particleFragment, particleVertex } from "./swarm-shaders";
 
-export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: HTMLImageElement) {
+export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: HTMLImageElement, lightTheme: boolean) {
   const context = canvas.getContext("webgl2", {
     alpha: true, antialias: false, depth: false, stencil: false, powerPreference: "low-power",
   });
@@ -14,7 +14,7 @@ export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: H
     return;
   }
 
-  const mask = sampleSwarm(art);
+  const mask = sampleSwarm(art, lightTheme);
   const renderer = new WebGLRenderer({ canvas, context, alpha: true });
   renderer.setClearColor(0, 0);
   const uniforms = {
@@ -25,7 +25,7 @@ export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: H
     uReveal: { value: 0 },
     uPointer: { value: new Vector2() },
     uParallax: { value: new Vector2() },
-    uWake: { value: new Vector2() },
+    uLightTheme: { value: lightTheme ? 1 : 0 },
     uInfluence: { value: 0 },
   };
   const geometry = new BufferGeometry();
@@ -45,10 +45,10 @@ export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: H
 
   const materials = [new ShaderMaterial({
     uniforms, vertexShader: particleVertex, fragmentShader: particleFragment,
-    blending: AdditiveBlending, transparent: true, depthTest: false, depthWrite: false,
+    blending: lightTheme ? NormalBlending : AdditiveBlending, transparent: true, depthTest: false, depthWrite: false,
   }), new ShaderMaterial({
     uniforms, vertexShader: lineVertex, fragmentShader: lineFragment,
-    blending: AdditiveBlending, transparent: true, depthTest: false, depthWrite: false,
+    blending: lightTheme ? NormalBlending : AdditiveBlending, transparent: true, depthTest: false, depthWrite: false,
   })];
   const particles = new Points(geometry, materials[0]);
   const links = new LineSegments(lines, materials[1]);
@@ -106,12 +106,11 @@ export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: H
     elapsed += step;
     uniforms.uTime.value = elapsed;
     uniforms.uReveal.value = Math.min(1, elapsed / 1.05);
-    const ease = 1 - Math.exp(-step * 7);
+    const ease = 1 - Math.exp(-step * 5);
     smoothed.lerp(input, ease);
     uniforms.uPointer.value.copy(smoothed);
-    uniforms.uParallax.value.copy(smoothed).multiplyScalar(.6);
-    uniforms.uWake.value.copy(input).sub(smoothed).clampLength(0, .72);
     uniforms.uInfluence.value += (targetInfluence - uniforms.uInfluence.value) * ease;
+    uniforms.uParallax.value.copy(smoothed).multiplyScalar(uniforms.uInfluence.value * .75);
     renderer.render(scene, camera);
     if (stage.dataset.rendererState !== "live") stage.dataset.rendererState = "live";
 
@@ -143,12 +142,16 @@ export function mountSwarm(stage: HTMLElement, canvas: HTMLCanvasElement, art: H
     // Scroll and resize also move the stage's viewport origin.
     const x = (event.clientX - bounds.left) / bounds.width;
     const y = (event.clientY - bounds.top) / bounds.height;
+    if (x < (compact ? 0 : .30) || x > 1 || y < .11 || y > .83 ||
+      (event.target instanceof Element && event.target.closest("a, button"))) {
+      releasePointer();
+      return;
+    }
     input.set(x * 2 - 1, 1 - y * 2);
-    targetInfluence = x >= 0 && x <= 1 && y >= 0 && y <= 1 ? 1 : 0;
+    targetInfluence = .75;
   }
 
   function releasePointer() {
-    input.set(0, 0);
     targetInfluence = 0;
   }
 

@@ -17,7 +17,16 @@ export const viewport: Viewport = {
 
 export default function Layout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `
+          try {
+            if (localStorage.getItem("swarmcloud-theme") === "light") {
+              document.documentElement.dataset.theme = "light";
+            }
+          } catch {}
+        ` }} />
+      </head>
       <body>{children}</body>
     </html>
   );

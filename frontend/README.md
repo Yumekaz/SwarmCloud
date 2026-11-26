@@ -15,7 +15,7 @@ Open [the local preview](http://127.0.0.1:3000). Use `npm run check` to generate
 
 ## Rendering and visual system
 
-The server prerenders the hero and the responsive picture. The browser decodes the artwork before asynchronously loading Three.js. Three draw calls render the cloud surface, point field, and selected network connections. A shared flow field bends the textured cloud mesh and moves the points and lines with it. Slow ambient waves move the larger folds, while the eased cursor and its wake create a local curl. A luminance mask guides seeded point placement for each responsive shot. When the picture source changes, the browser rebuilds the mask and texture together. The HTML picture supplies the fallback and native HTML keeps the controls accessible.
+The server prerenders the hero and the responsive picture. The browser decodes the artwork before asynchronously loading Three.js. Three draw calls render the cloud surface, point field, and selected network connections. A shared flow field moves the textured cloud mesh along with the points and lines. Slow ambient motion and a bounded, eased lift over the cloud preserve the silhouette. The pointer response fades at its last position on exit. A luminance mask guides seeded point placement for each responsive shot. When the picture source or theme changes, the browser rebuilds the mask and texture together. The HTML picture supplies the fallback and native HTML keeps the controls accessible.
 
 Desktop starts with 16,000 points, and compact layouts start with 7,000. Persistent slow frames reduce draw count and pixel ratio, with a lower frame-rate cap if needed. The renderer pauses for hidden or out-of-view stages and frees its buffers and listeners on teardown. Reduced motion skips WebGL initialization. If a context is unavailable or lost, the artwork remains visible. This phase uses no bloom or other post-processing pass.
 
@@ -30,6 +30,9 @@ Color, typography, layout gutters, and interaction timing are CSS tokens in `app
 | `public/images/swarm-cloud-mobile.webp` | Dedicated uncropped mobile cloud study. 1100 × 880, 112,360 bytes. |
 | `public/images/swarm-devices.webp` | Generated studio artwork for the introduction to browser workers. 1200 × 800, 34,312 bytes. |
 | `public/images/swarm-fractal.webp` | Generated illustrative workload result, shown tile by tile and reused in the closing scene. 740 × 740, 192,578 bytes. |
+| `public/images/swarm-cloud-light.webp` | Daylight desktop artwork and source for the light-mode WebGL density field. 1585 × 992, 251,492 bytes. |
+| `public/images/swarm-cloud-light-mobile.webp` | Daylight mobile artwork with the full silhouette in frame. 1100 × 880, 129,384 bytes. |
+| `public/images/swarm-devices-light.webp` | Daylight edition of the device studio photograph. 1200 × 800, 36,978 bytes. |
 | `public/swarm-mark.svg` | Scalable particle mark for the wordmark and favicon. |
 
 The standalone atmosphere was generated with the built-in image generation mode using the approved screenshot as the reference. The PNG was encoded as two WebP sizes. The generator received this prompt.
@@ -59,7 +62,7 @@ The product introduction leads into four chapters covering joining, partitioning
 
 The simulation uses deterministic local state, synthetic worker durations, and fixed illustrative artwork. It assigns at most one active tile to a worker. Disconnecting the desktop returns its unfinished tile to the queue and leaves completed tiles intact. The simulation pauses outside the viewport or in a hidden tab. Its visible Simulation label persists throughout the run.
 
-The story uses the browser’s CSS view timelines for editorial reveals and CSS for packet movement. Reduced motion keeps the chapters and recovery controls usable with static transitions. The story adds two optimized WebP assets and reuses the Phase 1A type, color, and motion tokens. [Chrome guidance on scroll-driven animations](https://developer.chrome.com/docs/css-ui/scroll-driven-animations)
+The story uses the browser’s CSS view timelines for editorial reveals. The topology renderer uses three cubic Bézier curves, with packets positioned on those same curves. Disconnected routes use a subdued dashed stroke. Reduced motion keeps the chapters and recovery controls usable with static routes. The story reuses the Phase 1A typography and motion tokens across both themes. [Chrome guidance on scroll-driven animations](https://developer.chrome.com/docs/css-ui/scroll-driven-animations)
 
 The two Phase 1B assets were generated with the built-in image generation mode, using the existing cloud artwork as a palette reference. The original prompts follow.
 
@@ -70,3 +73,19 @@ The two Phase 1B assets were generated with the built-in image generation mode, 
 **Illustrative workload**
 
 > Generate a square standalone render of an aurora-inspired mathematical fractal for a SwarmCloud workload simulation. This image is the illustrative output users see reassembled from nine square tiles. Reference artwork informs the near-black graphite background with electric cyan and ivory, but make the new output distinct: an intricate frost-like fractal spiral with a clearly visible winding logarithmic structure, recursive needle-like detail around several curls, a narrow brilliant cyan-white ridge and fine dark detail, an asymmetrical arc that fills the square and extends texture into most tiles. Deep blue-black recesses. Macro render with restrained glow and a high-end generative art finish. No UI, no borders, no added grid, no text or logos, no planet or galaxy. Crisp at thumbnail scale. The file is an illustrative render, not a benchmark output.
+
+## Daylight theme artwork
+
+The theme toggle remembers the selection in the browser. The original dark palette is the default. The three daylight assets were generated with the built-in image mode using the corresponding dark artwork as a reference. The generation prompts follow.
+
+**Desktop cloud**
+
+> WIDE 16:10 web hero background. Faithfully re-light the supplied dark particle-cloud artwork as a genuinely bright editorial daylight edition, keeping the exact broad silhouette, depth and asymmetrical composition. Background near-uniform opal white #f2f7f7 with a hint of pale cool mist, fading into that near-uniform pale color on all borders. Leave the left 30% and top 12% very pale and empty for dark typography, no obvious dark elements behind the left area. The same giant crest of fine, very sharp glinting dark petrol blue and turquoise particles is on the RIGHT half, with sparse elegant blue-green network lines, and airy folds of refractive icy translucent fibers. Medium-dark detailed teal filaments and cobalt blue-gray structure ensure the cloud reads strongly ON WHITE. Bottom 18% should be largely pale with a few wisps of the wave. Technical luxury product campaign shot, mineral cyan particles in clean daylight, precision rather than plastic, modern and airy. Absolutely no UI, letters, text, numbers, logos, outlines, dark background, black blobs or page elements.
+
+**Mobile cloud**
+
+> Standalone landscape 5:4 artwork for the bright SwarmCloud mobile hero. Re-light the exact organic manta-like billowing particle cloud in the reference under daylight. Its ENTIRE strong asymmetrical silhouette must fit in the frame, dark teal, graphite blue and cyan filaments, pins and very fine sparse connecting lines. Pale opal white #f2f7f7 background, near-uniform at all edges, 7% negative space each side, no dark scene or paper texture. The interior of the cloud is luminous translucent cool air, wrapped by medium-dark blue-green twisting crests with fine cyan highlights. Make it easy to read at 390 pixels. Premium technical design, airy and sharp like a cyanotype in a clean white studio. No text, letters, UI, logos, or borders.
+
+**Device photograph**
+
+> Generate a landscape 3:2 high-end bright technology campaign photograph using the reference studio arrangement. Silver open laptop, a silver and graphite phone upright in front, and a modest silver desktop and monitor behind. Neutral opal white #f2f7f7 tabletop and white cyclorama, clean daylight and gentle cyan reflections. Soft believable shadows. All three screens keep a restrained deep petrol gradient with a delicate cyan particle trace, hardware and studio bright. Wide slightly elevated camera, heavy composition toward the right with empty pale left and pale surrounding border for integration. No text, UI, logos, black backdrop, decor or people.

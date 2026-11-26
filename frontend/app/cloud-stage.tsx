@@ -1,8 +1,11 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useTheme } from "./theme";
 
 export function CloudStage() {
+  const theme = useTheme();
+  const light = theme === "light";
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const art = useRef<HTMLImageElement>(null);
@@ -30,7 +33,7 @@ export function CloudStage() {
         const { mountSwarm } = await import("./swarm-renderer");
         if (version !== revision) return;
         requestedSource = poster.currentSrc;
-        unmount = mountSwarm(element, surface, poster);
+        unmount = mountSwarm(element, surface, poster, light);
       } catch {
         if (version === revision) element.dataset.rendererState = "fallback";
       }
@@ -49,15 +52,16 @@ export function CloudStage() {
       poster.removeEventListener("load", onArtLoad);
       unmount?.();
     };
-  }, []);
+  }, [light]);
 
   return (
     <div className="hero__visual" aria-hidden="true">
-      <div className="hero__stage" ref={stage}>
+      <div className="hero__stage" data-art-theme={theme} ref={stage}>
         <picture className="hero__plate">
-          <source media="(max-width: 600px)" srcSet="/images/swarm-cloud-mobile.webp" />
-          <source media="(max-width: 700px)" srcSet="/images/swarm-cloud-small.webp" />
-          <img ref={art} src="/images/swarm-cloud.webp" alt="" width={1586} height={992} fetchPriority="high" />
+          <source media="(max-width: 600px)" srcSet={light ? "/images/swarm-cloud-light-mobile.webp" : "/images/swarm-cloud-mobile.webp"} />
+          {!light && <source media="(max-width: 700px)" srcSet="/images/swarm-cloud-small.webp" />}
+          <img ref={art} src={light ? "/images/swarm-cloud-light.webp" : "/images/swarm-cloud.webp"}
+            alt="" width={1586} height={992} fetchPriority="high" />
         </picture>
         <canvas ref={canvas} className="hero__canvas" />
       </div>

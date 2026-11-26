@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CloudStage } from "./cloud-stage";
+import { ThemeToggle } from "./theme";
 
 type Panel = "Benchmarks" | "Docs" | "Menu";
 
@@ -93,6 +94,7 @@ export function Hero() {
             )}
           </nav>
           <div className="masthead__actions intro">
+            <ThemeToggle />
             {action("pill pill--outline")}
             <button className="menu-toggle" type="button" aria-label="Open menu" aria-haspopup="dialog"
               onClick={(event) => openPanel("Menu", event.currentTarget)}>
