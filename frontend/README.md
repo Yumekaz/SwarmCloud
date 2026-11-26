@@ -1,6 +1,6 @@
 # SwarmCloud frontend
 
-Phase 1A is the standalone landing-page hero. The dashboard and live broker telemetry are future work. The metrics show unavailable values and a Preview label, and the primary action opens a short product preview.
+The landing page combines the Phase 1A hero with the Phase 1B product story. The hero metrics show unavailable values and a Preview label. Its primary action leads to the browser-local swarm simulation.
 
 ## Run locally
 
@@ -28,6 +28,8 @@ Color, typography, layout gutters, and interaction timing are CSS tokens in `app
 | `public/images/swarm-cloud.webp` | Desktop atmospheric layer, live particle density source, and WebGL fallback. 1586 × 992, 218,368 bytes. |
 | `public/images/swarm-cloud-small.webp` | Smaller version of the desktop art for the intermediate breakpoint. 1024 × 640, 87,436 bytes. |
 | `public/images/swarm-cloud-mobile.webp` | Dedicated uncropped mobile cloud study. 1100 × 880, 112,360 bytes. |
+| `public/images/swarm-devices.webp` | Generated studio artwork for the introduction to browser workers. 1200 × 800, 34,312 bytes. |
+| `public/images/swarm-fractal.webp` | Generated illustrative workload result, shown tile by tile and reused in the closing scene. 740 × 740, 192,578 bytes. |
 | `public/swarm-mark.svg` | Scalable particle mark for the wordmark and favicon. |
 
 The standalone atmosphere was generated with the built-in image generation mode using the approved screenshot as the reference. The PNG was encoded as two WebP sizes. The generator received this prompt.
@@ -50,3 +52,21 @@ The mobile asset was generated separately using the desktop artwork as the visua
 | Draft alignment put the navigation slightly left of reference | Shifted the center navigation and aligned the hero text margin | Preserves the approved asymmetric composition. |
 
 The visual review used the supplied concept for the layout, Lusion’s full-viewport art direction for interaction research, and Three.js documentation for geometry buffers and draw-range limits. [Lusion](https://lusion.co/) · [Three.js BufferGeometry](https://threejs.org/docs/pages/BufferGeometry.html) · [Three.js ShaderMaterial](https://threejs.org/docs/pages/ShaderMaterial.html)
+
+## Phase 1B story and demonstration
+
+The product introduction leads into four chapters covering joining, partitioning, assembling results, and recovery. A pinned diagram tracks the chapter at the reading line. The chapter controls let the reader jump directly to any step. The closing section explains when sharing compute can help and acknowledges data-transfer overhead.
+
+The simulation uses deterministic local state, synthetic worker durations, and fixed illustrative artwork. It assigns at most one active tile to a worker. Disconnecting the desktop returns its unfinished tile to the queue and leaves completed tiles intact. The simulation pauses outside the viewport or in a hidden tab. Its visible Simulation label persists throughout the run.
+
+The story uses the browser’s CSS view timelines for editorial reveals and CSS for packet movement. Reduced motion keeps the chapters and recovery controls usable with static transitions. The story adds two optimized WebP assets and reuses the Phase 1A type, color, and motion tokens. [Chrome guidance on scroll-driven animations](https://developer.chrome.com/docs/css-ui/scroll-driven-animations)
+
+The two Phase 1B assets were generated with the built-in image generation mode, using the existing cloud artwork as a palette reference. The original prompts follow.
+
+**Device photograph**
+
+> Generate a wide 3:2 editorial photograph for SwarmCloud’s technology product story. Reference image gives palette and atmosphere only. A real open graphite laptop front-left, a smartphone in front-right held upright by an invisible simple stand, and a modest dark desktop with monitor farther back-right, ordinary hardware with no brands on a near-black tabletop. Mid-distance elevated three-quarter view, industrial design campaign photography. Very dark near-black studio background and near-black matte surfaces (#06090B), clean cyan rim lighting only on the hardware edges, quiet reflections, a restrained point light drifting between the devices like dust, and no big holographic graphics. Soft ivories in small reflections. Keep devices distinct, convincingly photographed and physically proportioned. Background blends into near black on all edges so the image can be integrated into a long editorial page. Keep the far left darker and let most of visual weight sit in the middle and to the right. No text or UI overlays, no logos, no decorative typography, no people, no signs, no red/purple. Frames on the screens should remain dark with abstract faint light.
+
+**Illustrative workload**
+
+> Generate a square standalone render of an aurora-inspired mathematical fractal for a SwarmCloud workload simulation. This image is the illustrative output users see reassembled from nine square tiles. Reference artwork informs the near-black graphite background with electric cyan and ivory, but make the new output distinct: an intricate frost-like fractal spiral with a clearly visible winding logarithmic structure, recursive needle-like detail around several curls, a narrow brilliant cyan-white ridge and fine dark detail, an asymmetrical arc that fills the square and extends texture into most tiles. Deep blue-black recesses. Macro render with restrained glow and a high-end generative art finish. No UI, no borders, no added grid, no text or logos, no planet or galaxy. Crisp at thumbnail scale. The file is an illustrative render, not a benchmark output.

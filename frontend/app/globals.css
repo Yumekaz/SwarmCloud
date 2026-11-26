@@ -114,7 +114,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .masthead__nav { display: flex; align-items: center; gap: clamp(1.2rem, 4.15vw, 4.2rem); }
 
-.masthead__nav button {
+.masthead__nav :is(button, a) {
   border: 0;
   background: transparent;
   padding: .55rem 0;
@@ -155,7 +155,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .pill:active { transform: scale(.975); }
 
 @media (hover: hover) and (pointer: fine) {
-  .masthead__nav button:hover { color: var(--cyan); }
+  .masthead__nav :is(button, a):hover { color: var(--cyan); }
   .pill--primary:hover { background: #9bf6fb; border-color: #9bf6fb; }
   .pill--outline:hover { background: rgb(8 229 242 / .12); }
   .pill:hover svg { transform: translateX(.2rem); }
@@ -284,15 +284,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .hero__scroll a::before { content: ""; width: 1px; height: 2rem; background: currentColor; }
 
-.preview-note {
-  padding: 1.8rem var(--gutter) 2rem;
-  border-top: 1px solid var(--hairline);
-  color: var(--muted);
-  font-size: .82rem;
-}
-.preview-note p { display: flex; align-items: center; gap: .85rem; margin: 0; }
-.preview-note .status-dot { width: .42rem; height: .42rem; }
-
 .information {
   width: min(calc(100% - 2.5rem), 35rem);
   max-height: calc(100% - 2.5rem);
@@ -307,7 +298,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .information p { margin: 0; color: var(--soft-ivory); max-width: 39ch; line-height: 1.6; }
 .information .pill { margin-top: 1.5rem; white-space: normal; }
 .information__nav { display: grid; margin-top: 1.5rem; }
-.information__nav button {
+.information__nav :is(button, a) {
   display: flex;
   justify-content: space-between;
   align-items: center;

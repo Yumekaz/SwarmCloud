@@ -3,18 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import { CloudStage } from "./cloud-stage";
 
-type Panel = "Product" | "Technology" | "Benchmarks" | "Docs" | "Enter the swarm" | "Menu";
+type Panel = "Benchmarks" | "Docs" | "Menu";
 
-const navigation = ["Product", "Technology", "Benchmarks", "Docs"] as const;
+const navigation = [
+  { label: "Product", to: "#product" },
+  { label: "Technology", to: "#swarm-lab" },
+  { label: "Benchmarks", panel: "Benchmarks" },
+  { label: "Docs", panel: "Docs" },
+] as const;
 const information: Record<Exclude<Panel, "Menu">, { title: string; description: string }> = {
-  Product: {
-    title: "Collective computing",
-    description: "SwarmCloud pools spare computing capacity from ordinary devices. Work is divided into independent tasks, sent to participating browser workers, and assembled when they return.",
-  },
-  Technology: {
-    title: "Compute in the browser",
-    description: "SwarmCloud’s selected engine, Wasimoff, sends WebAssembly tasks over WebSockets to browser workers. The local engine trial verified concurrent execution and task reassignment.",
-  },
   Benchmarks: {
     title: "Engine acceptance trial",
     description: "Two browser providers on one laptop solved six independent travelling-salesman tasks. A separate solver verified every result. Multi-device performance measurements are pending.",
@@ -22,10 +19,6 @@ const information: Record<Exclude<Panel, "Menu">, { title: string; description: 
   Docs: {
     title: "Execution engine docs",
     description: "Wasimoff’s documentation covers the broker, browser providers, WebAssembly workloads, and task submission interfaces.",
-  },
-  "Enter the swarm": {
-    title: "The swarm is in preview",
-    description: "The browser workspace is still in development. Explore how the network will bring idle devices together.",
   },
 };
 
@@ -70,11 +63,15 @@ export function Hero() {
     trigger.current = null;
   }
 
+  function followAnchor() {
+    trigger.current = null;
+    dialog.current?.close();
+  }
+
   const action = (className: string) => (
-    <button className={className} type="button" aria-haspopup="dialog"
-      onClick={(event) => openPanel("Enter the swarm", event.currentTarget)}>
+    <a className={className} href="#swarm-lab">
       Enter the swarm <Icon name="arrow" />
-    </button>
+    </a>
   );
 
   return (
@@ -89,10 +86,11 @@ export function Hero() {
             <span>SwarmCloud</span>
           </a>
           <nav className="masthead__nav intro" aria-label="Main navigation">
-            {navigation.map((item) => (
-              <button key={item} type="button" aria-haspopup="dialog"
-                onClick={(event) => openPanel(item, event.currentTarget)}>{item}</button>
-            ))}
+            {navigation.map((item) => "to" in item
+              ? <a key={item.label} href={item.to}>{item.label}</a>
+              : <button key={item.label} type="button" aria-haspopup="dialog"
+                onClick={(event) => openPanel(item.panel, event.currentTarget)}>{item.label}</button>
+            )}
           </nav>
           <div className="masthead__actions intro">
             {action("pill pill--outline")}
@@ -103,7 +101,7 @@ export function Hero() {
           </div>
         </header>
 
-        <main className="hero__main" id="main-content" tabIndex={-1}>
+        <div className="hero__main" id="main-content" tabIndex={-1}>
           <div className="hero__copy">
             <p className="eyebrow intro">Distributed computing platform</p>
             <h1 className="headline intro">
@@ -114,7 +112,7 @@ export function Hero() {
             <p className="lede intro">Turn idle devices into collective computing power.</p>
             <div className="hero__action intro">{action("pill pill--primary")}</div>
           </div>
-        </main>
+        </div>
 
         <dl className="metrics intro" aria-label="Network telemetry preview">
           <div className="metric">
@@ -141,13 +139,9 @@ export function Hero() {
         </dl>
 
         <div className="hero__scroll intro">
-          <a href="#network-preview" aria-label="Scroll to network preview details">Scroll</a>
+          <a href="#product" aria-label="Scroll to the product story">Scroll</a>
         </div>
       </div>
-
-      <footer className="preview-note" id="network-preview" tabIndex={-1}>
-        <p><span className="status-dot" /> Network telemetry will appear when the broker is connected.</p>
-      </footer>
 
       <dialog className="information" ref={dialog} onClose={restoreFocus} aria-labelledby="panel-title">
         <button className="information__close" ref={close} type="button" aria-label="Close dialog"
@@ -156,9 +150,11 @@ export function Hero() {
           <>
             <h2 id="panel-title">Explore SwarmCloud</h2>
             <nav aria-label="Mobile navigation" className="information__nav">
-              {[...navigation, "Enter the swarm" as const].map((item) => (
-                <button key={item} type="button" onClick={() => setPanel(item)}>{item}<Icon name="arrow" /></button>
-              ))}
+              {navigation.map((item) => "to" in item
+                ? <a key={item.label} href={item.to} onClick={followAnchor}>{item.label}<Icon name="arrow" /></a>
+                : <button key={item.label} type="button" onClick={() => setPanel(item.panel)}>{item.label}<Icon name="arrow" /></button>
+              )}
+              <a href="#swarm-lab" onClick={followAnchor}>Enter the swarm<Icon name="arrow" /></a>
             </nav>
           </>
         ) : detail && (
@@ -169,11 +165,6 @@ export function Hero() {
               <a className="pill pill--outline" href="https://github.com/wasimoff/wasimoff#wasimoff">
                 Wasimoff documentation <Icon name="arrow" />
               </a>
-            )}
-            {panel === "Enter the swarm" && (
-              <button className="pill pill--outline" type="button" onClick={() => setPanel("Product")}>
-                Explore the product <Icon name="arrow" />
-              </button>
             )}
           </>
         )}
