@@ -51,6 +51,61 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.arrival-overlay {
+  --arrival-x: 50vw;
+  --arrival-y: 50vh;
+  --pass-in: 610ms;
+  --pass-out: 382ms;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  touch-action: none;
+}
+.arrival-overlay[data-lite] { --pass-in: 440ms; --pass-out: 310ms; }
+.arrival-overlay[data-history] { --pass-out: 250ms; }
+.arrival-overlay[data-phase="bridge"] { background: var(--obsidian); }
+.arrival-veil, .arrival-field { position: absolute; top: 0; left: 0; }
+.arrival-veil {
+  inset: 0;
+  background: var(--obsidian);
+  opacity: 0;
+}
+.arrival-field {
+  width: min(82vmax, 62rem);
+  height: auto;
+  opacity: 0;
+  transform: translate3d(var(--arrival-x), var(--arrival-y), 0) translate(-50%, -50%) scale(.05);
+}
+.arrival-overlay[data-lite] .arrival-field { width: min(68vmax, 48rem); }
+.arrival-overlay[data-phase="enter"] .arrival-veil { animation: swarm-dive var(--pass-in) both var(--ease-out); }
+.arrival-overlay[data-phase="enter"] .arrival-field { animation: swarm-approach var(--pass-in) both cubic-bezier(.42, .11, .34, 1); }
+.arrival-overlay[data-phase="reveal"] .arrival-veil { animation: swarm-uncover var(--pass-out) both var(--ease-out); }
+.arrival-overlay[data-phase="reveal"] .arrival-field { animation: swarm-reform var(--pass-out) both var(--ease-out); }
+@keyframes swarm-dive {
+  0% { opacity: 0; }
+  32% { opacity: .52; }
+  100% { opacity: 1; }
+}
+@keyframes swarm-approach {
+  0% { opacity: 0; }
+  18% { opacity: .95; }
+  100% { opacity: 1; transform: translate3d(50vw, 50vh, 0) translate(-50%, -50%) rotate(27deg) scale(1.52); }
+}
+@keyframes swarm-uncover {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes swarm-reform {
+  0% { opacity: 1; transform: translate3d(50vw, 50vh, 0) translate(-50%, -50%) rotate(27deg) scale(1.52); }
+  65% { opacity: .8; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival-overlay { display: none; }
+}
+
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
 button, a { -webkit-tap-highlight-color: transparent; }

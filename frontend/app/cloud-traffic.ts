@@ -149,6 +149,11 @@ export function mountCloudTraffic(stage: HTMLElement, canvas: HTMLCanvasElement,
   }
 
   function tick(now: number) {
+    if (document.documentElement.dataset.arrival === "active") {
+      previous = undefined;
+      frame = requestAnimationFrame(tick);
+      return;
+    }
     const delta = now - (previous ?? now);
     elapsed += Math.min(.08, delta / 1000);
     previous = now;

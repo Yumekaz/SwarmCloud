@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { Arrival } from "./arrival";
 import "./globals.css";
 
 const display = localFont({
@@ -44,7 +45,7 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
           } catch {}
         ` }} />
       </head>
-      <body>{children}</body>
+      <body><Arrival>{children}</Arrival></body>
     </html>
   );
 }

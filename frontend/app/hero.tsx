@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CloudStage } from "./cloud-stage";
 import { ThemeToggle } from "./theme";
+import { NetworkLink } from "./arrival";
 
 type Panel = "Benchmarks" | "Docs" | "Menu";
 
@@ -70,9 +71,9 @@ export function Hero() {
   }
 
   const action = (className: string) => (
-    <a className={className} href="#swarm-lab">
+    <NetworkLink className={className} href="/workspace">
       Enter the swarm <Icon name="arrow" />
-    </a>
+    </NetworkLink>
   );
 
   return (
@@ -155,7 +156,7 @@ export function Hero() {
                 ? <a key={item.label} href={item.to} onClick={followAnchor}>{item.label}<Icon name="arrow" /></a>
                 : <button key={item.label} type="button" onClick={() => setPanel(item.panel)}>{item.label}<Icon name="arrow" /></button>
               )}
-              <a href="#swarm-lab" onClick={followAnchor}>Enter the swarm<Icon name="arrow" /></a>
+              <NetworkLink href="/workspace" onClick={followAnchor}>Enter the swarm<Icon name="arrow" /></NetworkLink>
             </nav>
           </>
         ) : detail && (

@@ -1,6 +1,10 @@
 # SwarmCloud frontend
 
-The landing page combines the Phase 1A hero with the Phase 1B product story. The hero metrics show unavailable values and a Preview label. Its primary action leads to the browser-local swarm simulation. The Technology link opens the scroll-controlled journey of tile 06.
+The landing page combines the Phase 1A hero with the Phase 1B product story. The hero metrics show unavailable values and a Preview label. Its primary action opens the workspace. The Technology link opens the scroll-controlled journey of tile 06, which leads to the browser-local swarm simulation.
+
+## Workspace entry
+
+The workspace is directly available at `/workspace`, with separate routes for workloads and activity. The network view marks the local browser and displays an offline state. Links between the site and workspace start at the visible cloud junction or network node. A curved particle field expands over the old route and then collapses onto the destination. The field is a procedurally drawn WebP layer animated with CSS transforms and opacity. Browser history uses a shorter reveal. Direct loads, refreshes, and reduced motion use the regular route. The entry shortens and uses a smaller field when the hero has detected slower frame delivery. The hero overlay pauses its drawing during the handoff.
 
 ## Run locally
 
