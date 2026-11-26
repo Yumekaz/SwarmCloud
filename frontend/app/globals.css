@@ -54,52 +54,75 @@ body {
 .arrival-overlay {
   --arrival-x: 50vw;
   --arrival-y: 50vh;
-  --pass-in: 610ms;
-  --pass-out: 382ms;
+  --pass-in: 365ms;
+  --pass-out: 280ms;
   position: fixed;
   inset: 0;
   z-index: 50;
   overflow: hidden;
   touch-action: none;
+  contain: strict;
 }
-.arrival-overlay[data-lite] { --pass-in: 440ms; --pass-out: 310ms; }
-.arrival-overlay[data-history] { --pass-out: 250ms; }
+.arrival-overlay[data-lite] { --pass-in: 285ms; --pass-out: 220ms; }
+.arrival-overlay[data-history] { --pass-out: 220ms; }
 .arrival-overlay[data-phase="bridge"] { background: var(--obsidian); }
-.arrival-veil, .arrival-field { position: absolute; top: 0; left: 0; }
+.arrival-traces, .arrival-packet {
+  position: absolute;
+}
+.arrival-packet {
+  width: clamp(1.7rem, 5vw, 4rem);
+  height: 3px;
+  right: 0;
+  top: -1px;
+  border-radius: 20px;
+  background: linear-gradient(90deg, transparent, var(--cyan) 72%, var(--ivory));
+  box-shadow: 0 0 .5rem color-mix(in srgb, var(--cyan) 48%, transparent);
+  opacity: 0;
+  transform-origin: right center;
+}
 .arrival-veil {
+  position: absolute;
   inset: 0;
   background: var(--obsidian);
   opacity: 0;
 }
-.arrival-field {
-  width: min(82vmax, 62rem);
-  height: auto;
+.arrival-node {
+  position: absolute;
+  left: var(--arrival-x);
+  top: var(--arrival-y);
+  width: 4.5rem;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
   opacity: 0;
-  transform: translate3d(var(--arrival-x), var(--arrival-y), 0) translate(-50%, -50%) scale(.05);
+  background: radial-gradient(circle, var(--ivory) 0 3%, var(--cyan) 4% 8%, transparent 17%,
+    color-mix(in srgb, var(--cyan) 40%, transparent) 25%, transparent 62%);
 }
-.arrival-overlay[data-lite] .arrival-field { width: min(68vmax, 48rem); }
-.arrival-overlay[data-phase="enter"] .arrival-veil { animation: swarm-dive var(--pass-in) both var(--ease-out); }
-.arrival-overlay[data-phase="enter"] .arrival-field { animation: swarm-approach var(--pass-in) both cubic-bezier(.42, .11, .34, 1); }
-.arrival-overlay[data-phase="reveal"] .arrival-veil { animation: swarm-uncover var(--pass-out) both var(--ease-out); }
-.arrival-overlay[data-phase="reveal"] .arrival-field { animation: swarm-reform var(--pass-out) both var(--ease-out); }
-@keyframes swarm-dive {
-  0% { opacity: 0; }
-  32% { opacity: .52; }
+.arrival-overlay[data-phase="enter"] .arrival-packet { animation: swarm-send calc(var(--pass-in) * .80) var(--trace-delay) both linear; }
+.arrival-overlay[data-lite] .arrival-packet:nth-child(2) { display: none; }
+.arrival-overlay[data-phase="enter"] .arrival-veil { animation: swarm-cover var(--pass-in) both steps(1, end); }
+.arrival-overlay[data-lite] .arrival-veil { display: none; }
+.arrival-overlay[data-phase="enter"] .arrival-node { animation: swarm-lock var(--pass-in) both ease-in-out; }
+.arrival-overlay[data-phase="reveal"] .arrival-node { animation: swarm-land var(--pass-out) both var(--ease-out); }
+@keyframes swarm-send {
+  0% { opacity: 0; transform: translate3d(var(--from-x), var(--from-y), 0) rotate(var(--packet-angle)) scaleX(.6); }
+  18%, 65% { opacity: .95; }
+  48% { transform: translate3d(var(--mid-x), var(--mid-y), 0) rotate(var(--packet-angle)); }
+  100% { opacity: 0; transform: translate3d(0, 0, 0) rotate(var(--packet-angle)) scaleX(.38); }
+}
+@keyframes swarm-cover {
+  0%, 96% { opacity: 0; }
   100% { opacity: 1; }
 }
-@keyframes swarm-approach {
-  0% { opacity: 0; }
-  18% { opacity: .95; }
-  100% { opacity: 1; transform: translate3d(50vw, 50vh, 0) translate(-50%, -50%) rotate(27deg) scale(1.52); }
+@keyframes swarm-lock {
+  0%, 40% { opacity: 0; transform: translate(-50%, -50%) scale(.4); }
+  65% { opacity: .95; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(.44); }
 }
-@keyframes swarm-uncover {
-  from { opacity: 1; }
-  to { opacity: 0; }
-}
-@keyframes swarm-reform {
-  0% { opacity: 1; transform: translate3d(50vw, 50vh, 0) translate(-50%, -50%) rotate(27deg) scale(1.52); }
-  65% { opacity: .8; }
-  100% { opacity: 0; }
+@keyframes swarm-land {
+  0% { opacity: 1; transform: translate3d(var(--arrival-dx, 0px), var(--arrival-dy, 0px), 0) translate(-50%, -50%) scale(.44); }
+  42% { opacity: .78; }
+  100% { opacity: 0; transform: translate(-50%, -50%) scale(1.55); }
 }
 
 @media (prefers-reduced-motion: reduce) {

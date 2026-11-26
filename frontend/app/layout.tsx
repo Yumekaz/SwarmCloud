@@ -45,7 +45,8 @@ export default function Layout({ children }: Readonly<{ children: React.ReactNod
           } catch {}
         ` }} />
       </head>
-      <body><Arrival>{children}</Arrival></body>
+      {/* Browser add-ons can attach bookkeeping attributes to body before React starts. */}
+      <body suppressHydrationWarning><Arrival>{children}</Arrival></body>
     </html>
   );
 }
