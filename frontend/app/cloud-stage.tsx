@@ -30,11 +30,21 @@ export function CloudStage() {
       animation.current?.pause(pausePreference.current);
       element.dataset.rendererState = animation.current ? "live" : "fallback";
     };
+    const fallback = () => {
+      // Keep the static artwork visible while the browser restores the canvas.
+      animation.current?.dispose();
+      animation.current = undefined;
+      element.dataset.rendererState = "fallback";
+    };
 
     refresh();
     motion.addEventListener("change", refresh);
+    surface.addEventListener("contextlost", fallback);
+    surface.addEventListener("contextrestored", refresh);
     return () => {
       motion.removeEventListener("change", refresh);
+      surface.removeEventListener("contextlost", fallback);
+      surface.removeEventListener("contextrestored", refresh);
       animation.current?.dispose();
       animation.current = undefined;
     };
@@ -50,12 +60,7 @@ export function CloudStage() {
     <>
       <div className="hero__visual" aria-hidden="true">
         <div className="hero__stage" data-art-theme={theme} ref={stage}>
-          <picture className="hero__plate">
-            <source media="(max-width: 600px)" srcSet={light ? "/images/swarm-cloud-light-mobile.webp" : "/images/swarm-cloud-mobile.webp"} />
-            {!light && <source media="(max-width: 700px)" srcSet="/images/swarm-cloud-small.webp" />}
-            <img src={light ? "/images/swarm-cloud-light.webp" : "/images/swarm-cloud.webp"}
-              alt="" width={1586} height={992} fetchPriority="high" />
-          </picture>
+          <div className="hero__plate" />
           <canvas ref={canvas} className="hero__canvas" />
         </div>
       </div>

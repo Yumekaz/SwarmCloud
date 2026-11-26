@@ -1,15 +1,22 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { clamp, pointAt, tileChapters, tileGeometry, tilePose, type Curve } from "./tile-choreography";
+import { clamp, tileChapters, tileGeometry, tilePose, type Curve } from "./tile-choreography";
 
-function line(context: CanvasRenderingContext2D, curve: Curve, end = 1) {
+function line(context: CanvasRenderingContext2D, [a, b, c, d]: Curve, end = 1) {
+  // Split the Bézier at the moving tile to keep the lit portion on its route.
+  const between = (from: typeof a, to: typeof a) => ({
+    x: from.x + (to.x - from.x) * end,
+    y: from.y + (to.y - from.y) * end,
+  });
+  const ab = between(a, b);
+  const bc = between(b, c);
+  const cd = between(c, d);
+  const left = between(ab, bc);
+  const finish = between(left, between(bc, cd));
   context.beginPath();
-  context.moveTo(curve[0].x, curve[0].y);
-  for (let i = 1; i <= 48; i++) {
-    const point = pointAt(curve, end * i / 48);
-    context.lineTo(point.x, point.y);
-  }
+  context.moveTo(a.x, a.y);
+  context.bezierCurveTo(ab.x, ab.y, left.x, left.y, finish.x, finish.y);
   context.stroke();
 }
 
@@ -31,9 +38,8 @@ export function TileJourney() {
     const drawing = canvas.current;
     if (!rail || !sticky || !room || !drawing) return;
     const context = drawing.getContext("2d");
-    if (!context) return;
 
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 720px) and (max-height: 510px)");
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce), (max-height: 510px)");
     let geometry = tileGeometry(1, 1);
     let dpr = 1;
     let top = 0;
@@ -63,10 +69,8 @@ export function TileJourney() {
       room?.style.setProperty("--spread", `${pose.spread * 6}px`);
       room?.style.setProperty("--network", String(1 - pose.finish));
       room?.style.setProperty("--grid-strength", String(.22 + pose.spread * .78 - pose.finish * .22));
-      if (room) {
-        room.dataset.assembled = String(pose.assembled);
-        room.dataset.offline = String(pose.offline);
-      }
+      if (room && room.dataset.assembled !== String(pose.assembled)) room.dataset.assembled = String(pose.assembled);
+      if (room && room.dataset.offline !== String(pose.offline)) room.dataset.offline = String(pose.offline);
 
       if (!context) return;
       context.clearRect(0, 0, geometry.width, geometry.height);
@@ -105,15 +109,17 @@ export function TileJourney() {
     }
 
     function measure() {
-      if (!rail || !room || !sticky || !drawing || !context) return;
+      if (!rail || !room || !sticky || !drawing) return;
       const rect = room.getBoundingClientRect();
       geometry = tileGeometry(rect.width, rect.height);
       top = rail.getBoundingClientRect().top + scrollY;
       distance = Math.max(1, rail.offsetHeight - sticky.offsetHeight);
-      dpr = Math.min(devicePixelRatio || 1, 1.5);
-      drawing.width = Math.round(rect.width * dpr);
-      drawing.height = Math.round(rect.height * dpr);
-      context.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dpr = Math.min(devicePixelRatio || 1, 1.35, Math.sqrt(1_000_000 / (rect.width * rect.height)));
+      const width = Math.round(rect.width * dpr);
+      const height = Math.round(rect.height * dpr);
+      if (drawing.width !== width) drawing.width = width;
+      if (drawing.height !== height) drawing.height = height;
+      context?.setTransform(dpr, 0, 0, dpr, 0, 0);
       const style = getComputedStyle(room);
       primary = style.getPropertyValue("--cyan").trim();
       muted = style.getPropertyValue("--film-route").trim();
@@ -145,6 +151,12 @@ export function TileJourney() {
       queue();
     });
     visibility.observe(rail);
+    const art = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      room.dataset.artReady = "";
+      art.disconnect();
+    }, { rootMargin: "420px 0px" });
+    art.observe(rail);
     const theme = new MutationObserver(measure);
     theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     repaint.current = paint;
@@ -157,6 +169,7 @@ export function TileJourney() {
       bounds.disconnect();
       theme.disconnect();
       visibility.disconnect();
+      art.disconnect();
       window.removeEventListener("scroll", queue);
       motion.removeEventListener("change", syncMotion);
     };

@@ -13,6 +13,7 @@ export function SwarmLab() {
   const [inView, setInView] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
   const frame = useRef<HTMLElement>(null);
+  const primaryAction = useRef<HTMLButtonElement>(null);
   const preview = run ?? readySimulation(phone);
   const completed = preview.tiles.filter(({ state }) => state === "done").length;
   const moving = inView && pageVisible;
@@ -91,24 +92,28 @@ export function SwarmLab() {
         </div>
 
         <div className="lab-frame__footer">
-          <p className="lab-status" aria-live={run || phone ? "polite" : "off"}>{preview.notice}</p>
+          <p className="lab-status" role="status">{preview.notice}</p>
           <div className="lab-actions">
-            {running ? (
-              <button type="button" className="lab-button lab-button--primary"
-                aria-disabled={!preview.online.includes("desktop")}
-                onClick={() => setRun((value) => value && disconnectDesktop(value))}>Disconnect desktop</button>
-            ) : (
-              <button type="button" className="lab-button lab-button--primary"
-                onClick={() => setRun(startSimulation(phone, false))}>{run ? "Run again" : "Run workload"}</button>
-            )}
+            <button ref={primaryAction} type="button" className="lab-button lab-button--primary"
+              aria-disabled={running && !preview.online.includes("desktop")}
+              onClick={() => {
+                if (running) setRun((value) => value && disconnectDesktop(value));
+                else setRun(startSimulation(phone, false));
+              }}>{running ? "Disconnect desktop" : run ? "Run again" : "Run workload"}</button>
             {!run && (
               <>
                 <button type="button" className="lab-button" aria-disabled={phone}
                   onClick={() => setPhone(true)}>{phone ? "Phone joined" : "Join with phone"}</button>
-                <button type="button" className="lab-button" onClick={() => setRun(startSimulation(phone, true))}>Run with a disconnect</button>
+                <button type="button" className="lab-button" onClick={() => {
+                  setRun(startSimulation(phone, true));
+                  primaryAction.current?.focus();
+                }}>Run with a disconnect</button>
               </>
             )}
-            {run && <button type="button" className="lab-button" onClick={() => setRun(null)}>Reset simulation</button>}
+            {run && <button type="button" className="lab-button" onClick={() => {
+              setRun(null);
+              primaryAction.current?.focus();
+            }}>Reset simulation</button>}
           </div>
         </div>
       </figure>

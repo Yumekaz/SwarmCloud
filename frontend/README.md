@@ -17,7 +17,7 @@ Open [the local preview](http://127.0.0.1:3000). Use `npm run check` to generate
 
 The server prerenders the hero artwork. A transparent Canvas 2D layer follows hand-placed routes through the desktop and mobile folds. One stream arrives at a junction and splits into two branches. A quieter foreground stream follows after a pause, with smaller particles drifting along the folds between the larger signals. The picture stays fixed while the signals travel on the overlay.
 
-The overlay caps pixel density and backing area and pauses for hidden or out-of-view stages. The pause button freezes the overlay at its current position. Reduced motion skips animation initialization and leaves the picture visible.
+The overlay caps pixel density, backing area, and paint rate. It lowers resolution and particle density after repeated missed frames, then steps quality back up after sustained smooth rendering. The lowest tier draws at up to 30 FPS. The renderer pauses for hidden or out-of-view stages, and the pause button freezes the overlay at its current position. Reduced motion or an unavailable canvas leaves the picture visible. The landing page renders through Canvas 2D and CSS.
 
 Color, typography, layout gutters, and interaction timing are CSS tokens in `app/globals.css`. Cormorant Garamond, Bodoni Moda, and DM Sans are self-hosted through the locked Fontsource packages, which include their SIL Open Font License files. The mark and icon paths are separate from the generated raster artwork.
 
@@ -31,6 +31,7 @@ Color, typography, layout gutters, and interaction timing are CSS tokens in `app
 | `public/images/swarm-devices.webp` | Generated studio artwork for the introduction to browser workers. 1200 × 800, 34,312 bytes. |
 | `public/images/swarm-fractal.webp` | Generated illustrative workload result, shown tile by tile and reused in the closing scene. 740 × 740, 192,578 bytes. |
 | `public/images/swarm-cloud-light.webp` | Daylight desktop cloud artwork and route reference. 1585 × 992, 251,492 bytes. |
+| `public/images/swarm-cloud-light-small.webp` | Daylight tablet edition. 1023 × 640, 102,142 bytes. |
 | `public/images/swarm-cloud-light-mobile.webp` | Daylight mobile artwork with the full silhouette in frame. 1100 × 880, 129,384 bytes. |
 | `public/images/swarm-devices-light.webp` | Daylight edition of the device studio photograph. 1200 × 800, 36,978 bytes. |
 | `public/swarm-mark.svg` | Scalable particle mark for the wordmark and favicon. |
@@ -57,7 +58,7 @@ The visual review used the supplied concept for the layout, Lusion’s full-view
 
 ## Phase 1B story and demonstration
 
-The product introduction leads into a scroll-controlled animation that follows tile 06 through split, dispatch, disconnect, reassignment, return, and assembly. The same tile and image grid remain in the scene throughout, and the grid expands to show the final result. Chapter controls provide direct access to each scene. With reduced motion enabled or on a short mobile viewport, those controls switch between still states without extending the scroll area.
+The product introduction leads into a scroll-controlled animation that follows tile 06 through split, dispatch, disconnect, reassignment, return, and assembly. The same tile and image grid remain in the scene throughout, and the grid expands to show the final result. Chapter controls provide direct access to each scene. With reduced motion enabled or on a short viewport, those controls switch between still states without extending the scroll area. The fractal artwork starts loading as the reader approaches the sequence.
 
 The separate hands-on simulator uses deterministic local state, synthetic worker durations, and the same illustrative artwork. It assigns at most one active tile to a worker. Disconnecting the desktop returns its unfinished tile to the queue and leaves completed tiles intact. The simulation pauses outside the viewport or in a hidden tab. Both experiences carry a visible Simulation label.
 
