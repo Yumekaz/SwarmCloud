@@ -1,3 +1,4 @@
+import gatewayReady from "./gateway-ready.cjs";
 import assert from "node:assert/strict";
 import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -276,10 +277,7 @@ async function begin() {
       env: { ...process.env, SWARMCLOUD_ORIGIN: base, SWARMCLOUD_BIND: "127.0.0.1", SWARMCLOUD_DATA_DIR: data,
         SWARMCLOUD_TLS_KEY: "", SWARMCLOUD_TLS_CERT: "", SWARMCLOUD_PROXY_PORT: "", SWARMCLOUD_OPERATOR_LOOPBACK_PORT: "" },
       stdio: ["ignore", "ignore", "inherit", "ipc"] });
-    await waitFor(async () => {
-      if (gateway.exitCode !== null) throw Error("Benchmark gateway exited.");
-      try { return (await fetch(base + "/workspace/live", { signal: AbortSignal.timeout(1000) })).ok; } catch { return false; }
-    }, "benchmark gateway");
+    await gatewayReady(gateway);
     report.gatewayStartupMs = round(performance.now() - started);
   }
   const key = (await readFile(resolve(data, "operator-key.txt"), "utf8")).trim();

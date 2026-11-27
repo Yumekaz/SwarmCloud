@@ -1,3 +1,4 @@
+const gatewayReady = require("./gateway-ready.cjs");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
 const { mkdir, mkdtemp, readFile, writeFile } = require("node:fs/promises");
@@ -67,7 +68,7 @@ async function worker(cluster, name, gpu) {
   gateway = spawn(process.execPath, ["live/server.mjs"], { cwd: frontend, windowsHide: true, stdio: ["ignore", "ignore", "inherit", "ipc"],
     env: { ...process.env, SWARMCLOUD_DATA_DIR: data, SWARMCLOUD_ORIGIN: base, SWARMCLOUD_BIND: "127.0.0.1",
       SWARMCLOUD_TLS_KEY: "", SWARMCLOUD_TLS_CERT: "", SWARMCLOUD_OPERATOR_LOOPBACK_PORT: "", SWARMCLOUD_PROXY_PORT: "" } });
-  await until(() => fetch(base + "/workspace/live").then((response) => response.ok, () => false), "gateway");
+  await gatewayReady(gateway);
   browser = await chromium.launch({ channel: "chrome", headless: true });
   operator = await browser.newContext({ viewport: { width: 1440, height: 960 } });
   await api("/owner", { key: (await readFile(resolve(data, "operator-key.txt"), "utf8")).trim() });

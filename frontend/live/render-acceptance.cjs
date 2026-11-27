@@ -1,3 +1,4 @@
+const gatewayReady = require("./gateway-ready.cjs");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
 const { mkdir, mkdtemp, readFile, writeFile } = require("node:fs/promises");
@@ -30,11 +31,7 @@ async function boot() {
       SWARMCLOUD_TLS_KEY: "", SWARMCLOUD_TLS_CERT: "", SWARMCLOUD_PROXY_PORT: "", SWARMCLOUD_OPERATOR_LOOPBACK_PORT: "" },
     stdio: ["ignore", "pipe", "pipe", "ipc"] });
   for (const stream of [gateway.stdout, gateway.stderr]) stream.on("data", (line) => logs.push(line.toString().trim()));
-  await until(async () => {
-    if (gateway.exitCode !== null) throw Error("Gateway exited: " + logs.at(-1));
-    try { return (await fetch(base + "/workspace/live", { signal: AbortSignal.timeout(750) })).ok; }
-    catch { return false; }
-  }, "gateway startup");
+  await gatewayReady(gateway);
 }
 async function stop() {
   if (!gateway || gateway.exitCode !== null) return;

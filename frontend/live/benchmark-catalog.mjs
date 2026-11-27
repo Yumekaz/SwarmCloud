@@ -10,6 +10,7 @@ const archive = {
   "phase-4b": ["gpu-baseline", "gpu-physical", "gpu-paired-extended"],
   "phase-4c": ["mixed-recheck", "mixed-bounded-recheck"],
   "phase-4d": ["baseline", "physical"],
+  "phase-5a": ["lab-strong", "lab-legacy-control"],
 };
 const notes = {
   "phase-4a": "Phase 4A verification",

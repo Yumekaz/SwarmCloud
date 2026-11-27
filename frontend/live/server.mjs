@@ -517,7 +517,14 @@ if (operatorGateway) {
   await new Promise((callback, reject) => operatorGateway.once("error", reject).listen(Number(conf.operatorOrigin.port || 80), "127.0.0.1", callback));
   console.log("Operator workspace: " + conf.operatorOrigin.origin + "/workspace/live");
 }
-await new Promise((callback, reject) => gateway.once("error", reject).listen(conf.port, conf.host, callback));
+try {
+  await new Promise((callback, reject) => gateway.once("error", reject).listen(conf.port, conf.host, callback));
+} catch (error) {
+  console.error("Could not bind the SwarmCloud gateway:", error.message);
+  privateWeb.close();
+  operatorGateway?.close();
+  process.exit(1);
+}
 console.log(conf.proxied
   ? "Guest origin: " + origin.origin + " (proxy target http://127.0.0.1:" + conf.port + ")"
   : "SwarmCloud live workspace: " + origin.origin + "/workspace/live");
@@ -559,4 +566,5 @@ if (process.send) {
     }
   });
   process.on("disconnect", stop);
+  process.send({ type: "swarmcloud-ready" });
 }

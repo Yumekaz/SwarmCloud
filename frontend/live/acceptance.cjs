@@ -1,3 +1,4 @@
+const gatewayReady = require("./gateway-ready.cjs");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
 const { mkdir, mkdtemp, readFile, writeFile } = require("node:fs/promises");
@@ -42,16 +43,7 @@ async function launch() {
   for (const stream of [gateway.stdout, gateway.stderr]) {
     stream.on("data", (chunk) => evidence.gateway.push(chunk.toString().trim()));
   }
-  await until(async () => {
-    if (gateway.exitCode !== null) throw new Error(evidence.gateway.join("\n"));
-    try {
-      const response = await fetch(base + "/workspace/live", { signal: AbortSignal.timeout(1000) });
-      return response.ok;
-    } catch (error) {
-      evidence.latestReadinessError = error.cause?.code || error.message;
-      return false;
-    }
-  }, "gateway startup");
+  await gatewayReady(gateway);
 }
 async function stop() {
   if (!gateway || gateway.exitCode !== null) return;

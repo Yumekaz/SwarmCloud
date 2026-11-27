@@ -56,6 +56,7 @@ export function launchCraft(element: HTMLDivElement, config: Configure, post: (m
   let qualityWindows = 0;
   let options: Options = { type: "options", distance: config.distance, quality: config.quality, sky: config.sky };
   const frameTimes: number[] = [];
+  let frameWindowStarted = 0;
   const held = new Set<string>();
   let center = { x: -1, z: -1 };
 
@@ -216,18 +217,24 @@ export function launchCraft(element: HTMLDivElement, config: Configure, post: (m
       lastLight = now;
       updateAtmosphere(now);
     }
-    if (prevTime && now - prevTime < 250 && first) frameTimes.push(now - prevTime);
+    if (prevTime && first) {
+      if (!frameWindowStarted) frameWindowStarted = prevTime;
+      frameTimes.push(now - prevTime);
+    }
     prevTime = now;
-    if (frameTimes.length >= 120) {
+    if (frameTimes.length >= 120 || frameTimes.length >= 8 && now - frameWindowStarted >= 2400) {
       frameTimes.sort((a, b) => a - b);
-      const p95 = frameTimes[113];
+      const p95 = frameTimes[Math.ceil(frameTimes.length * .95) - 1];
       if (options.quality === "auto" && ++qualityWindows >= 2 && p95 > 28 && scale < 1.55) {
         scale = Math.min(1.55, scale + .18);
         engine.rendering.engine!.setHardwareScalingLevel(Math.max(1, window.devicePixelRatio / 1.35) * scale);
         qualityWindows = 0;
       }
-      post({ type: "timings", timing: { median: frameTimes[59], p95, frames: frameTimes.length, scale } });
+      const middle = Math.floor(frameTimes.length / 2);
+      const median = frameTimes.length % 2 ? frameTimes[middle] : (frameTimes[middle - 1] + frameTimes[middle]) / 2;
+      post({ type: "timings", timing: { median, p95, frames: frameTimes.length, scale } });
       frameTimes.length = 0;
+      frameWindowStarted = 0;
     }
   });
   engine.world.on("playerEnteredChunk", (x, _y, z) => stream({ x, z }));
@@ -247,6 +254,8 @@ export function launchCraft(element: HTMLDivElement, config: Configure, post: (m
     clearInput();
     engine.setPaused(document.hidden || !hasSlabs || !visible);
     prevTime = 0;
+    frameWindowStarted = 0;
+    frameTimes.length = 0;
   });
   element.addEventListener("keydown", (event) => {
     if (!active) return;
@@ -317,6 +326,8 @@ export function launchCraft(element: HTMLDivElement, config: Configure, post: (m
       visible = value;
       if (!visible) clearInput();
       prevTime = 0;
+      frameWindowStarted = 0;
+      frameTimes.length = 0;
       engine.setPaused(document.hidden || !hasSlabs || !visible);
     },
     play() {

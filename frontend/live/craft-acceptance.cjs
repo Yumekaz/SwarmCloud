@@ -1,3 +1,4 @@
+const gatewayReady = require("./gateway-ready.cjs");
 const assert = require("node:assert/strict");
 const { spawn } = require("node:child_process");
 const { mkdir, mkdtemp, readFile, writeFile } = require("node:fs/promises");
@@ -30,10 +31,7 @@ async function boot(data) {
       SWARMCLOUD_PROXY_PORT: "", SWARMCLOUD_OPERATOR_LOOPBACK_PORT: "" },
     stdio: ["ignore", "pipe", "pipe", "ipc"] });
   for (const stream of [gateway.stdout, gateway.stderr]) stream.on("data", (lines) => diagnostics.push(lines.toString().trim()));
-  await until(async () => {
-    if (gateway.exitCode !== null) throw Error(diagnostics.at(-1));
-    try { return (await fetch(base + "/workspace/playground", { signal: AbortSignal.timeout(1500) })).ok; } catch { return false; }
-  }, "isolated gateway");
+  await gatewayReady(gateway);
 }
 
 async function stopGateway() {
@@ -65,12 +63,23 @@ async function worker(cluster, name) {
       constructor(url, protocols) {
         super(url, protocols);
         if (new URL(url).pathname !== "/api/live/worker") return;
+        window.craftWorkerSocket = this;
         this.addEventListener("message", ({ data }) => {
-          if (!window.dropChunk || typeof data !== "string" ||
-            JSON.parse(data).payload?.params?.args?.[0] !== "swarmcloud-aster-chunk-v1") return;
-          window.dropChunk = false;
-          this.close(4000, "Acceptance: lost while generating terrain");
+          if (window.holdChunk && typeof data === "string" &&
+            JSON.parse(data).payload?.params?.args?.[0] === "swarmcloud-aster-chunk-v1") {
+            window.activeTerrainSequence = JSON.parse(data).sequence;
+          }
         });
+      }
+      send(data) {
+        if (window.holdChunk && typeof data === "string") {
+          const reply = JSON.parse(data);
+          if (reply.sequence === window.activeTerrainSequence && reply.type === "Response") {
+            window.heldChunk = () => { if (this.readyState === WebSocket.OPEN) super.send(data); };
+            return;
+          }
+        }
+        super.send(data);
       }
     };
   });
@@ -84,11 +93,11 @@ async function worker(cluster, name) {
   return device;
 }
 
-async function launch(mode) {
+async function launch(mode, waitForScene = true) {
   await page.getByRole("combobox", { name: /^Generation/ }).selectOption(mode);
   await page.getByRole("button", { name: "Launch world", exact: true }).click();
   const frame = page.frameLocator(embedded);
-  await frame.getByRole("button", { name: "Explore world" }).waitFor({ timeout: 25000 });
+  if (waitForScene) await frame.getByRole("button", { name: "Explore world" }).waitFor({ timeout: 25000 });
   return frame;
 }
 
@@ -106,7 +115,7 @@ async function launch(mode) {
   const cluster = "/clusters/" + id;
   const peer = "/clusters/" + (await api("/clusters", { name: "Isolation fixture" })).id;
   const alpha = await worker(cluster, "Chrome A");
-  await worker(cluster, "Chrome B");
+  const beta = await worker(cluster, "Chrome B");
   const { voxelWindow, voxelInput, voxelBytes } = await import("./voxel-world.mjs");
   const { openWasiKernel } = await import("./wasi-kernel.mjs");
   const oracle = openWasiKernel(await WebAssembly.compile(await readFile(join(frontend, ".live/voxel-chunk.wasm"))));
@@ -182,22 +191,38 @@ async function launch(mode) {
   evidence.savedEdits = edited.length;
   await page.getByRole("button", { name: "Close world" }).click();
 
-  await alpha.evaluate(() => { window.dropChunk = true; });
+  const browsers = [{ name: "Chrome A", page: alpha }, { name: "Chrome B", page: beta }];
+  await Promise.all(browsers.map(({ page }) => page.evaluate(() => { window.holdChunk = true; })));
   const [windowResponse, newFrame] = await Promise.all([page.waitForResponse((response) => response.ok() &&
-    response.request().method() === "POST" && new URL(response.url()).pathname === "/api/live" + cluster + "/renders"), launch("swarm")]);
+    response.request().method() === "POST" && new URL(response.url()).pathname === "/api/live" + cluster + "/renders"), launch("swarm", false)]);
   frame = newFrame;
   const firstSwarm = await windowResponse.json();
+  const departing = await until(async () => {
+    const current = await Promise.all(browsers.map(({ page }) => page.evaluate(() => Boolean(window.heldChunk))));
+    return browsers[current.findIndex(Boolean)];
+  }, "a browser holding its first terrain reply");
+  const survivor = browsers.find((entry) => entry !== departing);
+  await departing.page.evaluate(() => {
+    window.holdChunk = false;
+    window.heldChunk = null;
+    window.craftWorkerSocket.close(4000, "Acceptance: lost with an unreturned terrain chunk");
+  });
+  await survivor.page.evaluate(() => {
+    window.holdChunk = false;
+    window.heldChunk?.();
+    window.heldChunk = null;
+  });
   const handoff = page.locator(".craft-handoff");
   await handoff.filter({ hasText: /verified/ }).waitFor({ timeout: 20000 });
   evidence.handoff = await handoff.innerText();
   const events = await api(cluster + "/renders/" + firstSwarm.id + "/events");
   assert(events.some(({ kind, text }) => kind === "retry" && text.includes("Worker lost while processing chunk")));
   assert(events.some(({ kind, retry, text }) => kind === "dispatch" && retry && text.startsWith("Reassigned chunk")));
-  const highlighted = page.locator(".craft-device").filter({ hasText: "Chrome A" });
+  const highlighted = page.locator(".craft-device").filter({ hasText: departing.name });
   await highlighted.click();
   assert.equal(await highlighted.getAttribute("aria-pressed"), "true");
   await page.locator('.craft-cell[data-muted="true"]').first().waitFor();
-  const owned = page.getByRole("button", { name: /^Chunk .* ready .* Chrome B/ }).first();
+  const owned = page.getByRole("button", { name: new RegExp("^Chunk .* ready .* " + survivor.name) }).first();
   await owned.click();
   await page.getByText("Transit est.", { exact: true }).waitFor();
   await page.locator(".craft-observatory__numbers").getByText("0 / 0", { exact: true }).waitFor({ timeout: 18000 });
