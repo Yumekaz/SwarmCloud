@@ -3,6 +3,7 @@ import { existsSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { frontend, projectRoot, loadKernel, preparedBroker, preparedSource as upstream, revision, runtime } from "./config.mjs";
+import { checkBuildTools } from "./preflight.mjs";
 
 const source = "https://github.com/wasimoff/wasimoff.git";
 const go = process.env.SWARMCLOUD_GO || "go";
@@ -12,10 +13,8 @@ function run(command, args, cwd, options = {}) {
   execFileSync(command, args, { cwd, stdio: "inherit", ...options });
 }
 
-// Check the host tools before starting the downloads.
-run("git", ["--version"], frontend);
-run(go, ["version"], frontend);
-run(yarn, ["--version"], frontend, { shell: process.platform === "win32" });
+console.log("Build tools:", checkBuildTools());
+await mkdir(runtime, { recursive: true, mode: 0o700 });
 
 if (!existsSync(upstream)) {
   await mkdir(dirname(upstream), { recursive: true });

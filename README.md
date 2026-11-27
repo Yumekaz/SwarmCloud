@@ -17,6 +17,8 @@ The Node gateway starts Next.js on loopback and runs the pinned Wasimoff broker 
 
 ## Run locally
 
+For the v1.0.0 release candidate, start with the [operator guide](docs/OPERATOR.md). It covers installation on another computer, startup, LAN invitations, backup, restore and troubleshooting.
+
 To host your own workspace, install Git, Node, Go, and Corepack, then run these commands from the repository root on Windows:
 
 ```powershell

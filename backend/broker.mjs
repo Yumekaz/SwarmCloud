@@ -16,12 +16,15 @@ export function brokerManager(kernels, onExit) {
   const brokers = new Map();
   const children = new Set();
   const ready = new Set();
+  let closing = false;
   return {
     get(cluster) {
+      if (closing) return Promise.reject(new Error("The broker manager is shutting down."));
       if (brokers.has(cluster)) return brokers.get(cluster);
       if (brokers.size >= 8) return Promise.reject(new Error("The active broker limit has been reached."));
       const boot = (async () => {
         const address = "127.0.0.1:" + await freePort();
+        if (closing) throw new Error("The broker manager is shutting down.");
         const base = "http://" + address;
         const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.toUpperCase().startsWith("WASIMOFF_")));
         Object.assign(env, {
@@ -77,6 +80,12 @@ export function brokerManager(kernels, onExit) {
     },
     online(cluster) { return ready.has(cluster); },
     async interrupt(cluster) { (await brokers.get(cluster))?.child.kill(); },
-    close() { for (const child of children) child.kill(); },
+    close() {
+      closing = true;
+      return Promise.all([...children].map((child) => new Promise((resolve) => {
+        child.once("close", resolve);
+        child.kill();
+      })));
+    },
   };
 }

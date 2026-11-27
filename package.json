@@ -1,6 +1,6 @@
 {
   "name": "swarmcloud",
-  "version": "0.1.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "workspaces": [
     "frontend",
@@ -23,10 +23,12 @@
     "live:test:gpu": "npm run live:test:gpu --workspace swarmcloud-backend --",
     "live:test:craft": "npm run live:test:craft --workspace swarmcloud-backend --",
     "live:test:unit": "npm run live:test:unit --workspace swarmcloud-backend --",
+    "live:test:release": "npm run live:test:release --workspace swarmcloud-backend --",
     "live:bench": "npm run live:bench --workspace swarmcloud-backend --",
     "live:analyze": "npm run live:analyze --workspace swarmcloud-backend --",
     "live:calibrate": "npm run live:calibrate --workspace swarmcloud-backend --",
-    "live:cold": "npm run live:cold --workspace swarmcloud-backend --"
+    "live:cold": "npm run live:cold --workspace swarmcloud-backend --",
+    "release:pack": "node scripts/package-release.mjs"
   },
   "overrides": {
     "noa-engine": {

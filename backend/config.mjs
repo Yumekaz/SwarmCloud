@@ -11,6 +11,7 @@ export const frontend = resolve(projectRoot, "frontend");
 export const gatewayEntry = resolve(projectRoot, "backend/server.mjs");
 export const revision = "e6c01d2afd2b7c5527d0e966f1be72aaf9f68581";
 export const runtime = resolve(frontend, ".live");
+export const dataDirectory = () => resolve(frontend, process.env.SWARMCLOUD_DATA_DIR || runtime);
 const legacySource = resolve(frontend, "../research/wasimoff");
 export const preparedSource = resolve(runtime, "wasimoff");
 export const upstream = existsSync(preparedSource) || !existsSync(legacySource) ? preparedSource : legacySource;
@@ -27,8 +28,8 @@ export async function loadKernel(source = upstream) {
 }
 
 export async function configuration() {
-  const data = resolve(frontend, process.env.SWARMCLOUD_DATA_DIR || runtime);
-  await mkdir(data, { recursive: true });
+  const data = dataDirectory();
+  await mkdir(data, { recursive: true, mode: 0o700 });
   const origin = new URL(process.env.SWARMCLOUD_ORIGIN || "http://127.0.0.1:3000");
   const cert = process.env.SWARMCLOUD_TLS_CERT;
   const key = process.env.SWARMCLOUD_TLS_KEY;

@@ -475,7 +475,8 @@ export function makeRenders({ store, brokers, changed, workerPool, projectCapaci
     active.set(job.cluster, run);
     if (run.limits) projectCapacity(job.cluster);
     changed(job.cluster);
-    return execute(run, slots).catch((error) => { active.delete(job.cluster); console.error("Render finalization:", String(error)); changed(job.cluster); });
+    run.done = execute(run, slots).catch((error) => { active.delete(job.cluster); console.error("Render finalization:", String(error)); changed(job.cluster); });
+    return run.done;
   }
 
   function resume() {
@@ -588,9 +589,11 @@ export function makeRenders({ store, brokers, changed, workerPool, projectCapaci
     },
     close() {
       closing = true;
-      for (const run of active.values()) {
+      const runs = [...active.values()];
+      for (const run of runs) {
         run.controller.abort();
       }
+      return Promise.all(runs.map(({ done }) => done));
     },
   };
 }

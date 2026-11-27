@@ -1,6 +1,6 @@
 {
   "name": "swarmcloud-backend",
-  "version": "0.1.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "dependencies": {
     "next": "16.4.6",
@@ -23,6 +23,7 @@
     "live:test:gpu": "node tests/gpu-acceptance.cjs",
     "live:test:craft": "node tests/craft-acceptance.cjs",
     "live:test:unit": "node --test tests/checkpoint.test.mjs",
+    "live:test:release": "node tests/release-acceptance.cjs",
     "live:bench": "node benchmarks/benchmark.mjs",
     "live:analyze": "node benchmarks/analyze-lab.mjs",
     "live:calibrate": "node benchmarks/calibrate-benchmark.mjs",
