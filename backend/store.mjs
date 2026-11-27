@@ -31,6 +31,7 @@ export function makeStore(directory) {
   }
 
   return {
+    close: () => db.close(),
     renders: renderStore(db, appendEvent, (id) => good.run(id)),
     health(id) { return health.get(id) ?? { accepted: 0, invalid: 0, blockedUntil: 0 }; },
     invalid(id) {

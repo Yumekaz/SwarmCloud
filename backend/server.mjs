@@ -20,8 +20,12 @@ import { openWasiKernel } from "../shared/wasi-kernel.mjs";
 import { voxelRef } from "../shared/voxel-world.mjs";
 import { makeHostPool } from "./host-pool.mjs";
 import { gpuBenchmarkProfile } from "../shared/gpu-policy.mjs";
+import { claimDataDirectory } from "./data-directory.mjs";
+import { assertPrepared } from "./preflight.mjs";
 
 const conf = await configuration();
+await assertPrepared();
+const releaseDataDirectory = claimDataDirectory(conf.data);
 const { origin } = conf;
 const moduleDir = resolve(runtime, "provider");
 if ((await readFile(resolve(moduleDir, "revision.txt"), "utf8")).trim() !== revision) throw new Error("Run npm run live:prepare.");
@@ -499,11 +503,15 @@ async function handle(req, res, requestOrigin) {
 }
 
 function makeGateway(requestOrigin, tls) {
-  const handler = (req, res) => void handle(req, res, requestOrigin);
+  const handler = (req, res) => {
+    if (shuttingDown) return json(res, { error: "SwarmCloud is shutting down." }, 503);
+    void handle(req, res, requestOrigin);
+  };
   const server = tls ? createHttpsServer(tls, handler) : createServer(handler);
   server.headersTimeout = 10_000;
   server.requestTimeout = 25_000;
   server.on("upgrade", (req, socket, head) => {
+    if (shuttingDown) return socket.end("HTTP/1.1 503 Service Unavailable\r\nConnection: close\r\n\r\n");
     if (req.headers.host !== requestOrigin.host || req.url !== "/api/live/worker") {
       return socket.end("HTTP/1.1 404 Not Found\r\nConnection: close\r\n\r\n");
     }
@@ -511,6 +519,7 @@ function makeGateway(requestOrigin, tls) {
   });
   return server;
 }
+let shuttingDown = false;
 const gateway = makeGateway(origin, conf.tls);
 const operatorGateway = conf.operatorOrigin ? makeGateway(conf.operatorOrigin, null) : null;
 if (operatorGateway) {
@@ -535,23 +544,34 @@ const heartbeat = setInterval(() => {
 const recovery = setInterval(() => {
   try { renders.resume(); } catch (error) { console.error("Recovery:", String(error)); }
 }, 250);
-let shuttingDown = false;
-function stop() {
+async function stop() {
   if (shuttingDown) return;
   shuttingDown = true;
   clearInterval(heartbeat);
   clearInterval(recovery);
   for (const timer of publications.values()) clearTimeout(timer);
   for (const listeners of subscribers.values()) for (const { res } of listeners) res.end();
-  renders.close();
+  const checkpoints = renders.close();
   sockets.close();
   host.close();
   verifier.close();
-  brokers.close();
-  privateWeb.close();
-  operatorGateway?.close();
-  gateway.close(() => process.exit(0));
-  setTimeout(() => process.exit(0), 2000).unref();
+  const brokersStopped = brokers.close();
+  const listenersStopped = [privateWeb, operatorGateway, gateway].filter(Boolean).map((server) =>
+    new Promise((resolve) => server.close(resolve)));
+  const deadline = setTimeout(() => {
+    console.error("Shutdown deadline reached. Committed jobs will be recovered on restart.");
+    process.exit(1);
+  }, 8000);
+  try {
+    await Promise.all([checkpoints, brokersStopped, ...listenersStopped]);
+    store.close();
+    releaseDataDirectory();
+    clearTimeout(deadline);
+    process.exit(0);
+  } catch (error) {
+    console.error("Could not finish shutdown:", error.message);
+    process.exit(1);
+  }
 }
 process.on("SIGINT", stop);
 process.on("SIGTERM", stop);

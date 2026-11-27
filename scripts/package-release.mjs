@@ -1,0 +1,26 @@
+import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
+import { createReadStream } from "node:fs";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
+import { resolve } from "node:path";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const git = (...args) => execFileSync("git", args, { cwd: root, encoding: "utf8", windowsHide: true }).trim();
+if (git("status", "--porcelain")) throw new Error("Commit the release source before packaging.");
+const commit = git("rev-parse", "HEAD");
+const { version } = JSON.parse(await readFile(resolve(root, "package.json"), "utf8"));
+const forbidden = /(?:^|\/)(?:\.live|research|node_modules|\.next|\.env[^/]*)(?:\/|$)|(?:^|\/)operator-key\.txt$|\.(?:pem|pfx|key|sqlite|log)$/i;
+const paths = git("ls-tree", "-r", "--name-only", "HEAD").split(/\r?\n/);
+const privatePath = paths.find((path) => forbidden.test(path));
+if (privatePath) throw new Error("Unexpected release path: " + privatePath);
+const output = resolve(root, "release");
+await mkdir(output, { recursive: true });
+const name = "SwarmCloud-v" + version;
+const archive = resolve(output, name + ".zip");
+git("archive", "--format=zip", "--prefix=" + name + "/", "--output=" + archive, commit);
+const digest = createHash("sha256");
+for await (const chunk of createReadStream(archive)) digest.update(chunk);
+await writeFile(archive + ".sha256", digest.digest("hex") + "  " + name + ".zip\n");
+await writeFile(resolve(output, name + ".source.txt"), "Source commit " + commit + "\n");
+console.log("Packaged " + archive + " from " + commit);
