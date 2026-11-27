@@ -238,9 +238,19 @@ async function launch(mode, waitForScene = true) {
   const owned = page.getByRole("button", { name: new RegExp("^Chunk .* ready .* " + survivor.name) }).first();
   await owned.click();
   await page.getByText("Transit est.", { exact: true }).waitFor();
-  // The browser may finish the rest of a slow window locally. The persisted
-  // handoff above proves the remote recovery and the stage must remain playable.
-  await frame.getByRole("button", { name: "Explore world" }).click({ timeout: 30000 });
+  // Observatory controls can scroll the frame out of view. The renderer pauses
+  // there, so return to the stage before waiting for a button created by a frame.
+  await page.locator(embedded).scrollIntoViewIfNeeded();
+  try {
+    await frame.getByRole("button", { name: "Explore world" }).click({ timeout: 30000 });
+  } catch (error) {
+    console.error("Playground readiness:", JSON.stringify({
+      status: await frame.getByRole("status").allTextContents(),
+      errors: await page.getByRole("alert").allTextContents(),
+      counters: await page.locator(".craft-observatory__numbers").innerText(),
+    }));
+    throw error;
+  }
   await screenshot("swarm-handoff");
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Light theme" }).press("Enter");
