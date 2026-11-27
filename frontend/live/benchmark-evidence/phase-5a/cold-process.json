@@ -1,0 +1,4343 @@
+{
+  "observations": [
+    {
+      "block": 1,
+      "position": 1,
+      "method": "direct",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 2225.865,
+      "firstRawResultsMs": 1120.297,
+      "totalMs": 3346.162,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 0,
+      "route": "browser-WASM"
+    },
+    {
+      "block": 1,
+      "position": 2,
+      "method": "fixed",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 4381.324,
+      "firstRawResultsMs": 1677.095,
+      "totalMs": 6058.419,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 0,
+      "route": "distributed"
+    },
+    {
+      "block": 1,
+      "position": 3,
+      "method": "adaptive",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 5169.119,
+      "firstRawResultsMs": 1236.12,
+      "totalMs": 6405.239,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 9,
+      "route": "distributed"
+    },
+    {
+      "block": 1,
+      "position": 4,
+      "method": "mixed",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 5084.388,
+      "firstRawResultsMs": 1209.931,
+      "totalMs": 6294.3189999999995,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 8,
+      "route": "distributed"
+    },
+    {
+      "block": 2,
+      "position": 1,
+      "method": "fixed",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 4211.435,
+      "firstRawResultsMs": 1470.349,
+      "totalMs": 5681.784000000001,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 0,
+      "route": "distributed"
+    },
+    {
+      "block": 2,
+      "position": 2,
+      "method": "mixed",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 5256.386,
+      "firstRawResultsMs": 1195.402,
+      "totalMs": 6451.7880000000005,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 8,
+      "route": "distributed"
+    },
+    {
+      "block": 2,
+      "position": 3,
+      "method": "direct",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 2375.26,
+      "firstRawResultsMs": 1119.506,
+      "totalMs": 3494.7660000000005,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 0,
+      "route": "browser-WASM"
+    },
+    {
+      "block": 2,
+      "position": 4,
+      "method": "adaptive",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 5147.964,
+      "firstRawResultsMs": 1253.858,
+      "totalMs": 6401.822,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 9,
+      "route": "distributed"
+    },
+    {
+      "block": 3,
+      "position": 1,
+      "method": "mixed",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 5222.83,
+      "firstRawResultsMs": 1234.625,
+      "totalMs": 6457.455,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 6,
+      "route": "distributed"
+    },
+    {
+      "block": 3,
+      "position": 2,
+      "method": "adaptive",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 4886.229,
+      "firstRawResultsMs": 1222.56,
+      "totalMs": 6108.789000000001,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 9,
+      "route": "distributed"
+    },
+    {
+      "block": 3,
+      "position": 3,
+      "method": "fixed",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 4395.051,
+      "firstRawResultsMs": 1495.583,
+      "totalMs": 5890.634,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 0,
+      "route": "distributed"
+    },
+    {
+      "block": 3,
+      "position": 4,
+      "method": "direct",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 2421.784,
+      "firstRawResultsMs": 1138.389,
+      "totalMs": 3560.173,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 0,
+      "route": "browser-WASM"
+    },
+    {
+      "block": 4,
+      "position": 1,
+      "method": "adaptive",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 4962.917,
+      "firstRawResultsMs": 1301.988,
+      "totalMs": 6264.905000000001,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 7,
+      "route": "distributed"
+    },
+    {
+      "block": 4,
+      "position": 2,
+      "method": "direct",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 2386.352,
+      "firstRawResultsMs": 1143.045,
+      "totalMs": 3529.397,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 0,
+      "route": "browser-WASM"
+    },
+    {
+      "block": 4,
+      "position": 3,
+      "method": "mixed",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 5271.444,
+      "firstRawResultsMs": 1297.755,
+      "totalMs": 6569.1990000000005,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 7,
+      "route": "distributed"
+    },
+    {
+      "block": 4,
+      "position": 4,
+      "method": "fixed",
+      "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+      "sourceState": "dirty",
+      "browser": "158.0.8127.88",
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "settings": {
+        "seed": 7253,
+        "replications": 12288,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "heldout-heavy-512"
+      },
+      "setupMs": 4255.121,
+      "firstRawResultsMs": 1646.137,
+      "totalMs": 5901.258,
+      "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+      "gpuBatches": 0,
+      "route": "distributed"
+    }
+  ],
+  "failures": [],
+  "reports": [
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:23:12.948Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "adaptive",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1080.224,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 775.791
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "ready",
+          "consentToRegisteredMs": 1292.891
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "ready",
+          "gpu": {
+            "adapter": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "device": "",
+              "description": "",
+              "timestamps": true,
+              "fallback": false
+            },
+            "setupMs": 17.399999976158142,
+            "compileMs": 83.60000002384186,
+            "samples": [
+              {
+                "arrivals": 8192,
+                "count": 128,
+                "cpuMs": 31.100000023841858,
+                "gpuMs": 15.5,
+                "firstMs": 45.199999928474426,
+                "computeMs": 12.45184,
+                "readbackMs": 0.5
+              },
+              {
+                "arrivals": 32768,
+                "count": 512,
+                "cpuMs": 428.7000000476837,
+                "gpuMs": 58,
+                "firstMs": 51.89999997615814,
+                "computeMs": 47.644672,
+                "readbackMs": 0.5
+              }
+            ]
+          }
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 5169.119,
+        "firstRawResultsMs": 1236.12,
+        "trial": {
+          "serviceMs": 1137,
+          "assemblyMs": 21.571,
+          "submitMs": 42.228,
+          "readyMs": 1179.977,
+          "observedMs": 1213.811,
+          "resultBodyBytes": 12480,
+          "strategy": {
+            "route": "distributed",
+            "unitSize": 512,
+            "workUnits": 24,
+            "slots": 10,
+            "participants": [
+              {
+                "name": "Laptop GPU browser",
+                "slots": 5,
+                "samples": 0,
+                "transportMs": 3.1,
+                "reliability": 1,
+                "rate": 26000,
+                "gpuEligible": true
+              },
+              {
+                "name": "Laptop CPU browser",
+                "slots": 5,
+                "samples": 0,
+                "transportMs": 49.1,
+                "reliability": 1,
+                "rate": 26000,
+                "gpuEligible": false
+              }
+            ],
+            "predictedMs": 932.3000000000002,
+            "calibrationSamples": 0,
+            "allowGPU": true,
+            "version": "finish-time-v2",
+            "selectionMs": 21.405800000000454,
+            "alternatives": [
+              {
+                "route": "local",
+                "predictedMs": 1194.8902399999993,
+                "slots": 15,
+                "unitSize": 64
+              },
+              {
+                "route": "distributed",
+                "predictedMs": 932.3000000000002,
+                "slots": 10,
+                "unitSize": 512
+              }
+            ],
+            "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+            "adjustments": []
+          },
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 1.696
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 7979.2
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 201.44
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 0.888
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 194.746
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.34
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 38.063
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19343
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 40768
+            },
+            "gpuComputeMs": {
+              "count": 9,
+              "sum": 435.356
+            },
+            "gpuReadbackMs": {
+              "count": 9,
+              "sum": 4.2
+            },
+            "gpuSetupMs": {
+              "count": 9,
+              "sum": 1.9
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 29.191
+            },
+            "auditMs": {
+              "count": 1,
+              "sum": 69.628
+            }
+          },
+          "backends": {
+            "cpu": 15,
+            "gpu": 9
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 9,
+              "sum": 0
+            },
+            "executionMs": {
+              "count": 9,
+              "sum": 487.4
+            },
+            "transportEstimateMs": {
+              "count": 9,
+              "sum": 54.501
+            },
+            "replyJsonMs": {
+              "count": 9,
+              "sum": 0.302
+            },
+            "verificationMs": {
+              "count": 9,
+              "sum": 30.192
+            },
+            "aggregationMs": {
+              "count": 9,
+              "sum": 0.094
+            },
+            "persistenceMs": {
+              "count": 9,
+              "sum": 14.322
+            },
+            "dispatchBytes": {
+              "count": 9,
+              "sum": 7258
+            },
+            "resultBytes": {
+              "count": 9,
+              "sum": 14883
+            },
+            "gpuComputeMs": {
+              "count": 9,
+              "sum": 435.356
+            },
+            "gpuReadbackMs": {
+              "count": 9,
+              "sum": 4.2
+            },
+            "gpuSetupMs": {
+              "count": 9,
+              "sum": 1.9
+            },
+            "leaseMs": {
+              "count": 9,
+              "sum": 9.746
+            },
+            "auditMs": {
+              "count": 0,
+              "sum": 0
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 5,
+              "tiles": 10,
+              "gpuTiles": 0,
+              "workerMs": 4890.8,
+              "timedTiles": 10,
+              "peakAssignments": 5,
+              "kernelSlotPercent": 86.03
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 5,
+              "tiles": 14,
+              "gpuTiles": 9,
+              "workerMs": 3088.4,
+              "timedTiles": 14,
+              "peakAssignments": 5,
+              "kernelSlotPercent": 54.325
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 49.1,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 3.1,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 34,
+            "coalescedDispatches": 17
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:23:01.490Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [
+        16
+      ],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "direct",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1012.485,
+      "localInitializationMs": 227.1,
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 2225.865,
+        "firstRawResultsMs": 1120.297,
+        "trial": {
+          "threads": 16,
+          "readyMs": 1114.2999999523163,
+          "computeMs": 14276.599999785423,
+          "tiles": 24,
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605"
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:23:05.820Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "fixed",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1159.793,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 836.238
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 460.586
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 4381.324,
+        "firstRawResultsMs": 1677.095,
+        "trial": {
+          "serviceMs": 1565,
+          "assemblyMs": 21.795,
+          "submitMs": 19.667,
+          "readyMs": 1586.795,
+          "observedMs": 1664.282,
+          "resultBodyBytes": 12480,
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 1.064
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 12803
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 318.184
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 0.96
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 818.057
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.387
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 50.191
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19175
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 41423
+            },
+            "gpuComputeMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuReadbackMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuSetupMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 38.154
+            },
+            "auditMs": {
+              "count": 4,
+              "sum": 310.27
+            }
+          },
+          "backends": {
+            "cpu": 24,
+            "gpu": 0
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "executionMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "transportEstimateMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "replyJsonMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "verificationMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "aggregationMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "persistenceMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "dispatchBytes": {
+              "count": 0,
+              "sum": 0
+            },
+            "resultBytes": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuComputeMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuReadbackMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuSetupMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "leaseMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "auditMs": {
+              "count": 0,
+              "sum": 0
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 6,
+              "tiles": 12,
+              "gpuTiles": 0,
+              "workerMs": 6507.9,
+              "timedTiles": 12,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 69.307
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 6,
+              "tiles": 12,
+              "gpuTiles": 0,
+              "workerMs": 6295.1,
+              "timedTiles": 12,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 67.04
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 59.7,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 2.7,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 33,
+            "coalescedDispatches": 18
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:23:20.439Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "mixed",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1154.154,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 778.159
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "ready",
+          "consentToRegisteredMs": 1179.023
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "ready",
+          "gpu": {
+            "adapter": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "device": "",
+              "description": "",
+              "timestamps": true,
+              "fallback": false
+            },
+            "setupMs": 11.200000047683716,
+            "compileMs": 75.19999992847443,
+            "samples": [
+              {
+                "arrivals": 8192,
+                "count": 128,
+                "cpuMs": 28.5,
+                "gpuMs": 14,
+                "firstMs": 37.10000002384186,
+                "computeMs": 11.927552,
+                "readbackMs": 0.5
+              },
+              {
+                "arrivals": 32768,
+                "count": 512,
+                "cpuMs": 417.60000002384186,
+                "gpuMs": 50.89999997615814,
+                "firstMs": 51.200000047683716,
+                "computeMs": 47.644672,
+                "readbackMs": 0.2999999523162842
+              }
+            ]
+          }
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 5084.388,
+        "firstRawResultsMs": 1209.931,
+        "trial": {
+          "serviceMs": 1159,
+          "assemblyMs": 19.767,
+          "submitMs": 18.84,
+          "readyMs": 1178.767,
+          "observedMs": 1196.753,
+          "resultBodyBytes": 12480,
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 10.804
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 8494.6
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 164.727
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 0.934
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 197.065
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.224
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 54.181
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19343
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 40841
+            },
+            "gpuComputeMs": {
+              "count": 8,
+              "sum": 386.204
+            },
+            "gpuReadbackMs": {
+              "count": 8,
+              "sum": 3.4
+            },
+            "gpuSetupMs": {
+              "count": 8,
+              "sum": 1.3
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 35.057
+            },
+            "auditMs": {
+              "count": 1,
+              "sum": 65.631
+            }
+          },
+          "backends": {
+            "cpu": 16,
+            "gpu": 8
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 8,
+              "sum": 0.518
+            },
+            "executionMs": {
+              "count": 8,
+              "sum": 418.8
+            },
+            "transportEstimateMs": {
+              "count": 8,
+              "sum": 41.74
+            },
+            "replyJsonMs": {
+              "count": 8,
+              "sum": 0.3
+            },
+            "verificationMs": {
+              "count": 8,
+              "sum": 151.524
+            },
+            "aggregationMs": {
+              "count": 8,
+              "sum": 0.068
+            },
+            "persistenceMs": {
+              "count": 8,
+              "sum": 21.137
+            },
+            "dispatchBytes": {
+              "count": 8,
+              "sum": 6452
+            },
+            "resultBytes": {
+              "count": 8,
+              "sum": 13230
+            },
+            "gpuComputeMs": {
+              "count": 8,
+              "sum": 386.204
+            },
+            "gpuReadbackMs": {
+              "count": 8,
+              "sum": 3.4
+            },
+            "gpuSetupMs": {
+              "count": 8,
+              "sum": 1.3
+            },
+            "leaseMs": {
+              "count": 8,
+              "sum": 10.341
+            },
+            "auditMs": {
+              "count": 1,
+              "sum": 65.631
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 6,
+              "tiles": 10,
+              "gpuTiles": 0,
+              "workerMs": 5023.3,
+              "timedTiles": 10,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 72.236
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 6,
+              "tiles": 14,
+              "gpuTiles": 8,
+              "workerMs": 3471.3,
+              "timedTiles": 14,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 49.918
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 50.1,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 3.4,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 35,
+            "coalescedDispatches": 16
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:23:46.733Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "adaptive",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1163.731,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 775.414
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "ready",
+          "consentToRegisteredMs": 1208.625
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "ready",
+          "gpu": {
+            "adapter": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "device": "",
+              "description": "",
+              "timestamps": true,
+              "fallback": false
+            },
+            "setupMs": 12,
+            "compileMs": 77.89999997615814,
+            "samples": [
+              {
+                "arrivals": 8192,
+                "count": 128,
+                "cpuMs": 28.90000009536743,
+                "gpuMs": 17.5,
+                "firstMs": 39.39999997615814,
+                "computeMs": 12.320768,
+                "readbackMs": 1.4000000953674316
+              },
+              {
+                "arrivals": 32768,
+                "count": 512,
+                "cpuMs": 426.7000000476837,
+                "gpuMs": 56.90000009536743,
+                "firstMs": 51.5,
+                "computeMs": 47.972352,
+                "readbackMs": 0.5
+              }
+            ]
+          }
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 5147.964,
+        "firstRawResultsMs": 1253.858,
+        "trial": {
+          "serviceMs": 1149,
+          "assemblyMs": 17.817,
+          "submitMs": 38.201,
+          "readyMs": 1184.03,
+          "observedMs": 1240.726,
+          "resultBodyBytes": 12480,
+          "strategy": {
+            "route": "distributed",
+            "unitSize": 512,
+            "workUnits": 24,
+            "slots": 10,
+            "participants": [
+              {
+                "name": "Laptop GPU browser",
+                "slots": 5,
+                "samples": 0,
+                "transportMs": 3.1,
+                "reliability": 1,
+                "rate": 26000,
+                "gpuEligible": true
+              },
+              {
+                "name": "Laptop CPU browser",
+                "slots": 5,
+                "samples": 0,
+                "transportMs": 40.9,
+                "reliability": 1,
+                "rate": 26000,
+                "gpuEligible": false
+              }
+            ],
+            "predictedMs": 915.8000014305117,
+            "calibrationSamples": 0,
+            "allowGPU": true,
+            "version": "finish-time-v2",
+            "selectionMs": 17.21259999999984,
+            "alternatives": [
+              {
+                "route": "local",
+                "predictedMs": 1194.8902399999993,
+                "slots": 15,
+                "unitSize": 64
+              },
+              {
+                "route": "distributed",
+                "predictedMs": 915.8000014305117,
+                "slots": 10,
+                "unitSize": 512
+              }
+            ],
+            "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+            "adjustments": []
+          },
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 1.648
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 7838.6
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 183.179
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 0.881
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 209.503
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.205
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 46.329
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19343
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 40736
+            },
+            "gpuComputeMs": {
+              "count": 9,
+              "sum": 434.176
+            },
+            "gpuReadbackMs": {
+              "count": 9,
+              "sum": 4.3
+            },
+            "gpuSetupMs": {
+              "count": 9,
+              "sum": 1.5
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 38.723
+            },
+            "auditMs": {
+              "count": 1,
+              "sum": 66.613
+            }
+          },
+          "backends": {
+            "cpu": 15,
+            "gpu": 9
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 9,
+              "sum": 0.629
+            },
+            "executionMs": {
+              "count": 9,
+              "sum": 502.8
+            },
+            "transportEstimateMs": {
+              "count": 9,
+              "sum": 59.943
+            },
+            "replyJsonMs": {
+              "count": 9,
+              "sum": 0.335
+            },
+            "verificationMs": {
+              "count": 9,
+              "sum": 31.225
+            },
+            "aggregationMs": {
+              "count": 9,
+              "sum": 0.078
+            },
+            "persistenceMs": {
+              "count": 9,
+              "sum": 14.502
+            },
+            "dispatchBytes": {
+              "count": 9,
+              "sum": 7258
+            },
+            "resultBytes": {
+              "count": 9,
+              "sum": 14851
+            },
+            "gpuComputeMs": {
+              "count": 9,
+              "sum": 434.176
+            },
+            "gpuReadbackMs": {
+              "count": 9,
+              "sum": 4.3
+            },
+            "gpuSetupMs": {
+              "count": 9,
+              "sum": 1.5
+            },
+            "leaseMs": {
+              "count": 9,
+              "sum": 9.383
+            },
+            "auditMs": {
+              "count": 0,
+              "sum": 0
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 5,
+              "tiles": 8,
+              "gpuTiles": 0,
+              "workerMs": 3954.6,
+              "timedTiles": 8,
+              "peakAssignments": 5,
+              "kernelSlotPercent": 68.836
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 5,
+              "tiles": 16,
+              "gpuTiles": 9,
+              "workerMs": 3884,
+              "timedTiles": 16,
+              "peakAssignments": 5,
+              "kernelSlotPercent": 67.607
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 40.9,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 3.1,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 35,
+            "coalescedDispatches": 16
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:23:42.174Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [
+        16
+      ],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "direct",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1121.327,
+      "localInitializationMs": 295.8,
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 2375.26,
+        "firstRawResultsMs": 1119.506,
+        "trial": {
+          "threads": 16,
+          "readyMs": 1112,
+          "computeMs": 14274.399999976158,
+          "tiles": 24,
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605"
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:23:27.771Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "fixed",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1102.224,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 761.601
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 465.3
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 4211.435,
+        "firstRawResultsMs": 1470.349,
+        "trial": {
+          "serviceMs": 1368,
+          "assemblyMs": 20.606,
+          "submitMs": 18.331,
+          "readyMs": 1388.606,
+          "observedMs": 1453.853,
+          "resultBodyBytes": 12480,
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 1.986
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 12883.1
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 286.678
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 0.851
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 241.567
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.621
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 38.567
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19175
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 41423
+            },
+            "gpuComputeMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuReadbackMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuSetupMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 39.865
+            },
+            "auditMs": {
+              "count": 1,
+              "sum": 87.212
+            }
+          },
+          "backends": {
+            "cpu": 24,
+            "gpu": 0
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "executionMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "transportEstimateMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "replyJsonMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "verificationMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "aggregationMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "persistenceMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "dispatchBytes": {
+              "count": 0,
+              "sum": 0
+            },
+            "resultBytes": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuComputeMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuReadbackMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuSetupMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "leaseMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "auditMs": {
+              "count": 0,
+              "sum": 0
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 6,
+              "tiles": 12,
+              "gpuTiles": 0,
+              "workerMs": 6419.1,
+              "timedTiles": 12,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 78.205
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 6,
+              "tiles": 12,
+              "gpuTiles": 0,
+              "workerMs": 6464,
+              "timedTiles": 12,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 78.752
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 36.7,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 3.2,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 30,
+            "coalescedDispatches": 21
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:23:34.546Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "mixed",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1242.41,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 762.765
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "ready",
+          "consentToRegisteredMs": 1245.647
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "ready",
+          "gpu": {
+            "adapter": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "device": "",
+              "description": "",
+              "timestamps": true,
+              "fallback": false
+            },
+            "setupMs": 12.100000023841858,
+            "compileMs": 86.69999992847443,
+            "samples": [
+              {
+                "arrivals": 8192,
+                "count": 128,
+                "cpuMs": 30.600000023841858,
+                "gpuMs": 16.5,
+                "firstMs": 41.10000002384186,
+                "computeMs": 12.77952,
+                "readbackMs": 0.5
+              },
+              {
+                "arrivals": 32768,
+                "count": 512,
+                "cpuMs": 420.2999999523163,
+                "gpuMs": 57.5,
+                "firstMs": 57.60000002384186,
+                "computeMs": 47.972352,
+                "readbackMs": 0.5
+              }
+            ]
+          }
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 5256.386,
+        "firstRawResultsMs": 1195.402,
+        "trial": {
+          "serviceMs": 1128,
+          "assemblyMs": 19.654,
+          "submitMs": 20.337,
+          "readyMs": 1147.654,
+          "observedMs": 1181.319,
+          "resultBodyBytes": 12480,
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 0.553
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 8619.6
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 208.782
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 0.867
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 71.904
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.276
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 46.391
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19343
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 40856
+            },
+            "gpuComputeMs": {
+              "count": 8,
+              "sum": 387.383
+            },
+            "gpuReadbackMs": {
+              "count": 8,
+              "sum": 2.4
+            },
+            "gpuSetupMs": {
+              "count": 8,
+              "sum": 1.4
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 40.565
+            },
+            "auditMs": {
+              "count": 0,
+              "sum": 0
+            }
+          },
+          "backends": {
+            "cpu": 16,
+            "gpu": 8
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 8,
+              "sum": 0
+            },
+            "executionMs": {
+              "count": 8,
+              "sum": 439.8
+            },
+            "transportEstimateMs": {
+              "count": 8,
+              "sum": 48.263
+            },
+            "replyJsonMs": {
+              "count": 8,
+              "sum": 0.275
+            },
+            "verificationMs": {
+              "count": 8,
+              "sum": 27.872
+            },
+            "aggregationMs": {
+              "count": 8,
+              "sum": 0.13
+            },
+            "persistenceMs": {
+              "count": 8,
+              "sum": 13.069
+            },
+            "dispatchBytes": {
+              "count": 8,
+              "sum": 6452
+            },
+            "resultBytes": {
+              "count": 8,
+              "sum": 13245
+            },
+            "gpuComputeMs": {
+              "count": 8,
+              "sum": 387.383
+            },
+            "gpuReadbackMs": {
+              "count": 8,
+              "sum": 2.4
+            },
+            "gpuSetupMs": {
+              "count": 8,
+              "sum": 1.4
+            },
+            "leaseMs": {
+              "count": 8,
+              "sum": 8.244
+            },
+            "auditMs": {
+              "count": 0,
+              "sum": 0
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 6,
+              "tiles": 10,
+              "gpuTiles": 0,
+              "workerMs": 5090.8,
+              "timedTiles": 10,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 75.219
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 6,
+              "tiles": 14,
+              "gpuTiles": 8,
+              "workerMs": 3528.8,
+              "timedTiles": 14,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 52.139
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 23.5,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 2.8,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 33,
+            "coalescedDispatches": 18
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:24:01.769Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "adaptive",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1012.345,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 758.855
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "ready",
+          "consentToRegisteredMs": 1216.787
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "ready",
+          "gpu": {
+            "adapter": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "device": "",
+              "description": "",
+              "timestamps": true,
+              "fallback": false
+            },
+            "setupMs": 10.299999952316284,
+            "compileMs": 86.89999997615814,
+            "samples": [
+              {
+                "arrivals": 8192,
+                "count": 128,
+                "cpuMs": 28,
+                "gpuMs": 14.5,
+                "firstMs": 38.5,
+                "computeMs": 12.45184,
+                "readbackMs": 0.3999999761581421
+              },
+              {
+                "arrivals": 32768,
+                "count": 512,
+                "cpuMs": 435.39999997615814,
+                "gpuMs": 51.300000071525574,
+                "firstMs": 52.700000047683716,
+                "computeMs": 47.644672,
+                "readbackMs": 0.6000000238418579
+              }
+            ]
+          }
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 4886.229,
+        "firstRawResultsMs": 1222.56,
+        "trial": {
+          "serviceMs": 1139,
+          "assemblyMs": 21.64,
+          "submitMs": 37.512,
+          "readyMs": 1176.479,
+          "observedMs": 1206.325,
+          "resultBodyBytes": 12480,
+          "strategy": {
+            "route": "distributed",
+            "unitSize": 512,
+            "workUnits": 24,
+            "slots": 10,
+            "participants": [
+              {
+                "name": "Laptop GPU browser",
+                "slots": 5,
+                "samples": 0,
+                "transportMs": 3.8,
+                "reliability": 1,
+                "rate": 26000,
+                "gpuEligible": true
+              },
+              {
+                "name": "Laptop CPU browser",
+                "slots": 5,
+                "samples": 0,
+                "transportMs": 50.8,
+                "reliability": 1,
+                "rate": 26000,
+                "gpuEligible": false
+              }
+            ],
+            "predictedMs": 899.755249230769,
+            "calibrationSamples": 0,
+            "allowGPU": true,
+            "version": "finish-time-v2",
+            "selectionMs": 15.839399999999841,
+            "alternatives": [
+              {
+                "route": "local",
+                "predictedMs": 1194.8902399999993,
+                "slots": 15,
+                "unitSize": 64
+              },
+              {
+                "route": "distributed",
+                "predictedMs": 899.755249230769,
+                "slots": 10,
+                "unitSize": 512
+              }
+            ],
+            "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+            "adjustments": []
+          },
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 2.706
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 7973.1
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 162.605
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 0.937
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 73.127
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.313
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 38.142
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19343
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 40786
+            },
+            "gpuComputeMs": {
+              "count": 9,
+              "sum": 434.373
+            },
+            "gpuReadbackMs": {
+              "count": 9,
+              "sum": 4.3
+            },
+            "gpuSetupMs": {
+              "count": 9,
+              "sum": 1.8
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 26.909
+            },
+            "auditMs": {
+              "count": 0,
+              "sum": 0
+            }
+          },
+          "backends": {
+            "cpu": 15,
+            "gpu": 9
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 9,
+              "sum": 0
+            },
+            "executionMs": {
+              "count": 9,
+              "sum": 473
+            },
+            "transportEstimateMs": {
+              "count": 9,
+              "sum": 49.745
+            },
+            "replyJsonMs": {
+              "count": 9,
+              "sum": 0.374
+            },
+            "verificationMs": {
+              "count": 9,
+              "sum": 32.684
+            },
+            "aggregationMs": {
+              "count": 9,
+              "sum": 0.095
+            },
+            "persistenceMs": {
+              "count": 9,
+              "sum": 14.927
+            },
+            "dispatchBytes": {
+              "count": 9,
+              "sum": 7258
+            },
+            "resultBytes": {
+              "count": 9,
+              "sum": 14901
+            },
+            "gpuComputeMs": {
+              "count": 9,
+              "sum": 434.373
+            },
+            "gpuReadbackMs": {
+              "count": 9,
+              "sum": 4.3
+            },
+            "gpuSetupMs": {
+              "count": 9,
+              "sum": 1.8
+            },
+            "leaseMs": {
+              "count": 9,
+              "sum": 9.138
+            },
+            "auditMs": {
+              "count": 0,
+              "sum": 0
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 5,
+              "tiles": 8,
+              "gpuTiles": 0,
+              "workerMs": 3986.8,
+              "timedTiles": 8,
+              "peakAssignments": 5,
+              "kernelSlotPercent": 70.005
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 5,
+              "tiles": 16,
+              "gpuTiles": 9,
+              "workerMs": 3986.3,
+              "timedTiles": 16,
+              "peakAssignments": 5,
+              "kernelSlotPercent": 69.996
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 50.8,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 3.8,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 34,
+            "coalescedDispatches": 17
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:24:15.970Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [
+        16
+      ],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "direct",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1155.073,
+      "localInitializationMs": 249,
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 2421.784,
+        "firstRawResultsMs": 1138.389,
+        "trial": {
+          "threads": 16,
+          "readyMs": 1133.1000000238419,
+          "computeMs": 14084.39999973774,
+          "tiles": 24,
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605"
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:24:09.012Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "fixed",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1118.696,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 782.466
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 542.39
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 4395.051,
+        "firstRawResultsMs": 1495.583,
+        "trial": {
+          "serviceMs": 1417,
+          "assemblyMs": 23.283,
+          "submitMs": 21.583,
+          "readyMs": 1440.283,
+          "observedMs": 1482.134,
+          "resultBodyBytes": 12480,
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 3.498
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 12905.8
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 248.684
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 0.937
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 395.024
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.345
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 55.968
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19175
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 41423
+            },
+            "gpuComputeMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuReadbackMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuSetupMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 33.553
+            },
+            "auditMs": {
+              "count": 3,
+              "sum": 230.47
+            }
+          },
+          "backends": {
+            "cpu": 24,
+            "gpu": 0
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "executionMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "transportEstimateMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "replyJsonMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "verificationMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "aggregationMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "persistenceMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "dispatchBytes": {
+              "count": 0,
+              "sum": 0
+            },
+            "resultBytes": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuComputeMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuReadbackMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuSetupMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "leaseMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "auditMs": {
+              "count": 0,
+              "sum": 0
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 6,
+              "tiles": 12,
+              "gpuTiles": 0,
+              "workerMs": 6437.1,
+              "timedTiles": 12,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 75.713
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 6,
+              "tiles": 12,
+              "gpuTiles": 0,
+              "workerMs": 6468.7,
+              "timedTiles": 12,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 76.084
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 36.7,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 3.2,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 30,
+            "coalescedDispatches": 21
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:23:54.211Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "mixed",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1154.273,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 802.809
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "ready",
+          "consentToRegisteredMs": 1232.151
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "ready",
+          "gpu": {
+            "adapter": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "device": "",
+              "description": "",
+              "timestamps": true,
+              "fallback": false
+            },
+            "setupMs": 13.5,
+            "compileMs": 84.70000004768372,
+            "samples": [
+              {
+                "arrivals": 8192,
+                "count": 128,
+                "cpuMs": 31.800000071525574,
+                "gpuMs": 15,
+                "firstMs": 45.199999928474426,
+                "computeMs": 12.77952,
+                "readbackMs": 0.5
+              },
+              {
+                "arrivals": 32768,
+                "count": 512,
+                "cpuMs": 430.2999999523163,
+                "gpuMs": 51.5,
+                "firstMs": 53.5,
+                "computeMs": 47.710208,
+                "readbackMs": 0.6000000238418579
+              }
+            ]
+          }
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 5222.83,
+        "firstRawResultsMs": 1234.625,
+        "trial": {
+          "serviceMs": 1155,
+          "assemblyMs": 20.151,
+          "submitMs": 23.339,
+          "readyMs": 1175.151,
+          "observedMs": 1211.478,
+          "resultBodyBytes": 12480,
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 0.424
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 9218.3
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 177.204
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 0.838
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 390.098
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.333
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 51.965
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19343
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 40995
+            },
+            "gpuComputeMs": {
+              "count": 6,
+              "sum": 290.783
+            },
+            "gpuReadbackMs": {
+              "count": 6,
+              "sum": 2.2
+            },
+            "gpuSetupMs": {
+              "count": 6,
+              "sum": 1.2
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 31.073
+            },
+            "auditMs": {
+              "count": 3,
+              "sum": 223.89
+            }
+          },
+          "backends": {
+            "cpu": 18,
+            "gpu": 6
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 6,
+              "sum": 0
+            },
+            "executionMs": {
+              "count": 6,
+              "sum": 315.7
+            },
+            "transportEstimateMs": {
+              "count": 6,
+              "sum": 33.27
+            },
+            "replyJsonMs": {
+              "count": 6,
+              "sum": 0.209
+            },
+            "verificationMs": {
+              "count": 6,
+              "sum": 170.321
+            },
+            "aggregationMs": {
+              "count": 6,
+              "sum": 0.201
+            },
+            "persistenceMs": {
+              "count": 6,
+              "sum": 18.088
+            },
+            "dispatchBytes": {
+              "count": 6,
+              "sum": 4838
+            },
+            "resultBytes": {
+              "count": 6,
+              "sum": 9930
+            },
+            "gpuComputeMs": {
+              "count": 6,
+              "sum": 290.783
+            },
+            "gpuReadbackMs": {
+              "count": 6,
+              "sum": 2.2
+            },
+            "gpuSetupMs": {
+              "count": 6,
+              "sum": 1.2
+            },
+            "leaseMs": {
+              "count": 6,
+              "sum": 6.837
+            },
+            "auditMs": {
+              "count": 1,
+              "sum": 76.346
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 6,
+              "tiles": 11,
+              "gpuTiles": 0,
+              "workerMs": 5459.4,
+              "timedTiles": 11,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 78.779
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 6,
+              "tiles": 13,
+              "gpuTiles": 6,
+              "workerMs": 3758.9,
+              "timedTiles": 13,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 54.241
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 36.3,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 3.1,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 32,
+            "coalescedDispatches": 19
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:24:20.513Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "adaptive",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1070.352,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 807.379
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "ready",
+          "consentToRegisteredMs": 1217.118
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "ready",
+          "gpu": {
+            "adapter": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "device": "",
+              "description": "",
+              "timestamps": true,
+              "fallback": false
+            },
+            "setupMs": 13.699999928474426,
+            "compileMs": 89,
+            "samples": [
+              {
+                "arrivals": 8192,
+                "count": 128,
+                "cpuMs": 30.300000071525574,
+                "gpuMs": 16.90000009536743,
+                "firstMs": 38.10000002384186,
+                "computeMs": 12.77952,
+                "readbackMs": 0.30000007152557373
+              },
+              {
+                "arrivals": 32768,
+                "count": 512,
+                "cpuMs": 413.8000000715256,
+                "gpuMs": 51.800000071525574,
+                "firstMs": 54.199999928474426,
+                "computeMs": 48.103424,
+                "readbackMs": 0.3999999761581421
+              }
+            ]
+          }
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 4962.917,
+        "firstRawResultsMs": 1301.988,
+        "trial": {
+          "serviceMs": 1202,
+          "assemblyMs": 23.11,
+          "submitMs": 36.409,
+          "readyMs": 1241.576,
+          "observedMs": 1288.95,
+          "resultBodyBytes": 12480,
+          "strategy": {
+            "route": "distributed",
+            "unitSize": 512,
+            "workUnits": 24,
+            "slots": 10,
+            "participants": [
+              {
+                "name": "Laptop GPU browser",
+                "slots": 5,
+                "samples": 0,
+                "transportMs": 3.3,
+                "reliability": 1,
+                "rate": 26000,
+                "gpuEligible": true
+              },
+              {
+                "name": "Laptop CPU browser",
+                "slots": 5,
+                "samples": 0,
+                "transportMs": 25.7,
+                "reliability": 1,
+                "rate": 26000,
+                "gpuEligible": false
+              }
+            ],
+            "predictedMs": 874.6552492307691,
+            "calibrationSamples": 0,
+            "allowGPU": true,
+            "version": "finish-time-v2",
+            "selectionMs": 16.465900000000147,
+            "alternatives": [
+              {
+                "route": "local",
+                "predictedMs": 1194.8902399999993,
+                "slots": 15,
+                "unitSize": 64
+              },
+              {
+                "route": "distributed",
+                "predictedMs": 874.6552492307691,
+                "slots": 10,
+                "unitSize": 512
+              }
+            ],
+            "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+            "adjustments": []
+          },
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 0.552
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 9028.4
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 188.857
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 0.848
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 295.843
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.235
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 54.495
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19343
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 40891
+            },
+            "gpuComputeMs": {
+              "count": 7,
+              "sum": 338.297
+            },
+            "gpuReadbackMs": {
+              "count": 7,
+              "sum": 3.2
+            },
+            "gpuSetupMs": {
+              "count": 7,
+              "sum": 1.4
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 28.61
+            },
+            "auditMs": {
+              "count": 2,
+              "sum": 160.408
+            }
+          },
+          "backends": {
+            "cpu": 17,
+            "gpu": 7
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 7,
+              "sum": 0
+            },
+            "executionMs": {
+              "count": 7,
+              "sum": 371.1
+            },
+            "transportEstimateMs": {
+              "count": 7,
+              "sum": 44.415
+            },
+            "replyJsonMs": {
+              "count": 7,
+              "sum": 0.265
+            },
+            "verificationMs": {
+              "count": 7,
+              "sum": 168.97
+            },
+            "aggregationMs": {
+              "count": 7,
+              "sum": 0.106
+            },
+            "persistenceMs": {
+              "count": 7,
+              "sum": 11.901
+            },
+            "dispatchBytes": {
+              "count": 7,
+              "sum": 5644
+            },
+            "resultBytes": {
+              "count": 7,
+              "sum": 11552
+            },
+            "gpuComputeMs": {
+              "count": 7,
+              "sum": 338.297
+            },
+            "gpuReadbackMs": {
+              "count": 7,
+              "sum": 3.2
+            },
+            "gpuSetupMs": {
+              "count": 7,
+              "sum": 1.4
+            },
+            "leaseMs": {
+              "count": 7,
+              "sum": 7.335
+            },
+            "auditMs": {
+              "count": 1,
+              "sum": 80.44
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 5,
+              "tiles": 9,
+              "gpuTiles": 0,
+              "workerMs": 4588.4,
+              "timedTiles": 9,
+              "peakAssignments": 5,
+              "kernelSlotPercent": 76.346
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 5,
+              "tiles": 15,
+              "gpuTiles": 7,
+              "workerMs": 4440,
+              "timedTiles": 15,
+              "peakAssignments": 5,
+              "kernelSlotPercent": 73.877
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 25.7,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 3.3,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 32,
+            "coalescedDispatches": 19
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:24:27.840Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [
+        16
+      ],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "direct",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1114.94,
+      "localInitializationMs": 294.2,
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 2386.352,
+        "firstRawResultsMs": 1143.045,
+        "trial": {
+          "threads": 16,
+          "readyMs": 1137.1999999284744,
+          "computeMs": 14320.39999961853,
+          "tiles": 24,
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605"
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:24:40.068Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "fixed",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1126.01,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 762.091
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 493.263
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 4255.121,
+        "firstRawResultsMs": 1646.137,
+        "trial": {
+          "serviceMs": 1528,
+          "assemblyMs": 23.317,
+          "submitMs": 19.374,
+          "readyMs": 1551.317,
+          "observedMs": 1631.775,
+          "resultBodyBytes": 12480,
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 19.085
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 14177.6
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 418.154
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 0.849
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 318.142
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.239
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 53.918
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19175
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 41423
+            },
+            "gpuComputeMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuReadbackMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuSetupMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 35.591
+            },
+            "auditMs": {
+              "count": 2,
+              "sum": 164.078
+            }
+          },
+          "backends": {
+            "cpu": 24,
+            "gpu": 0
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "executionMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "transportEstimateMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "replyJsonMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "verificationMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "aggregationMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "persistenceMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "dispatchBytes": {
+              "count": 0,
+              "sum": 0
+            },
+            "resultBytes": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuComputeMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuReadbackMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "gpuSetupMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "leaseMs": {
+              "count": 0,
+              "sum": 0
+            },
+            "auditMs": {
+              "count": 0,
+              "sum": 0
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 6,
+              "tiles": 12,
+              "gpuTiles": 0,
+              "workerMs": 7077,
+              "timedTiles": 12,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 77.192
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 6,
+              "tiles": 12,
+              "gpuTiles": 0,
+              "workerMs": 7100.6,
+              "timedTiles": 12,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 77.45
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 36.4,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 2.8,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 31,
+            "coalescedDispatches": 20
+          }
+        }
+      }
+    },
+    {
+      "schema": 1,
+      "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+      "created": "2026-11-27T18:24:32.418Z",
+      "mode": "lab",
+      "provenance": {
+        "commit": "b200b92b14311a4e9101ad9c289770f22f40ddb3",
+        "sourceState": "dirty",
+        "verification": "Strong spot checks and bounded replay",
+        "cohort": "One physical laptop · two opted-in Chrome contexts"
+      },
+      "host": {
+        "os": "win32",
+        "architecture": "x64",
+        "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+        "logicalThreads": 16
+      },
+      "browser": "158.0.8127.88",
+      "stage": "unspecified",
+      "resultFormat": "binary",
+      "threads": [],
+      "plannedSlots": {
+        "Laptop CPU browser": 6,
+        "Laptop GPU browser": 6
+      },
+      "coldMethod": "mixed",
+      "compareStrategy": true,
+      "cases": [],
+      "failures": [],
+      "gatewayStartupMs": 1158.411,
+      "providerSetup": [
+        {
+          "name": "Laptop CPU browser",
+          "slots": 6,
+          "gpuStatus": "off",
+          "consentToRegisteredMs": 750.777
+        },
+        {
+          "name": "Laptop GPU browser",
+          "slots": 6,
+          "gpuStatus": "ready",
+          "consentToRegisteredMs": 1250.642
+        }
+      ],
+      "devices": [
+        {
+          "name": "Laptop CPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "off",
+          "gpu": null
+        },
+        {
+          "name": "Laptop GPU browser",
+          "capability": {
+            "threads": 16,
+            "memoryGiB": 16,
+            "webgpu": "available",
+            "wasm": true,
+            "kind": "computer"
+          },
+          "slotLimit": 6,
+          "gpuStatus": "ready",
+          "gpu": {
+            "adapter": {
+              "vendor": "amd",
+              "architecture": "rdna-2",
+              "device": "",
+              "description": "",
+              "timestamps": true,
+              "fallback": false
+            },
+            "setupMs": 10.399999976158142,
+            "compileMs": 78.80000007152557,
+            "samples": [
+              {
+                "arrivals": 8192,
+                "count": 128,
+                "cpuMs": 28.5,
+                "gpuMs": 14.900000095367432,
+                "firstMs": 37.39999997615814,
+                "computeMs": 11.927552,
+                "readbackMs": 0.30000007152557373
+              },
+              {
+                "arrivals": 32768,
+                "count": 512,
+                "cpuMs": 446.3000000715256,
+                "gpuMs": 51.59999990463257,
+                "firstMs": 53,
+                "computeMs": 47.644672,
+                "readbackMs": 0.3999999761581421
+              }
+            ]
+          }
+        }
+      ],
+      "cold": {
+        "settings": {
+          "seed": 7253,
+          "replications": 12288,
+          "arrivals": 32768,
+          "batchSize": 512,
+          "demand": 23,
+          "servers": 4,
+          "targetMs": 250,
+          "kind": "queue-risk",
+          "id": "heldout-heavy-512"
+        },
+        "setupMs": 5271.444,
+        "firstRawResultsMs": 1297.755,
+        "trial": {
+          "serviceMs": 1188,
+          "assemblyMs": 19.422,
+          "submitMs": 47.023,
+          "readyMs": 1207.422,
+          "observedMs": 1281.832,
+          "resultBodyBytes": 12480,
+          "hash": "d37e7668be5557bcf3aa658389ea92b0c3f0ebec73f10df0caea045d12e83605",
+          "statistics": {
+            "n": 12288,
+            "baseline": 7874,
+            "expanded": 3438
+          },
+          "tiles": 24,
+          "phases": {
+            "queueMs": {
+              "count": 24,
+              "sum": 11.795
+            },
+            "executionMs": {
+              "count": 24,
+              "sum": 9292.6
+            },
+            "transportEstimateMs": {
+              "count": 24,
+              "sum": 291.331
+            },
+            "replyJsonMs": {
+              "count": 24,
+              "sum": 1.03
+            },
+            "verificationMs": {
+              "count": 24,
+              "sum": 236.814
+            },
+            "aggregationMs": {
+              "count": 24,
+              "sum": 0.359
+            },
+            "persistenceMs": {
+              "count": 24,
+              "sum": 46.106
+            },
+            "dispatchBytes": {
+              "count": 24,
+              "sum": 19343
+            },
+            "resultBytes": {
+              "count": 24,
+              "sum": 40926
+            },
+            "gpuComputeMs": {
+              "count": 7,
+              "sum": 337.314
+            },
+            "gpuReadbackMs": {
+              "count": 7,
+              "sum": 2.5
+            },
+            "gpuSetupMs": {
+              "count": 7,
+              "sum": 1.5
+            },
+            "leaseMs": {
+              "count": 24,
+              "sum": 27.472
+            },
+            "auditMs": {
+              "count": 1,
+              "sum": 83.008
+            }
+          },
+          "backends": {
+            "cpu": 17,
+            "gpu": 7
+          },
+          "gpuPhases": {
+            "queueMs": {
+              "count": 7,
+              "sum": 1.994
+            },
+            "executionMs": {
+              "count": 7,
+              "sum": 365.8
+            },
+            "transportEstimateMs": {
+              "count": 7,
+              "sum": 147.029
+            },
+            "replyJsonMs": {
+              "count": 7,
+              "sum": 0.253
+            },
+            "verificationMs": {
+              "count": 7,
+              "sum": 186.417
+            },
+            "aggregationMs": {
+              "count": 7,
+              "sum": 0.206
+            },
+            "persistenceMs": {
+              "count": 7,
+              "sum": 20.544
+            },
+            "dispatchBytes": {
+              "count": 7,
+              "sum": 5643
+            },
+            "resultBytes": {
+              "count": 7,
+              "sum": 11586
+            },
+            "gpuComputeMs": {
+              "count": 7,
+              "sum": 337.314
+            },
+            "gpuReadbackMs": {
+              "count": 7,
+              "sum": 2.5
+            },
+            "gpuSetupMs": {
+              "count": 7,
+              "sum": 1.5
+            },
+            "leaseMs": {
+              "count": 7,
+              "sum": 8.197
+            },
+            "auditMs": {
+              "count": 1,
+              "sum": 83.008
+            }
+          },
+          "workers": [
+            {
+              "name": "Laptop CPU browser",
+              "slots": 6,
+              "tiles": 10,
+              "gpuTiles": 0,
+              "workerMs": 5313.1,
+              "timedTiles": 10,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 74.538
+            },
+            {
+              "name": "Laptop GPU browser",
+              "slots": 6,
+              "tiles": 14,
+              "gpuTiles": 7,
+              "workerMs": 3979.5,
+              "timedTiles": 14,
+              "peakAssignments": 6,
+              "kernelSlotPercent": 55.829
+            }
+          ],
+          "rtt": [
+            {
+              "name": "Laptop CPU browser",
+              "rttMs": 44.2,
+              "slots": 6
+            },
+            {
+              "name": "Laptop GPU browser",
+              "rttMs": 2.6,
+              "slots": 6
+            }
+          ],
+          "reassignments": 0,
+          "persistence": {
+            "writes": 33,
+            "coalescedDispatches": 18
+          }
+        }
+      }
+    }
+  ]
+}

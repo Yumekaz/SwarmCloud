@@ -148,6 +148,10 @@ async function launch(mode, waitForScene = true) {
   await page.addInitScript((id) => sessionStorage.setItem("swarmcloud-live-cluster", id), id);
   await page.goto(base + "/workspace/playground");
   await page.getByText("Cluster stream connected", { exact: true }).waitFor();
+  await page.getByText("Graphics and controls", { exact: true }).click();
+  await page.getByRole("combobox", { name: /^View distance/ }).selectOption("2");
+  await page.getByRole("combobox", { name: /^Graphics/ }).selectOption("lite");
+  await page.getByText("Graphics and controls", { exact: true }).click();
   let frame = await launch("local");
   const coords = page.locator(".craft-stage__coords");
   const before = await coords.innerText();
@@ -225,8 +229,12 @@ async function launch(mode, waitForScene = true) {
   const owned = page.getByRole("button", { name: new RegExp("^Chunk .* ready .* " + survivor.name) }).first();
   await owned.click();
   await page.getByText("Transit est.", { exact: true }).waitFor();
-  await page.locator(".craft-observatory__numbers").getByText("0 / 0", { exact: true }).waitFor({ timeout: 18000 });
-  await wait(800);
+  const recoveredWindow = await until(async () => {
+    const detail = await api(cluster + "/renders/" + firstSwarm.id);
+    if (detail.status === "failed") throw Error(detail.error);
+    return detail.status === "completed" && detail;
+  }, "interrupted terrain window completed");
+  assert.equal(recoveredWindow.completed, recoveredWindow.total);
   await frame.getByRole("button", { name: "Explore world" }).click();
   await screenshot("swarm-handoff");
   await page.keyboard.press("Escape");
@@ -241,9 +249,9 @@ async function launch(mode, waitForScene = true) {
   await page.getByRole("complementary", { name: "Observatory" }).scrollIntoViewIfNeeded();
   await screenshot("observatory-mobile");
   evidence.checks.push("An injected browser disconnect interrupted a real Wasimoff chunk, another browser took over, and the committed result appeared in the ownership map and handoff.");
-  await until(async () => !(await api(cluster)).running, "last terrain window");
   await page.setViewportSize({ width: 1440, height: 960 });
   await page.getByRole("button", { name: "Close world" }).click();
+  await until(async () => !(await api(cluster)).running, "closing the world releases the broker", 25000);
   await page.getByText("Compare terrain modes", { exact: true }).click();
   for (const radius of ["1", "2"]) {
     await page.getByRole("combobox", { name: /^Window size/ }).selectOption(radius);

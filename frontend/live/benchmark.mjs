@@ -17,6 +17,10 @@ import { defaultRay, placeRGBA, rayRef } from "./ray-scene.mjs";
 const mode = process.argv[2] ?? "baseline";
 if (!["baseline", "physical", "recovery", "lab"].includes(mode)) throw Error("Use baseline, physical, recovery, or lab.");
 const lab = mode === "lab";
+const cold = process.env.SWARMCLOUD_BENCH_COLD || "";
+if (cold && (!lab || !["direct", "fixed", "mixed", "adaptive"].includes(cold))) {
+  throw Error("Cold lab method must be direct, fixed, mixed, or adaptive.");
+}
 const isolated = lab || mode === "baseline";
 const base = isolated ? "http://127.0.0.1:3016" : process.env.SWARMCLOUD_BENCH_URL ?? "http://127.0.0.1:3000";
 if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(base)) throw Error("Use the operator loopback origin.");
@@ -98,6 +102,7 @@ const selectedCases = ray ? rayCases : monteCarlo ? simulationCases : optimizati
 const onlyCase = process.env.SWARMCLOUD_BENCH_CASE;
 const cases = onlyCase ? selectedCases.filter(({ id }) => id === onlyCase) : selectedCases;
 if (!cases.length) throw Error("No matching benchmark case.");
+if (cold && cases.length !== 1) throw Error("Select one case for a cold lab process.");
 const kernel = ray ? rayRef : monteCarlo ? simulationRef : fractalRef;
 function provenance() {
   try {
@@ -112,7 +117,7 @@ const report = { schema: 1, kernel, created: new Date().toISOString(), mode,
   host: { os: platform(), architecture: arch(), cpu: cpus()[0]?.model, logicalThreads: cpus().length }, browser: null,
   ...(optimization ? { suite, stage: process.env.SWARMCLOUD_BENCH_STAGE ?? "unspecified", resultFormat, threads: [] } : {}),
   ...(namedSlots ? { plannedSlots: Object.fromEntries(namedSlots) } : {}),
-  ...(paired || lab ? { paired: true } : {}),
+  ...(cold ? { coldMethod: cold } : paired || lab ? { paired: true } : {}),
   ...(compareStrategy ? { compareStrategy: true } : {}),
   cases: [], failures: [] };
 const round = (n) => Math.round(n * 1000) / 1000;
@@ -293,7 +298,7 @@ async function begin() {
     ? { executablePath: process.env.SWARMCLOUD_CHROME }
     : process.env.SWARMCLOUD_TEST_BROWSER === "chromium" ? {} : { channel: "chrome" }), headless: true });
   report.browser = browser.version();
-  if (!skipLocal) {
+  if (!skipLocal && (!cold || cold === "direct")) {
     const operator = await browser.newContext();
     await operator.addCookies([{ name: "sc_owner", value: session.slice("sc_owner=".length), url: base }]);
     localPage = await operator.newPage();
@@ -316,7 +321,7 @@ async function begin() {
       });
     }
   }
-  if (paired) return;
+  if (paired || cold === "direct") return;
   report.providerSetup = [];
   for (const name of lab ? workers : ["Host Chrome"]) {
     const device = await (await browser.newContext()).newPage();
@@ -327,7 +332,7 @@ async function begin() {
     const slots = namedSlots?.get(name) ?? 1;
     await device.getByLabel("CPU slots").selectOption(String(slots));
     await device.getByRole("checkbox", { name: /I agree to run/ }).check();
-    const gpu = lab && name === workers[1];
+    const gpu = lab && name === workers[1] && cold !== "fixed";
     if (gpu) await device.getByRole("checkbox", { name: /Allow one WebGPU/ }).check();
     const started = performance.now();
     await device.getByRole("button", { name: "Start sharing" }).click();
@@ -340,8 +345,19 @@ async function begin() {
 await mkdir(runtime, { recursive: true });
 await mkdir(resolve(output, ".."), { recursive: true });
 try {
+  const processStarted = performance.now();
   await begin();
-  if (mode === "recovery") {
+  if (cold) {
+    const settings = cases[0];
+    const started = performance.now();
+    const threads = report.threads?.[0];
+    const trial = cold === "direct" ? await localTrial(settings, threads)
+      : await brokerTrial({ ...settings, ...(cold === "adaptive" ? { strategy: "adaptive" } : {}),
+        acceleration: cold === "fixed" ? "cpu" : "auto" }, workers);
+    report.cold = { settings, setupMs: round(started - processStarted),
+      firstRawResultsMs: round(performance.now() - started), trial };
+    console.log(settings.id + " " + cold + " cold setup " + report.cold.setupMs + " ms, first raw results " + report.cold.firstRawResultsMs + " ms");
+  } else if (mode === "recovery") {
     const settings = monteCarlo ? simulationCases.at(-1) : { id: "recovery", width: 1024, height: 768, scene: "valley", iterations: 1200, tileSize: 64 };
     const trial = await brokerTrial(settings, workers, dropWorker);
     report.cases.push({ settings, runs: { recovery: [trial] } });
