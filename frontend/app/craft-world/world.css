@@ -1,0 +1,32 @@
+.craft-frame{position:fixed;inset:0;overflow:hidden;background:radial-gradient(at 66% 5%,#345268,#101e2a 61%,#081520);font-family:var(--font-sans),system-ui,sans-serif;color:#edf8fb;isolation:isolate}
+.craft-frame__canvas,.craft-frame__canvas canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.craft-frame__canvas canvas:focus{outline:none}
+.craft-frame__shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#07131fc4,transparent 24%,transparent 83%,#0b182329)}
+.craft-frame__notice,.craft-frame__enter{position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;justify-items:center;text-align:center;gap:.4rem;padding:.8rem 1.15rem;border-radius:.7rem;color:#f1f9fa;background:#101f2eeb;border:1px solid #94c3cb81;box-shadow:0 12px 36px #03101c4d;font-size:.95rem;max-width:calc(100% - 1.5rem);line-height:1.4}
+.craft-frame__enter{min-width:13rem;font-weight:650}
+.craft-frame__enter span{font-size:1.2rem;color:#89e4d3}
+.craft-frame__enter small{font-size:.67rem;font-weight:400;color:#c1d2d7;white-space:nowrap}
+.craft-frame button:focus-visible{outline:2px solid #8ce8dc;outline-offset:2px}
+.craft-frame button:hover{border-color:#c3f4e9}
+.craft-hotbar{position:absolute;bottom:1.52rem;left:50%;transform:translateX(-50%);display:flex;gap:.25rem;padding:.24rem;border:1px solid #98bbb960;border-radius:.55rem;background:#0d1c28dc}
+.craft-hotbar button,.craft-touch-actions button{position:relative;display:grid;place-items:center;width:2.35rem;height:2.35rem;border:1px solid #a5bfbc49;border-radius:.32rem;color:#f1fafc;background:#1d303be8}
+.craft-hotbar button[aria-pressed="true"]{border-color:#8fedd9;background:#294449}
+.craft-hotbar small{position:absolute;top:.08rem;left:.2rem;font-size:.57rem;color:#d8e6e4}
+.craft-hotbar i{display:block;width:.94rem;height:.94rem;border:1px solid #ffffff50;border-right-color:#0007;border-bottom-color:#0007;border-radius:.13rem;box-shadow:0 3px 4px #01050b65;transform:rotate(-8deg)}
+.craft-frame__target,.craft-frame__saved{position:absolute;bottom:.36rem;color:#e5f4f3;margin:0;font-size:.67rem;text-shadow:0 1px 4px #000}
+.craft-frame__target{left:50%;transform:translateX(-50%);white-space:nowrap}
+.craft-frame__saved{left:.68rem;bottom:.58rem}
+.craft-crosshair{display:block;position:absolute;top:calc(50% - 3px);left:calc(50% - 3px);width:7px;height:7px;border:1px solid #fff9;border-radius:50%;box-shadow:0 0 3px #11202d;pointer-events:none}
+.craft-touch-actions,.craft-touch-hint{display:none}
+@media (pointer:coarse){
+ .craft-touch-hint{display:block}
+ .craft-desktop-hint{display:none}
+ .craft-touch-actions{display:flex;justify-content:space-between;position:absolute;inset:auto .5rem 4.75rem;pointer-events:none}
+ .craft-touch-actions > div{display:grid;gap:.22rem;align-content:end;pointer-events:auto}
+ .craft-touch-actions button{touch-action:none;user-select:none;min-width:2.6rem;min-height:2.6rem}
+ .craft-dpad{grid-template-columns:repeat(3,auto)}
+ .craft-dpad button:first-child{grid-column:2}
+ .craft-dpad button:nth-child(2){grid-column:1}
+ .craft-touch-edit button{width:3.4rem;font-size:.69rem}
+ .craft-frame__saved{bottom:4.5rem}
+}

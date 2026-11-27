@@ -18,11 +18,27 @@ import { hostId } from "./host-pool.mjs";
 import { calibrateService, serviceSample } from "./strategy-calibration.mjs";
 import { gpuBenchmarkProfile, gpuCost, gpuTracePrefix, readGPUTiming } from "./gpu-policy.mjs";
 import { acceptsRay, defaultRay, rayInput, rayParameters } from "./ray-scene.mjs";
+import { acceptsVoxel, partitionVoxel, voxelInput, voxelParameters, voxelWindow } from "./voxel-world.mjs";
 
 const payload = (name, fields = {}) => ({ "@type": "wasimoff/" + name, ...fields });
 const response = (sequence, name) => decodeEnvelope(JSON.stringify({
   type: "Response", sequence, payload: payload(name),
 }));
+
+test("terrain policy bounds seeds and unique signed chunk coordinates and keeps probes private", () => {
+  const center = { x: -1, z: -1 };
+  const request = { seed: 0xffffffff, preset: "basin", chunks: voxelWindow(center, 2) };
+  const accepted = voxelParameters(request);
+  assert(accepted);
+  assert.equal(partitionVoxel(accepted).length, 25);
+  assert.deepEqual(partitionVoxel(accepted)[0], { ...center, number: 1 });
+  assert(acceptsVoxel(voxelInput(accepted, center)));
+  assert(!acceptsVoxel(voxelInput(accepted, center, 255)));
+  assert(!acceptsVoxel(voxelInput(accepted, { x: -2048, z: 0 })));
+  assert.equal(voxelParameters({ ...request, seed: 2 ** 32 }), null);
+  assert.equal(voxelParameters({ ...request, chunks: [center, center] }), null);
+  assert.equal(voxelParameters({ ...request, chunks: voxelWindow(center, 3) }), null);
+});
 
 test("ray task policy limits scene, geometry, sampling work and binary shape", () => {
   const high = { ...defaultRay, width: 1024, height: 640, samples: 64, depth: 8, tileSize: 96 };

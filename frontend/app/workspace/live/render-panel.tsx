@@ -119,6 +119,10 @@ type WorkloadProps = {
 
 export function LiveWorkloads({ endpoint, jobs, selected, currentRender, select, running, pending, connected, free, perform, referenceResult }: WorkloadProps) {
   const [method, setMethod] = useState("mandelbrot");
+  useEffect(() => {
+    const target = new URLSearchParams(location.search).get("workload");
+    if (target === "mandelbrot" || target === "queue-risk" || target === "ray-trace") setMethod(target);
+  }, []);
   const [strategy, setStrategy] = useState("fixed");
   const [acceleration, setAcceleration] = useState<"cpu" | "auto" | "prefer-gpu">("cpu");
   const [parameters, setParameters] = useState<RenderParameters>(defaultRender);

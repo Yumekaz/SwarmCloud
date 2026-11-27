@@ -7,9 +7,10 @@ export function renderStore(db, appendEvent, acceptedBy = () => {}) {
   ].join("\n"));
 
   const update = db.prepare("UPDATE render_jobs SET summary=?, detail=? WHERE id=? AND cluster=? AND COALESCE(json_extract(summary,'$.revision'),0)=?");
-  const summaries = db.prepare("SELECT summary FROM render_jobs WHERE cluster=? ORDER BY created DESC, rowid DESC LIMIT 12");
+  const summaries = db.prepare("SELECT summary FROM render_jobs WHERE cluster=? AND json_extract(summary,'$.kind') IS NOT 'voxel-chunk' ORDER BY created DESC, rowid DESC LIMIT 12");
+  const terrain = db.prepare("SELECT detail FROM render_jobs WHERE cluster=? AND json_extract(summary,'$.kind') IS 'voxel-chunk' ORDER BY created DESC, rowid DESC LIMIT 1");
   const detail = db.prepare("SELECT detail FROM render_jobs WHERE id=? AND cluster=?");
-  const recent = db.prepare("SELECT detail FROM render_jobs WHERE cluster=? ORDER BY created DESC, rowid DESC LIMIT 8");
+  const recent = db.prepare("SELECT detail FROM render_jobs WHERE cluster=? AND json_extract(summary,'$.kind') IS NOT 'voxel-chunk' ORDER BY created DESC, rowid DESC LIMIT 8");
   const tile = db.prepare("INSERT INTO render_tiles VALUES (?,?,?,?) ON CONFLICT(job, number) DO NOTHING");
   const page = db.prepare("SELECT number, ordinal, counts FROM render_tiles WHERE job=? AND ordinal>? ORDER BY ordinal LIMIT 16");
   const all = db.prepare("SELECT number, counts FROM render_tiles WHERE job=? ORDER BY number");
@@ -73,8 +74,8 @@ export function renderStore(db, appendEvent, acceptedBy = () => {}) {
       const { tiles, ...summary } = job;
       transaction(() => {
         db.prepare("INSERT INTO render_jobs VALUES (?,?,?,?,?)").run(job.id, job.cluster, job.created, JSON.stringify(summary), JSON.stringify(job));
-        db.prepare("DELETE FROM render_jobs WHERE cluster=? AND id NOT IN (SELECT id FROM render_jobs WHERE cluster=? ORDER BY created DESC, rowid DESC LIMIT 12)")
-          .run(job.cluster, job.cluster);
+        db.prepare("DELETE FROM render_jobs WHERE cluster=? AND (json_extract(summary,'$.kind') IS 'voxel-chunk')=? AND id NOT IN (SELECT id FROM render_jobs WHERE cluster=? AND (json_extract(summary,'$.kind') IS 'voxel-chunk')=? ORDER BY created DESC, rowid DESC LIMIT 12)")
+          .run(job.cluster, Number(job.kind === "voxel-chunk"), job.cluster, Number(job.kind === "voxel-chunk"));
         if (event) appendEvent(job.cluster, { ...event, revision: 1 });
       });
     },
@@ -83,6 +84,10 @@ export function renderStore(db, appendEvent, acceptedBy = () => {}) {
     invalidate(job, number, token) { if (token) revokeLease.run(job, number, token); },
     waiting() { return unfinished.all().map(({ detail }) => decode(detail)).filter(({ status }) => status === "waiting"); },
     list(cluster) { return summaries.all(cluster).map(({ summary }) => decode(summary)); },
+    latestTerrain(cluster) {
+      const row = terrain.get(cluster);
+      return row ? decode(row.detail) : null;
+    },
     recentDetails(cluster) { return recent.all(cluster).map(({ detail }) => decode(detail)); },
     get(cluster, id) {
       const row = detail.get(id, cluster);

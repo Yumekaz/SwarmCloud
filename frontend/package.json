@@ -14,13 +14,21 @@
     "live:test": "node live/acceptance.cjs",
     "live:test:render": "node live/render-acceptance.cjs",
     "live:test:gpu": "node live/gpu-acceptance.cjs",
+    "live:test:craft": "node live/craft-acceptance.cjs",
     "live:test:unit": "node --test live/checkpoint.test.mjs",
     "live:bench": "node live/benchmark.mjs"
+  },
+  "overrides": {
+    "noa-engine": {
+      "aabb-3d": "https://codeload.github.com/fenomas/aabb-3d/tar.gz/b928d0a65f64d0014e36231f94f401967a3b49ef",
+      "box-intersect": "https://codeload.github.com/fenomas/box-intersect/tar.gz/383cb9bef2cf7140ca6ca9b705669fb108d1357f"
+    }
   },
   "engines": {
     "node": ">=22.20.0"
   },
   "dependencies": {
+    "@babylonjs/core": "6.49.0",
     "@fontsource-variable/bodoni-moda": "5.3.0",
     "@fontsource-variable/cormorant-garamond": "5.3.0",
     "@fontsource-variable/dm-sans": "5.3.0",
@@ -29,6 +37,7 @@
     "d3-selection": "3.0.0",
     "d3-zoom": "3.0.0",
     "next": "16.4.6",
+    "noa-engine": "0.33.0",
     "pngjs": "7.0.0",
     "qrcode": "1.5.4",
     "react": "19.3.1",

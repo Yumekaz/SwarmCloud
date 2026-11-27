@@ -1,12 +1,10 @@
 import { WebSocket, WebSocketServer } from "ws";
 import { kernelArgs, kernelInput, kernelRef } from "./config.mjs";
-import { fractalRef } from "./mandelbrot.mjs";
-import { simulationRef } from "./queue-simulation.mjs";
-import { rayRef } from "./ray-scene.mjs";
 import { maxBrowserSlots } from "./capacity.mjs";
 import { decodeEnvelope, taskPayload, taskReplyMatches, resources, types, replies, Replies, providerProtocol as protocol } from "./wasimoff-wire.mts";
 
-export function workerSockets({ device, sessions, brokers, changed, record, jobs, renders, registered, eligible }) {
+export function workerSockets({ device, sessions, brokers, changed, record, jobs, renders, workloads, registered, eligible }) {
+  const trustedFiles = [kernelRef, ...workloads.keys()];
   const server = new WebSocketServer({
     noServer: true, maxPayload: 64 * 1024, perMessageDeflate: false,
     handleProtocols: (offered) => offered.has(protocol) ? protocol : false,
@@ -118,7 +116,7 @@ export function workerSockets({ device, sessions, brokers, changed, record, jobs
         const entry = result.entry;
         if (entry.response === types.files && !message.error) {
           const files = message.payload?.files;
-          if (!Array.isArray(files) || files.length !== 4 || ![kernelRef, fractalRef, simulationRef, rayRef].every((hash) => files.includes(hash))) return close();
+          if (!Array.isArray(files) || files.length !== trustedFiles.length || !trustedFiles.every((hash) => files.includes(hash))) return close();
           hasTrustedFiles = true;
         }
         if (entry.assignment) {
@@ -165,7 +163,7 @@ export function workerSockets({ device, sessions, brokers, changed, record, jobs
             if (!payload) return close();
             const { params, info } = payload;
             let number;
-            if ([fractalRef, simulationRef, rayRef].includes(params.binary.ref)) {
+            if (workloads.has(params.binary.ref)) {
               number = renders.assigned(cluster, payload, { id, name, booked: assignments.size + 1,
                 gpu: session.gpuSlots === 1 && session.gpuStatus === "ready" }, () => {
                 if (pending.has(message.sequence, entry)) close();

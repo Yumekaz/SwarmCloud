@@ -16,6 +16,7 @@ import { packTileBatch, tileBatchType } from "./tile-batch.mjs";
 import { slotPolicy } from "./capacity.mjs";
 import { simulationRef, wilson } from "./queue-simulation.mjs";
 import { openWasiKernel } from "./wasi-kernel.mjs";
+import { voxelRef } from "./voxel-world.mjs";
 import { makeHostPool } from "./host-pool.mjs";
 import { gpuBenchmarkProfile } from "./gpu-policy.mjs";
 
@@ -30,7 +31,9 @@ const simulation = await readFile(resolve(runtime, "queue-simulation.wasm"));
 if ("sha256:" + hash(simulation) !== simulationRef) throw new Error("The queue simulation failed checksum verification. Run npm run live:prepare.");
 const ray = await readFile(resolve(runtime, "ray-trace.wasm"));
 if ("sha256:" + hash(ray) !== rayRef) throw new Error("The ray tracer failed checksum verification. Run npm run live:prepare.");
-const workloads = new Map([[fractalRef, fractal], [simulationRef, simulation], [rayRef, ray]]);
+const voxel = await readFile(resolve(runtime, "voxel-chunk.wasm"));
+if ("sha256:" + hash(voxel) !== voxelRef) throw new Error("Prepare the pinned SwarmCraft kernel before starting the gateway.");
+const workloads = new Map([[fractalRef, fractal], [simulationRef, simulation], [rayRef, ray], [voxelRef, voxel]]);
 const kernels = new Map([[kernelRef, kernel], ...workloads]);
 const host = makeHostPool(workloads);
 const verifier = makeHostPool(workloads);
@@ -42,7 +45,9 @@ function audit(payload, signal) {
 }
 const verifySimulation = openWasiKernel(await WebAssembly.compile(simulation));
 const verifyRay = openWasiKernel(await WebAssembly.compile(ray));
-const guestKernels = new Map([["/kernel", kernel], ["/fractal-kernel", fractal], ["/simulation-kernel", simulation], ["/ray-kernel", ray]]);
+const verifyVoxel = openWasiKernel(await WebAssembly.compile(voxel));
+const guestKernels = new Map([["/kernel", kernel], ["/fractal-kernel", fractal], ["/simulation-kernel", simulation], ["/ray-kernel", ray],
+  ["/voxel-kernel", voxel]]);
 const operatorFile = resolve(conf.data, "operator-key.txt");
 try { await writeFile(operatorFile, token() + "\n", { flag: "wx", mode: 0o600 }); }
 catch (error) { if (error.code !== "EEXIST") throw error; }
@@ -133,6 +138,7 @@ function snapshot(cluster) {
       ...job, statistics: { ...job.statistics, checkpoints: job.statistics.checkpoints.slice(-1) },
     } : job),
     currentRender: history[0] ? store.renders.get(cluster.id, history[0].id) : null,
+    terrain: store.renders.latestTerrain(cluster.id),
     workers: store.devices(cluster.id).map(({ id, name, capability }) => ({
       id, name, capability: capability && JSON.parse(capability), ...workerState(id),
     })),
@@ -169,7 +175,7 @@ function registered(cluster, worker) {
     text: session.name + (session.joined ? " reconnected to Wasimoff." : " registered with Wasimoff.") });
   session.joined = true;
 }
-const renders = makeRenders({ store: store.renders, brokers, changed, host, verifySimulation, verifyRay, audit,
+const renders = makeRenders({ store: store.renders, brokers, changed, host, verifySimulation, verifyRay, verifyVoxel, audit,
   strong: !process.send || conf.secure || process.env.SWARMCLOUD_VERIFICATION !== "legacy",
   eligible: (cluster, id) => store.eligible(cluster, id) && sessions.get(id)?.sharing === true,
   workerResult(cluster, id) {
@@ -190,7 +196,7 @@ const renders = makeRenders({ store: store.renders, brokers, changed, host, veri
     for (const { id } of store.devices(cluster)) sessions.get(id)?.publishCapacity?.();
   },
 });
-const sockets = workerSockets({ device, sessions, brokers, changed, record, jobs, renders, registered, eligible: store.eligible });
+const sockets = workerSockets({ device, sessions, brokers, changed, record, jobs, renders, workloads, registered, eligible: store.eligible });
 
 async function runReference(cluster) {
   if (jobs.has(cluster) || renders.active(cluster)) throw failure(409, "This cluster already has an active workload.");
@@ -406,7 +412,7 @@ async function api(req, res, path, requestOrigin) {
         200, { Vary: "Accept" });
     }
     if (action === "image.png" && req.method === "GET") {
-      if (job.kind === "queue-risk") throw failure(404, "This workload has no PNG result.");
+      if (job.kind === "queue-risk" || job.kind === "voxel-chunk") throw failure(404, "This workload has no PNG result.");
       const png = renderDownload(job, store.renders.all(id));
       res.writeHead(200, { "Content-Type": "image/png", "Content-Length": png.byteLength,
         "Content-Disposition": `attachment; filename="swarmcloud-${job.kind}-${id.slice(0, 8)}.png"`, "Cache-Control": "no-store" });
@@ -498,12 +504,16 @@ async function handle(req, res, requestOrigin) {
     const { pathname } = new URL(req.url, origin);
     res.setHeader("Referrer-Policy", "no-referrer");
     res.setHeader("X-Content-Type-Options", "nosniff");
-    res.setHeader("X-Frame-Options", "DENY");
-    if (conf.operatorOrigin && requestOrigin === origin && (pathname === "/workspace" || pathname.startsWith("/workspace/"))) {
+    res.setHeader("X-Frame-Options", pathname === "/craft-world" ? "SAMEORIGIN" : "DENY");
+    if (conf.operatorOrigin && requestOrigin === origin && (pathname === "/workspace" || pathname.startsWith("/workspace/") || pathname === "/craft-world")) {
       throw failure(404, "Operator access is available on the host only.");
     }
     if (pathname.startsWith("/api/live/")) return await api(req, res, pathname.slice("/api/live".length), requestOrigin);
     if (pathname.startsWith("/api/")) throw failure(404, "Unknown API endpoint.");
+    if (pathname === "/live-runtime/voxel-chunk.wasm" && req.method === "GET") {
+      res.writeHead(200, { "Content-Type": "application/wasm", "Cache-Control": "no-cache" });
+      return res.end(voxel);
+    }
     if (pathname.startsWith("/live-runtime/") && req.method === "GET") {
       const file = pathname.slice("/live-runtime/".length);
       if (!/^(provider\.js|(?:wasimoff|kernel|ray)-license\.txt|assets\/[A-Za-z0-9_.-]+\.js)$/.test(file)) throw failure(404, "Unknown runtime asset.");

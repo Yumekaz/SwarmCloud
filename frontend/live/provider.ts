@@ -11,6 +11,7 @@ import { acceptsSimulation, countOutcomes, partitionSimulation, simulationArgs, 
 import { openQueueGPU, gpuSimulationBenchmark, profileQueueGPU } from "./queue-gpu.mjs";
 import { gpuCost, gpuTracePrefix } from "./gpu-policy.mjs";
 import { acceptsRay, partitionRay, placeRGBA, rayArgs, rayInput, rayParameters, rayRef } from "./ray-scene.mjs";
+import { acceptsVoxel, voxelArgs, voxelBytes, voxelRef } from "./voxel-world.mjs";
 
 const metadataRequests = new Set(["wasimoff.v1.Filesystem.Listing.Request", "wasimoff.v1.Filesystem.Probe.Request", "wasimoff.v1.Ping"]);
 
@@ -53,6 +54,52 @@ export async function openLocalBenchmark() {
       return { readyMs, hash: [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, "0")).join("") };
     },
   };
+}
+
+export async function openVoxelLocal(slots: number, signal: AbortSignal) {
+  if (!Number.isInteger(slots) || slots < 1 || slots > Math.min(16, navigator.hardwareConcurrency || 1)) {
+    throw new Error("Invalid local terrain capacity.");
+  }
+  const module = await WebAssembly.compile(await verifiedModule("/live-runtime/voxel-chunk.wasm", voxelRef, signal));
+  const workers: Worker[] = [];
+  signal.throwIfAborted();
+  const close = () => {
+    signal.removeEventListener("abort", close);
+    for (const worker of workers) worker.terminate();
+  };
+  signal.addEventListener("abort", close, { once: true });
+  const busy = new Set<Worker>();
+  function call<T>(worker: Worker, request: object): Promise<T> {
+    signal.throwIfAborted();
+    return new Promise((resolve, reject) => {
+      const abort = () => reject(signal.reason);
+      signal.addEventListener("abort", abort, { once: true });
+      const done = () => signal.removeEventListener("abort", abort);
+      worker.onmessage = ({ data }) => {
+        done();
+        if (data.error) reject(new Error(data.error));
+        else resolve(data);
+      };
+      worker.onerror = (event) => { done(); reject(new Error(event.message)); };
+      worker.postMessage(request);
+    });
+  }
+  try {
+    for (let lane = 0; lane < slots; lane++) {
+      workers.push(new Worker(new URL("./local-benchmark-worker.ts", import.meta.url), { type: "module" }));
+    }
+    await Promise.all(workers.map((worker) => call(worker, { module })));
+  } catch (error) {
+    close();
+    throw error;
+  }
+  return { slots, async chunk(input: Uint8Array) {
+    const worker = workers.find((lane) => !busy.has(lane));
+    if (!worker) throw new Error("All local generation lanes are busy.");
+    busy.add(worker);
+    try { return await call<{ result: Uint8Array; elapsedMs: number }>(worker, { input, size: voxelBytes }); }
+    finally { busy.delete(worker); }
+  } };
 }
 
 export async function openParallelBenchmark(kind: "mandelbrot" | "queue-risk" | "ray-trace" = "mandelbrot") {
@@ -123,7 +170,8 @@ export async function startProvider(slots: number, signal: AbortSignal, onClose:
     throw new Error("This browser cannot share the requested number of slots.");
   }
   const storage = new MemoryFileSystem();
-  await Promise.all([["kernel", ref], ["fractal-kernel", fractalRef], ["simulation-kernel", simulationRef], ["ray-kernel", rayRef]].map(async ([name, expected]) => {
+  await Promise.all([["kernel", ref], ["fractal-kernel", fractalRef], ["simulation-kernel", simulationRef], ["ray-kernel", rayRef],
+    ["voxel-kernel", voxelRef]].map(async ([name, expected]) => {
     const data = await verifiedModule("/api/live/" + name, expected, signal);
     await storage.put(expected, new File([data], expected, { type: "application/wasm" }));
   }));
@@ -247,6 +295,7 @@ export async function startProvider(slots: number, signal: AbortSignal, onClose:
               if ((params.binary.ref === ref && args === JSON.stringify(kernelArgs) && new TextDecoder().decode(params.stdin) === kernelInputText) ||
                   (params.binary.ref === fractalRef && args === JSON.stringify(fractalArgs) && acceptsTile(params.stdin)) ||
                   (params.binary.ref === rayRef && args === JSON.stringify(rayArgs) && acceptsRay(params.stdin)) ||
+                  (params.binary.ref === voxelRef && args === JSON.stringify(voxelArgs) && params.stdin && acceptsVoxel(params.stdin)) ||
                   (params.binary.ref === simulationRef && args === JSON.stringify(simulationArgs) && acceptsSimulation(params.stdin))) {
                 return requestHandler(payload);
               }

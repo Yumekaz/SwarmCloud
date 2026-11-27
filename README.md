@@ -16,3 +16,5 @@ npm.cmd run live:start
 On Linux, use `npm` in place of `npm.cmd`. Setup fetches and builds the pinned Wasimoff runtime. Follow the [self-hosting guide](frontend/live/README.md) for operator sign-in and trusted HTTPS invitations through a reverse proxy or outbound tunnel.
 
 See the [benchmark archive](frontend/live/benchmark-evidence/) for measured results, reproduction commands, and verification scope.
+
+[SwarmCraft and the compute playground](frontend/live/SWARMCRAFT.md) show which devices generated the terrain while you explore an editable voxel world. Open Playground in the workspace to launch it or use the existing render and simulation workloads.

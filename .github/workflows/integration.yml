@@ -43,3 +43,4 @@ jobs:
         run: npx playwright-core install chromium
       - run: npm run live:test
       - run: npm run live:test:render
+      - run: npm run live:test:craft

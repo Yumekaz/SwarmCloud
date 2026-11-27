@@ -11,6 +11,7 @@ const sections = [
   { href: "/workspace/workloads", title: "Workloads", icon: "layers" },
   { href: "/workspace/performance", title: "Performance", icon: "chart" },
   { href: "/workspace/activity", title: "Activity", icon: "activity" },
+  { href: "/workspace/playground", title: "Playground", icon: "cube" },
 ] as const;
 
 export function WorkspaceScroll({ children }: { children: ReactNode }) {
@@ -30,7 +31,7 @@ export function WorkspaceBreadcrumb() {
 
 export function WorkspaceNavigation() {
   const current = usePathname();
-  const live = current === "/workspace/live" || current.startsWith("/workspace/live/");
+  const live = current === "/workspace/playground" || current === "/workspace/live" || current.startsWith("/workspace/live/");
   return (
     <>
       <nav className="workspace-mode-switch" aria-label="Workspace mode">
@@ -39,7 +40,7 @@ export function WorkspaceNavigation() {
       </nav>
       <nav className="workspace-nav" aria-label="Workspace">
         {sections.map(({ href, title, icon }) => {
-          const target = live ? href.replace("/workspace", "/workspace/live") : href;
+          const target = live && href !== "/workspace/playground" ? href.replace("/workspace", "/workspace/live") : href;
           return <Link key={href} href={target} aria-current={current === target ? "page" : undefined}>
             <WorkspaceIcon name={icon} size={17} />
             <span>{title}</span>
