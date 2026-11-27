@@ -1,10 +1,24 @@
 # SwarmCloud frontend
 
-The landing page combines the Phase 1A hero with the Phase 1B product story. The hero metrics show unavailable values and a Preview label. Its primary action opens the workspace. The Technology link opens the scroll-controlled journey of tile 06, which leads to the browser-local swarm simulation.
+See [the live workspace guide](./live/README.md) for Wasimoff setup, operator access, and physical-device onboarding.
+
+The landing page combines the Phase 1A hero with the Phase 1B product story. The hero metrics show unavailable values and a Preview label. Its primary action opens the live workspace. The Technology link opens the scroll-controlled journey of tile 06, which leads to the browser-local swarm simulation.
 
 ## Workspace entry
 
-The workspace is directly available at `/workspace`, with separate routes for workloads and activity. Its map, tile queue, and event log read the same browser-local rehearsal. Run the example and disconnect the example desktop to see a tile reassign. The workspace keeps the current run while you move among these routes and clears it on refresh or exit. The live broker status remains offline.
+The mode switch opens the live workspace at `/workspace/live` or the rehearsal at `/workspace`. The sidebar follows the selected mode. The rehearsal cluster switcher creates, renames, and selects local rehearsal clusters. Each retains its own configuration and most recent run while the workspace is mounted. Refreshing or leaving the workspace clears rehearsal state.
+
+The workspace model defines the rehearsal source and example device capabilities. The rehearsal provider owns the local state and projects the shared tile simulation into the map, queue, performance chart, and event log. Devices controls eligibility for the next run. Workloads can set up automatic worker loss or run standard dispatch with a manual disconnect from Network. The downloadable result is the preset illustration. Performance comes from recorded rehearsal events, including any pauses. Connected Devices shows the offline broker separately from the example workers.
+
+## Topology
+
+Network uses D3 Zoom for the camera and retains SwarmCloud's HTML nodes, SVG routes, and particle artwork. The automatic layout keeps a compact coordinator view for small rosters and fits multiple worker rings as the map grows. At overview scale the map hides secondary labels. The roster supports search and can reveal a worker at readable scale. Drag, pinch, Ctrl or Command with the wheel, keyboard controls, and the view controls share the same camera.
+
+The local adapter projects assignments, returns, and worker disconnection into typed topology events. Reassignments are identified by tile ID. Each packet is a short animation tied to an event. Sample workers can be added to the topology without entering the scheduler. RTT and capability values are example profiles. A future broker adapter can supply the same event and node shapes.
+
+Graph research included React Flow for editable component diagrams, Sigma for WebGL graph rendering, and Cytoscape for general graph analysis and layout. The coordinator-and-worker structure let us reuse D3's interaction behavior and retain the existing accessible node markup. [D3 Zoom](https://d3js.org/d3-zoom) · [React Flow](https://reactflow.dev/api-reference/react-flow) · [Sigma](https://www.sigmajs.org/concepts/rendering/) · [Cytoscape.js](https://js.cytoscape.org/)
+
+[D3 dependency notices](./public/third-party-notices.txt)
 
 Entry opens the route without waiting for an animation. After a pointer-initiated route change, a signal travels from the public cloud's junction or the story's completed image to the local browser node, then splits along the three example worker links. High-density displays and the hero's lower quality tiers start the effect at the local node. Keyboard entry, direct loads, history, and reduced motion use immediate navigation. Escape stops the decorative signal. Both themes use one small WebP sprite for the moving glow.
 

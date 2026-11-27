@@ -18,6 +18,11 @@ const tracks = [
   { kind: "returned", label: "Tile returns" },
   { kind: "recovered", label: "Recovery" },
 ] as const;
+const filters = [
+  { id: "all", label: "All events" },
+  { id: "returned", label: "Tile returns" },
+  { id: "recovered", label: "Recovery" },
+] as const;
 
 function RunTimeline({ events }: { events: RehearsalEvent[] }) {
   const seconds = Math.max(1, Math.ceil((events.at(-1)?.elapsed ?? 0) / 1000));
@@ -41,15 +46,18 @@ function RunTimeline({ events }: { events: RehearsalEvent[] }) {
 
 export function ActivityView() {
   const { session } = useRehearsal();
-  const [recoveryOnly, setRecoveryOnly] = useState(false);
-  const visible = recoveryOnly ? session.events.filter(({ kind }) => kind === "recovered") : session.events;
+  const [filter, setFilter] = useState<(typeof filters)[number]["id"]>("all");
+  const [search, setSearch] = useState("");
+  const query = search.trim().toLowerCase();
+  const visible = session.events.filter(({ kind, message }) => (filter === "all" || kind === filter)
+    && message.toLowerCase().includes(query));
 
   return (
     <>
       <header className="workspace-heading">
         <div>
           <h1 data-workspace-title tabIndex={-1}>Activity</h1>
-          <p>See when tiles return and how the rehearsal recovers.</p>
+          <p>Trace dispatch, recovery, and completion in the active cluster.</p>
         </div>
         <RehearsalControls />
       </header>
@@ -57,14 +65,21 @@ export function ActivityView() {
         <div className="deck-bar"><h2 id="journal-title">Event log</h2>
           <span className="workspace-mode"><span /> Local rehearsal</span></div>
         {session.events.length > 0 && <RunTimeline events={session.events} />}
-        <div className="journal-toolbar" aria-label="Filter activity">
-          <button type="button" aria-pressed={!recoveryOnly} onClick={() => setRecoveryOnly(false)}>All events</button>
-          <button type="button" aria-pressed={recoveryOnly} onClick={() => setRecoveryOnly(true)}>Recovery</button>
+        <div className="journal-toolbar">
+          <div className="journal-toolbar__filters" role="group" aria-label="Filter activity">
+            {filters.map(({ id, label }) => <button key={id} type="button" aria-pressed={filter === id}
+              onClick={() => setFilter(id)}>{label}</button>)}
+          </div>
+          <label className="workspace-search">
+            <WorkspaceIcon name="search" size={16} />
+            <input type="search" aria-label="Search events" placeholder="Search events" value={search}
+              onChange={(event) => setSearch(event.target.value)} />
+          </label>
         </div>
         {visible.length > 0 ? (
           <ol className="journal-entries">
-            {visible.map(({ elapsed, kind, message }, index) => (
-              <li key={index} data-kind={kind}>
+            {visible.map(({ elapsed, kind, message }) => (
+              <li key={`${elapsed}-${message}`} data-kind={kind}>
                 <time dateTime={`PT${(elapsed / 1000).toFixed(2)}S`}>+{(elapsed / 1000).toFixed(1)}s</time>
                 <span className="journal-icon"><WorkspaceIcon name={icons[kind]} size={15} /></span>
                 <span>{message}</span>
@@ -75,9 +90,10 @@ export function ActivityView() {
           <div className="journal-empty">
             <div className="journal-empty__icon"><WorkspaceIcon name="activity" size={27} /></div>
             <div>
-              <h3>{recoveryOnly ? "No recovery events" : "The event log is clear."}</h3>
-              <p>{recoveryOnly ? "Disconnect the example desktop during a run to see how its tile is reassigned." : "Start a rehearsal to see events here as they happen."}</p>
-              {recoveryOnly && <Link className="workspace-text-link" href="/workspace">Inspect the network</Link>}
+              <h3>{query || filter !== "all" ? "No matching events" : "The event log is clear."}</h3>
+              <p>{query ? "Try a worker name, tile number, or event keyword." : filter === "recovered"
+                ? "Disconnect Desktop during a rehearsal to see its recovery events." : "Run a rehearsal to record new events."}</p>
+              {filter === "recovered" && !query && <Link className="workspace-text-link" href="/workspace">Inspect the network</Link>}
             </div>
           </div>
         )}

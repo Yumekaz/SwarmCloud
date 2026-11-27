@@ -1,0 +1,3266 @@
+{
+  "schema": 1,
+  "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+  "created": "2026-11-27T13:04:14.252Z",
+  "mode": "baseline",
+  "host": {
+    "os": "win32",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+    "logicalThreads": 16
+  },
+  "browser": "158.0.8127.88",
+  "suite": "webgpu",
+  "stage": "Durable leases, strong verification",
+  "resultFormat": "binary",
+  "threads": [],
+  "plannedSlots": {
+    "Host Chrome": 12
+  },
+  "cases": [
+    {
+      "settings": {
+        "seed": 2026,
+        "replications": 2048,
+        "arrivals": 8192,
+        "batchSize": 128,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "standard-128"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 143,
+            "assemblyMs": 8.408,
+            "submitMs": 17.084,
+            "readyMs": 151.408,
+            "resultBodyBytes": 2176,
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a",
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 1.536
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 503.8
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 99.013
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.611
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 14.933
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.082
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 22.518
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12800
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 19440
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 16,
+                "sum": 15.453
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 16,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 16,
+                "gpuTiles": 0,
+                "workerMs": 503.8,
+                "timedTiles": 16,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 29.359
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 27.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 21,
+              "coalescedDispatches": 14
+            }
+          },
+          {
+            "serviceMs": 250,
+            "assemblyMs": 8.543,
+            "submitMs": 17.843,
+            "readyMs": 258.543,
+            "resultBodyBytes": 2176,
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a",
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 461.6
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 120.632
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.535
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 392.697
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.062
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 21.858
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12800
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 19440
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 16,
+                "sum": 15.938
+              },
+              "auditMs": {
+                "count": 4,
+                "sum": 113.653
+              }
+            },
+            "backends": {
+              "cpu": 16,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 16,
+                "gpuTiles": 0,
+                "workerMs": 461.6,
+                "timedTiles": 16,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 15.387
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 27.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 21,
+              "coalescedDispatches": 14
+            }
+          },
+          {
+            "serviceMs": 138,
+            "assemblyMs": 7.821,
+            "submitMs": 18.122,
+            "readyMs": 145.821,
+            "resultBodyBytes": 2176,
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a",
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 464.1
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 69.139
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.571
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 46.477
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.077
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 19.338
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12800
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 19440
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 16,
+                "sum": 18.02
+              },
+              "auditMs": {
+                "count": 1,
+                "sum": 30.802
+              }
+            },
+            "backends": {
+              "cpu": 16,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 16,
+                "gpuTiles": 0,
+                "workerMs": 464.1,
+                "timedTiles": 16,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 28.025
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 27.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 15
+            }
+          },
+          {
+            "serviceMs": 197,
+            "assemblyMs": 9.052,
+            "submitMs": 18.417,
+            "readyMs": 206.052,
+            "resultBodyBytes": 2176,
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a",
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 452.5
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 74.188
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.566
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 221.545
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.042
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 21.169
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12800
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 19440
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 16,
+                "sum": 15.175
+              },
+              "auditMs": {
+                "count": 3,
+                "sum": 103.872
+              }
+            },
+            "backends": {
+              "cpu": 16,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 16,
+                "gpuTiles": 0,
+                "workerMs": 452.5,
+                "timedTiles": 16,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 19.141
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 27.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 15
+            }
+          },
+          {
+            "serviceMs": 173,
+            "assemblyMs": 6.964,
+            "submitMs": 18.12,
+            "readyMs": 179.964,
+            "resultBodyBytes": 2176,
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a",
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 0.567
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 630.6
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 123.428
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.817
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 58.83
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.074
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 23.835
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12800
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 19440
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 16,
+                "sum": 17.439
+              },
+              "auditMs": {
+                "count": 1,
+                "sum": 39.986
+              }
+            },
+            "backends": {
+              "cpu": 16,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 16,
+                "gpuTiles": 0,
+                "workerMs": 630.6,
+                "timedTiles": 16,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 30.376
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 27.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 2026,
+        "replications": 8192,
+        "arrivals": 32768,
+        "batchSize": 256,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "long-256"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 1010,
+            "assemblyMs": 14.628,
+            "submitMs": 13.551,
+            "readyMs": 1024.628,
+            "resultBodyBytes": 8448,
+            "hash": "4a5c765ac25447700a6c476e0ce1ab61ad9f0eefc3398286ed44930b940b8f7e",
+            "statistics": {
+              "n": 8192,
+              "baseline": 5221,
+              "expanded": 2309
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.815
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 9296.9
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 154.546
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.204
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 100.591
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.175
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 49.408
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 44448
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 32,
+                "sum": 33.188
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 32,
+                "gpuTiles": 0,
+                "workerMs": 9296.9,
+                "timedTiles": 32,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 76.707
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 27.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 38,
+              "coalescedDispatches": 29
+            }
+          },
+          {
+            "serviceMs": 988,
+            "assemblyMs": 16.698,
+            "submitMs": 19.365,
+            "readyMs": 1004.698,
+            "resultBodyBytes": 8448,
+            "hash": "4a5c765ac25447700a6c476e0ce1ab61ad9f0eefc3398286ed44930b940b8f7e",
+            "statistics": {
+              "n": 8192,
+              "baseline": 5221,
+              "expanded": 2309
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.589
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 8965.6
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 204.727
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.244
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 95.841
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.156
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 48.897
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 44448
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 32,
+                "sum": 32.874
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 32,
+                "gpuTiles": 0,
+                "workerMs": 8965.6,
+                "timedTiles": 32,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 75.621
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 27.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 38,
+              "coalescedDispatches": 29
+            }
+          },
+          {
+            "serviceMs": 1551,
+            "assemblyMs": 14.802,
+            "submitMs": 27.268,
+            "readyMs": 1565.802,
+            "resultBodyBytes": 8448,
+            "hash": "4a5c765ac25447700a6c476e0ce1ab61ad9f0eefc3398286ed44930b940b8f7e",
+            "statistics": {
+              "n": 8192,
+              "baseline": 5221,
+              "expanded": 2309
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.509
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 9134
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 188.544
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.276
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 2016.988
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.103
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 76.116
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 44448
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 32,
+                "sum": 34.208
+              },
+              "auditMs": {
+                "count": 4,
+                "sum": 1134.139
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 32,
+                "gpuTiles": 0,
+                "workerMs": 9134,
+                "timedTiles": 32,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 49.076
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 4.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 39,
+              "coalescedDispatches": 28
+            }
+          },
+          {
+            "serviceMs": 996,
+            "assemblyMs": 14.176,
+            "submitMs": 15.789,
+            "readyMs": 1010.176,
+            "resultBodyBytes": 8448,
+            "hash": "4a5c765ac25447700a6c476e0ce1ab61ad9f0eefc3398286ed44930b940b8f7e",
+            "statistics": {
+              "n": 8192,
+              "baseline": 5221,
+              "expanded": 2309
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 9099.7
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 130.973
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.149
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 100.52
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.147
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 57.214
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 44448
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 32,
+                "sum": 33.469
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 32,
+                "gpuTiles": 0,
+                "workerMs": 9099.7,
+                "timedTiles": 32,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 76.135
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 4.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 39,
+              "coalescedDispatches": 28
+            }
+          },
+          {
+            "serviceMs": 1029,
+            "assemblyMs": 14.027,
+            "submitMs": 17.58,
+            "readyMs": 1043.027,
+            "resultBodyBytes": 8448,
+            "hash": "4a5c765ac25447700a6c476e0ce1ab61ad9f0eefc3398286ed44930b940b8f7e",
+            "statistics": {
+              "n": 8192,
+              "baseline": 5221,
+              "expanded": 2309
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 5.62
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 9260.7
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 161.567
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.293
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 101.035
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.191
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 53.445
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 44448
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 32,
+                "sum": 34.627
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 32,
+                "gpuTiles": 0,
+                "workerMs": 9260.7,
+                "timedTiles": 32,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 74.998
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 4.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 39,
+              "coalescedDispatches": 28
+            }
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 2026,
+        "replications": 8192,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "long-512"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 1095,
+            "assemblyMs": 8.287,
+            "submitMs": 15.64,
+            "readyMs": 1103.287,
+            "resultBodyBytes": 8320,
+            "hash": "4a5c765ac25447700a6c476e0ce1ab61ad9f0eefc3398286ed44930b940b8f7e",
+            "statistics": {
+              "n": 8192,
+              "baseline": 5221,
+              "expanded": 2309
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 8904.1
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 105.512
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.579
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 43.096
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.082
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 39.965
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12832
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 27664
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 16,
+                "sum": 15.611
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 16,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 16,
+                "gpuTiles": 0,
+                "workerMs": 8904.1,
+                "timedTiles": 16,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 67.763
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 15
+            }
+          },
+          {
+            "serviceMs": 1049,
+            "assemblyMs": 8.023,
+            "submitMs": 28.171,
+            "readyMs": 1057.023,
+            "resultBodyBytes": 8320,
+            "hash": "4a5c765ac25447700a6c476e0ce1ab61ad9f0eefc3398286ed44930b940b8f7e",
+            "statistics": {
+              "n": 8192,
+              "baseline": 5221,
+              "expanded": 2309
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 2.565
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 8607.8
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 69.681
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.576
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 43.445
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.066
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 32.43
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12832
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 27664
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 16,
+                "sum": 16.278
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 16,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 16,
+                "gpuTiles": 0,
+                "workerMs": 8607.8,
+                "timedTiles": 16,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 68.381
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 15
+            }
+          },
+          {
+            "serviceMs": 1243,
+            "assemblyMs": 8.628,
+            "submitMs": 18.181,
+            "readyMs": 1251.628,
+            "resultBodyBytes": 8320,
+            "hash": "4a5c765ac25447700a6c476e0ce1ab61ad9f0eefc3398286ed44930b940b8f7e",
+            "statistics": {
+              "n": 8192,
+              "baseline": 5221,
+              "expanded": 2309
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 9012.7
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 104.12
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.585
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 587.866
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.06
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 45.457
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12832
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 27664
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 16,
+                "sum": 15.45
+              },
+              "auditMs": {
+                "count": 1,
+                "sum": 541.989
+              }
+            },
+            "backends": {
+              "cpu": 16,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 16,
+                "gpuTiles": 0,
+                "workerMs": 9012.7,
+                "timedTiles": 16,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 60.423
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 15
+            }
+          },
+          {
+            "serviceMs": 1632,
+            "assemblyMs": 9.165,
+            "submitMs": 18.686,
+            "readyMs": 1641.165,
+            "resultBodyBytes": 8320,
+            "hash": "4a5c765ac25447700a6c476e0ce1ab61ad9f0eefc3398286ed44930b940b8f7e",
+            "statistics": {
+              "n": 8192,
+              "baseline": 5221,
+              "expanded": 2309
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 1.545
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 9141.7
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 80.77
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.67
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 574.083
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.067
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 33.345
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12832
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 27664
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 16,
+                "sum": 15.933
+              },
+              "auditMs": {
+                "count": 1,
+                "sum": 525.113
+              }
+            },
+            "backends": {
+              "cpu": 16,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 16,
+                "gpuTiles": 0,
+                "workerMs": 9141.7,
+                "timedTiles": 16,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 46.679
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 15
+            }
+          },
+          {
+            "serviceMs": 1608,
+            "assemblyMs": 8.898,
+            "submitMs": 23.294,
+            "readyMs": 1616.898,
+            "resultBodyBytes": 8320,
+            "hash": "4a5c765ac25447700a6c476e0ce1ab61ad9f0eefc3398286ed44930b940b8f7e",
+            "statistics": {
+              "n": 8192,
+              "baseline": 5221,
+              "expanded": 2309
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 6.909
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 9801.5
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 124.891
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.546
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 475.158
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.069
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 40.287
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12832
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 27664
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 16,
+                "sum": 17.496
+              },
+              "auditMs": {
+                "count": 1,
+                "sum": 430.57
+              }
+            },
+            "backends": {
+              "cpu": 16,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 16,
+                "gpuTiles": 0,
+                "workerMs": 9801.5,
+                "timedTiles": 16,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 50.796
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 15
+            }
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 2026,
+        "replications": 16384,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "extended-512"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 2023,
+            "assemblyMs": 15.568,
+            "submitMs": 14.399,
+            "readyMs": 2038.568,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.581
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 19680.2
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 155.602
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.262
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 949.54
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.132
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 74.429
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55328
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 32,
+                "sum": 33.475
+              },
+              "auditMs": {
+                "count": 1,
+                "sum": 843.6
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 32,
+                "gpuTiles": 0,
+                "workerMs": 19680.2,
+                "timedTiles": 32,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 81.069
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 38,
+              "coalescedDispatches": 29
+            }
+          },
+          {
+            "serviceMs": 2067,
+            "assemblyMs": 17.115,
+            "submitMs": 18.351,
+            "readyMs": 2084.115,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 20418.4
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 163.291
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.224
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 946.007
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.147
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 52.633
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55328
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 32,
+                "sum": 33.843
+              },
+              "auditMs": {
+                "count": 1,
+                "sum": 838.654
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 32,
+                "gpuTiles": 0,
+                "workerMs": 20418.4,
+                "timedTiles": 32,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 82.319
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 39,
+              "coalescedDispatches": 28
+            }
+          },
+          {
+            "serviceMs": 2085,
+            "assemblyMs": 17.449,
+            "submitMs": 23.194,
+            "readyMs": 2102.449,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.539
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 19048.6
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 125.314
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.289
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 2312.799
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.076
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 117.884
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55328
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 32,
+                "sum": 33.313
+              },
+              "auditMs": {
+                "count": 2,
+                "sum": 1466.239
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 32,
+                "gpuTiles": 0,
+                "workerMs": 19048.6,
+                "timedTiles": 32,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 76.133
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 40,
+              "coalescedDispatches": 27
+            }
+          },
+          {
+            "serviceMs": 1909,
+            "assemblyMs": 17.069,
+            "submitMs": 23.244,
+            "readyMs": 1926.069,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.671
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 18735.4
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 224.491
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.16
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 100.712
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.186
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 72.617
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55328
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 32,
+                "sum": 34.413
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 32,
+                "gpuTiles": 0,
+                "workerMs": 18735.4,
+                "timedTiles": 32,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 81.785
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 38,
+              "coalescedDispatches": 29
+            }
+          },
+          {
+            "serviceMs": 2098,
+            "assemblyMs": 16.836,
+            "submitMs": 40.926,
+            "readyMs": 2114.836,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 18998.3
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 140.557
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.251
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 1700.346
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.116
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 66.843
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55328
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 32,
+                "sum": 37.598
+              },
+              "auditMs": {
+                "count": 2,
+                "sum": 1400.87
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "leaseMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "auditMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 12,
+                "tiles": 32,
+                "gpuTiles": 0,
+                "workerMs": 18998.3,
+                "timedTiles": 32,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 75.462
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 40,
+              "coalescedDispatches": 27
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "devices": [
+    {
+      "name": "Host Chrome",
+      "capability": {
+        "threads": 16,
+        "memoryGiB": 16,
+        "webgpu": "available",
+        "wasm": true,
+        "kind": "computer"
+      },
+      "slotLimit": 12,
+      "gpuStatus": "off",
+      "gpu": null
+    }
+  ]
+}

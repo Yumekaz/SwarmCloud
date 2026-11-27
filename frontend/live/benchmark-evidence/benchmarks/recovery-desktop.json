@@ -1,0 +1,102 @@
+{
+  "schema": 1,
+  "kernel": "sha256:c1cab91f5c15a3f4b9bcb9929bca1a15d48032507847b8ce80cef5d81702585f",
+  "created": "2026-11-27T08:43:40.471Z",
+  "mode": "recovery",
+  "host": {
+    "os": "win32",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         "
+  },
+  "browser": null,
+  "cases": [
+    {
+      "settings": {
+        "id": "recovery",
+        "width": 1024,
+        "height": 768,
+        "scene": "valley",
+        "iterations": 1200,
+        "tileSize": 64
+      },
+      "runs": {
+        "recovery": [
+          {
+            "serviceMs": 2732,
+            "assemblyMs": 201.51,
+            "readyMs": 2933.51,
+            "hash": "0a7df211fe334c8fcd3032a53771bf4df12e9f86437b72c572100637e32520a1",
+            "tiles": 192,
+            "phases": {
+              "queueMs": {
+                "count": 192,
+                "sum": 637.804
+              },
+              "executionMs": {
+                "count": 188,
+                "sum": 1918.8
+              },
+              "transportEstimateMs": {
+                "count": 192,
+                "sum": 1393.481
+              },
+              "verificationMs": {
+                "count": 192,
+                "sum": 18.63
+              },
+              "persistenceMs": {
+                "count": 192,
+                "sum": 389.777
+              },
+              "dispatchBytes": {
+                "count": 192,
+                "sum": 158480
+              },
+              "resultBytes": {
+                "count": 192,
+                "sum": 2298189
+              }
+            },
+            "workers": [
+              {
+                "name": "Host",
+                "tiles": 136,
+                "workerMs": 1069.8,
+                "timedTiles": 136
+              },
+              {
+                "name": "Phone",
+                "tiles": 56,
+                "workerMs": 849,
+                "timedTiles": 52
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 84.5
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.4
+              },
+              {
+                "name": "desktop",
+                "rttMs": 24
+              }
+            ],
+            "reassignments": 1,
+            "recovery": {
+              "from": "desktop",
+              "to": "Reassigned tile 2 to Host.",
+              "tile": 2,
+              "reassignedMs": 20,
+              "returnedMs": 48
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

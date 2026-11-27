@@ -1,0 +1,2786 @@
+{
+  "schema": 1,
+  "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+  "created": "2026-11-27T10:54:52.081Z",
+  "mode": "physical",
+  "host": {
+    "os": "win32",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+    "logicalThreads": 16
+  },
+  "browser": "158.0.8127.88",
+  "suite": "webgpu",
+  "stage": "Host=12, Phone=2, dekstop=3",
+  "resultFormat": "binary",
+  "threads": [
+    16
+  ],
+  "plannedSlots": {
+    "Host": 12,
+    "Phone": 2,
+    "dekstop": 3
+  },
+  "paired": true,
+  "cases": [
+    {
+      "settings": {
+        "seed": 2026,
+        "replications": 16384,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "extended-512"
+      },
+      "runs": {
+        "physical": [
+          {
+            "serviceMs": 1735,
+            "assemblyMs": 18.735,
+            "submitMs": 14.365,
+            "readyMs": 1753.735,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 0.808
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 23204.9
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 492.418
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.401
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 58.097
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.143
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 69.293
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25640
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55304
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 2,
+                "gpuTiles": 0,
+                "workerMs": 1943.6,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 56.012
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 6,
+                "gpuTiles": 0,
+                "workerMs": 4539.2,
+                "timedTiles": 6,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 87.208
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 24,
+                "gpuTiles": 0,
+                "workerMs": 16722.1,
+                "timedTiles": 24,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 80.317
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 5.6,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 12.7,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 0.7,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 38,
+              "coalescedDispatches": 29
+            }
+          },
+          {
+            "serviceMs": 1717,
+            "assemblyMs": 23.046,
+            "submitMs": 26.284,
+            "readyMs": 1740.046,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.641
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 24775.9
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 438.209
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.506
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 58.643
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.191
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 81.851
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55328
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 2,
+                "gpuTiles": 0,
+                "workerMs": 1944.2,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 56.616
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 6,
+                "gpuTiles": 0,
+                "workerMs": 4498.8,
+                "timedTiles": 6,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 87.338
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 24,
+                "gpuTiles": 0,
+                "workerMs": 18332.9,
+                "timedTiles": 24,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 88.977
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 88.5,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 3.8,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 0.7,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 39,
+              "coalescedDispatches": 28
+            }
+          },
+          {
+            "serviceMs": 1741,
+            "assemblyMs": 20.41,
+            "submitMs": 14.85,
+            "readyMs": 1761.41,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.511
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 25027.9
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 358.558
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.525
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 62.572
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.236
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 64.068
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55328
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 2,
+                "gpuTiles": 0,
+                "workerMs": 1898.8,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 54.532
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 6,
+                "gpuTiles": 0,
+                "workerMs": 4522.1,
+                "timedTiles": 6,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 86.581
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 24,
+                "gpuTiles": 0,
+                "workerMs": 18607,
+                "timedTiles": 24,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 89.063
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 101.7,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 3.5,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.6,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 39,
+              "coalescedDispatches": 28
+            }
+          },
+          {
+            "serviceMs": 1711,
+            "assemblyMs": 17.044,
+            "submitMs": 13.492,
+            "readyMs": 1728.044,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 2.784
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 23995.1
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 682.617
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.421
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 60.494
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.182
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 87.372
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25696
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55360
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 2,
+                "gpuTiles": 0,
+                "workerMs": 1946.8,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 56.891
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 6,
+                "gpuTiles": 0,
+                "workerMs": 4557.2,
+                "timedTiles": 6,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 88.782
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 24,
+                "gpuTiles": 0,
+                "workerMs": 17491.1,
+                "timedTiles": 24,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 85.189
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 5.3,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 14.4,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 0.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 40,
+              "coalescedDispatches": 27
+            }
+          },
+          {
+            "serviceMs": 1704,
+            "assemblyMs": 15.385,
+            "submitMs": 18.018,
+            "readyMs": 1719.385,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 4.985
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 23769.9
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 418.273
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.521
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 56.929
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.177
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 81.11
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25696
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55360
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 2,
+                "gpuTiles": 0,
+                "workerMs": 1922.2,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 56.403
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 6,
+                "gpuTiles": 0,
+                "workerMs": 4486.9,
+                "timedTiles": 6,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 87.772
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 24,
+                "gpuTiles": 0,
+                "workerMs": 17360.8,
+                "timedTiles": 24,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 84.902
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 8.8,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 2.8,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 0.8,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 40,
+              "coalescedDispatches": 27
+            }
+          },
+          {
+            "serviceMs": 1689,
+            "assemblyMs": 16.769,
+            "submitMs": 22.781,
+            "readyMs": 1705.769,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 0.514
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 23265.1
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 337.399
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.491
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 56.012
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.166
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 75.589
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25696
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55360
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 2,
+                "gpuTiles": 0,
+                "workerMs": 1916.5,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 56.735
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 6,
+                "gpuTiles": 0,
+                "workerMs": 4475.9,
+                "timedTiles": 6,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 88.334
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 24,
+                "gpuTiles": 0,
+                "workerMs": 16872.7,
+                "timedTiles": 24,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 83.248
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 4.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 16.9,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.3,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 40,
+              "coalescedDispatches": 27
+            }
+          },
+          {
+            "serviceMs": 1738,
+            "assemblyMs": 17.439,
+            "submitMs": 17.505,
+            "readyMs": 1755.439,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 24400.5
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 363.203
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.807
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 58.475
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.166
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 60.667
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25696
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55360
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "backends": {
+              "cpu": 32,
+              "gpu": 0
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "aggregationMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "persistenceMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "dispatchBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuComputeMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuReadbackMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "gpuSetupMs": {
+                "count": 0,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 2,
+                "gpuTiles": 0,
+                "workerMs": 1912.5,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 55.02
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 6,
+                "gpuTiles": 0,
+                "workerMs": 4685.5,
+                "timedTiles": 6,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 89.864
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 24,
+                "gpuTiles": 0,
+                "workerMs": 17802.5,
+                "timedTiles": 24,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 85.359
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 6.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 6.8,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.3,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 39,
+              "coalescedDispatches": 28
+            }
+          }
+        ],
+        "heterogeneous": [
+          {
+            "serviceMs": 1374,
+            "assemblyMs": 16.904,
+            "submitMs": 12.555,
+            "readyMs": 1390.904,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 2.967
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 17349.5
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 332.187
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.396
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 55.976
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.104
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 70.534
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25866
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 54695
+              },
+              "gpuComputeMs": {
+                "count": 8,
+                "sum": 1209.074
+              },
+              "gpuReadbackMs": {
+                "count": 8,
+                "sum": 14.7
+              },
+              "gpuSetupMs": {
+                "count": 8,
+                "sum": 6.6
+              }
+            },
+            "backends": {
+              "cpu": 24,
+              "gpu": 8
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 2.369
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 1301
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 107.617
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.436
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 15.865
+              },
+              "aggregationMs": {
+                "count": 8,
+                "sum": 0.019
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 14.142
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6469
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 13218
+              },
+              "gpuComputeMs": {
+                "count": 8,
+                "sum": 1209.074
+              },
+              "gpuReadbackMs": {
+                "count": 8,
+                "sum": 14.7
+              },
+              "gpuSetupMs": {
+                "count": 8,
+                "sum": 6.6
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 6,
+                "gpuTiles": 5,
+                "workerMs": 1540.3,
+                "timedTiles": 6,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 56.052
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 4,
+                "gpuTiles": 0,
+                "workerMs": 3063.1,
+                "timedTiles": 4,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 74.311
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 22,
+                "gpuTiles": 3,
+                "workerMs": 12746.1,
+                "timedTiles": 22,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 77.305
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 58.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 12.7,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 41,
+              "coalescedDispatches": 26
+            }
+          },
+          {
+            "serviceMs": 1340,
+            "assemblyMs": 17.088,
+            "submitMs": 17.471,
+            "readyMs": 1357.088,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 16578.2
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 515.26
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.414
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 55.876
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.133
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 57.383
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25884
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 54605
+              },
+              "gpuComputeMs": {
+                "count": 9,
+                "sum": 1302.659
+              },
+              "gpuReadbackMs": {
+                "count": 9,
+                "sum": 19.3
+              },
+              "gpuSetupMs": {
+                "count": 9,
+                "sum": 7.9
+              }
+            },
+            "backends": {
+              "cpu": 23,
+              "gpu": 9
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 9,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 9,
+                "sum": 1413.5
+              },
+              "transportEstimateMs": {
+                "count": 9,
+                "sum": 180.836
+              },
+              "replyJsonMs": {
+                "count": 9,
+                "sum": 0.442
+              },
+              "verificationMs": {
+                "count": 9,
+                "sum": 16.99
+              },
+              "aggregationMs": {
+                "count": 9,
+                "sum": 0.029
+              },
+              "persistenceMs": {
+                "count": 9,
+                "sum": 17.176
+              },
+              "dispatchBytes": {
+                "count": 9,
+                "sum": 7280
+              },
+              "resultBytes": {
+                "count": 9,
+                "sum": 14841
+              },
+              "gpuComputeMs": {
+                "count": 9,
+                "sum": 1302.659
+              },
+              "gpuReadbackMs": {
+                "count": 9,
+                "sum": 19.3
+              },
+              "gpuSetupMs": {
+                "count": 9,
+                "sum": 7.9
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 6,
+                "gpuTiles": 5,
+                "workerMs": 1559.1,
+                "timedTiles": 6,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 58.175
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 4,
+                "gpuTiles": 0,
+                "workerMs": 2998.3,
+                "timedTiles": 4,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 74.585
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 22,
+                "gpuTiles": 4,
+                "workerMs": 12020.8,
+                "timedTiles": 22,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 74.756
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 79,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 3.3,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 42,
+              "coalescedDispatches": 25
+            }
+          },
+          {
+            "serviceMs": 1552,
+            "assemblyMs": 17.668,
+            "submitMs": 20.817,
+            "readyMs": 1569.668,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 8.612
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 18734.8
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 747.694
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.346
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 55.708
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.121
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 60.54
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25909
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 54721
+              },
+              "gpuComputeMs": {
+                "count": 8,
+                "sum": 1283.719
+              },
+              "gpuReadbackMs": {
+                "count": 8,
+                "sum": 15.1
+              },
+              "gpuSetupMs": {
+                "count": 8,
+                "sum": 7.5
+              }
+            },
+            "backends": {
+              "cpu": 24,
+              "gpu": 8
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 2.529
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 1382
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 398.433
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.371
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 16.45
+              },
+              "aggregationMs": {
+                "count": 8,
+                "sum": 0.02
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 16.719
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6478
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 13206
+              },
+              "gpuComputeMs": {
+                "count": 8,
+                "sum": 1283.719
+              },
+              "gpuReadbackMs": {
+                "count": 8,
+                "sum": 15.1
+              },
+              "gpuSetupMs": {
+                "count": 8,
+                "sum": 7.5
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 5,
+                "gpuTiles": 4,
+                "workerMs": 1449.7,
+                "timedTiles": 5,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 46.704
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 5,
+                "gpuTiles": 0,
+                "workerMs": 3581.8,
+                "timedTiles": 5,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 76.929
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 22,
+                "gpuTiles": 4,
+                "workerMs": 13703.3,
+                "timedTiles": 22,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 73.579
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 101.7,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 3.5,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.6,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 41,
+              "coalescedDispatches": 26
+            }
+          },
+          {
+            "serviceMs": 1365,
+            "assemblyMs": 16.181,
+            "submitMs": 11.595,
+            "readyMs": 1381.181,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.212
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 16812.8
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 395.517
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.348
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 54.3
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.101
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 63.791
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25920
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 54691
+              },
+              "gpuComputeMs": {
+                "count": 9,
+                "sum": 1319.502
+              },
+              "gpuReadbackMs": {
+                "count": 9,
+                "sum": 20.7
+              },
+              "gpuSetupMs": {
+                "count": 9,
+                "sum": 7.4
+              }
+            },
+            "backends": {
+              "cpu": 23,
+              "gpu": 9
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 9,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 9,
+                "sum": 1433.7
+              },
+              "transportEstimateMs": {
+                "count": 9,
+                "sum": 125.775
+              },
+              "replyJsonMs": {
+                "count": 9,
+                "sum": 0.42
+              },
+              "verificationMs": {
+                "count": 9,
+                "sum": 17.664
+              },
+              "aggregationMs": {
+                "count": 9,
+                "sum": 0.023
+              },
+              "persistenceMs": {
+                "count": 9,
+                "sum": 17.552
+              },
+              "dispatchBytes": {
+                "count": 9,
+                "sum": 7290
+              },
+              "resultBytes": {
+                "count": 9,
+                "sum": 14901
+              },
+              "gpuComputeMs": {
+                "count": 9,
+                "sum": 1319.502
+              },
+              "gpuReadbackMs": {
+                "count": 9,
+                "sum": 20.7
+              },
+              "gpuSetupMs": {
+                "count": 9,
+                "sum": 7.4
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 6,
+                "gpuTiles": 5,
+                "workerMs": 1558.8,
+                "timedTiles": 6,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 57.099
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 4,
+                "gpuTiles": 0,
+                "workerMs": 2959.8,
+                "timedTiles": 4,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 72.278
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 22,
+                "gpuTiles": 4,
+                "workerMs": 12294.2,
+                "timedTiles": 22,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 75.056
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 5.3,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 14.4,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 0.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 41,
+              "coalescedDispatches": 26
+            }
+          },
+          {
+            "serviceMs": 1407,
+            "assemblyMs": 15.524,
+            "submitMs": 14.565,
+            "readyMs": 1422.524,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 0.462
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 17256.4
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 404.827
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.211
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 53.372
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.116
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 61.228
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25920
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 54775
+              },
+              "gpuComputeMs": {
+                "count": 8,
+                "sum": 1189.151
+              },
+              "gpuReadbackMs": {
+                "count": 8,
+                "sum": 19
+              },
+              "gpuSetupMs": {
+                "count": 8,
+                "sum": 7.2
+              }
+            },
+            "backends": {
+              "cpu": 24,
+              "gpu": 8
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 1291.8
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 138.131
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.329
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 15.744
+              },
+              "aggregationMs": {
+                "count": 8,
+                "sum": 0.018
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 13.593
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6480
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 13255
+              },
+              "gpuComputeMs": {
+                "count": 8,
+                "sum": 1189.151
+              },
+              "gpuReadbackMs": {
+                "count": 8,
+                "sum": 19
+              },
+              "gpuSetupMs": {
+                "count": 8,
+                "sum": 7.2
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 6,
+                "gpuTiles": 5,
+                "workerMs": 1551.5,
+                "timedTiles": 6,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 55.135
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 4,
+                "gpuTiles": 0,
+                "workerMs": 3007.2,
+                "timedTiles": 4,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 71.244
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 22,
+                "gpuTiles": 3,
+                "workerMs": 12697.7,
+                "timedTiles": 22,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 75.206
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 8.8,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 2.8,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 0.8,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 42,
+              "coalescedDispatches": 25
+            }
+          },
+          {
+            "serviceMs": 1364,
+            "assemblyMs": 15.953,
+            "submitMs": 14.458,
+            "readyMs": 1379.953,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 2.756
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 16857.9
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 386.055
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.379
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 57.224
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.114
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 61.586
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25920
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 54722
+              },
+              "gpuComputeMs": {
+                "count": 9,
+                "sum": 1329.332
+              },
+              "gpuReadbackMs": {
+                "count": 9,
+                "sum": 19.4
+              },
+              "gpuSetupMs": {
+                "count": 9,
+                "sum": 7.7
+              }
+            },
+            "backends": {
+              "cpu": 23,
+              "gpu": 9
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 9,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 9,
+                "sum": 1437.6
+              },
+              "transportEstimateMs": {
+                "count": 9,
+                "sum": 165.142
+              },
+              "replyJsonMs": {
+                "count": 9,
+                "sum": 0.395
+              },
+              "verificationMs": {
+                "count": 9,
+                "sum": 18.09
+              },
+              "aggregationMs": {
+                "count": 9,
+                "sum": 0.017
+              },
+              "persistenceMs": {
+                "count": 9,
+                "sum": 19.388
+              },
+              "dispatchBytes": {
+                "count": 9,
+                "sum": 7290
+              },
+              "resultBytes": {
+                "count": 9,
+                "sum": 14932
+              },
+              "gpuComputeMs": {
+                "count": 9,
+                "sum": 1329.332
+              },
+              "gpuReadbackMs": {
+                "count": 9,
+                "sum": 19.4
+              },
+              "gpuSetupMs": {
+                "count": 9,
+                "sum": 7.7
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 6,
+                "gpuTiles": 5,
+                "workerMs": 1561.9,
+                "timedTiles": 6,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 57.254
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 4,
+                "gpuTiles": 0,
+                "workerMs": 2973.9,
+                "timedTiles": 4,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 72.676
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 22,
+                "gpuTiles": 4,
+                "workerMs": 12322.1,
+                "timedTiles": 22,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 75.282
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 6.7,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 6.3,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 42,
+              "coalescedDispatches": 25
+            }
+          },
+          {
+            "serviceMs": 1416,
+            "assemblyMs": 14.925,
+            "submitMs": 14.874,
+            "readyMs": 1430.925,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.352
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 17652.3
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 501.677
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.329
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 53.484
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.11
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 74.917
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25920
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 54717
+              },
+              "gpuComputeMs": {
+                "count": 8,
+                "sum": 1233.977
+              },
+              "gpuReadbackMs": {
+                "count": 8,
+                "sum": 18
+              },
+              "gpuSetupMs": {
+                "count": 8,
+                "sum": 7.3
+              }
+            },
+            "backends": {
+              "cpu": 24,
+              "gpu": 8
+            },
+            "gpuPhases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 0.784
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 1337.1
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 191.088
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.351
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 14.941
+              },
+              "aggregationMs": {
+                "count": 8,
+                "sum": 0.024
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 16.452
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6480
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 13197
+              },
+              "gpuComputeMs": {
+                "count": 8,
+                "sum": 1233.977
+              },
+              "gpuReadbackMs": {
+                "count": 8,
+                "sum": 18
+              },
+              "gpuSetupMs": {
+                "count": 8,
+                "sum": 7.3
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 6,
+                "gpuTiles": 5,
+                "workerMs": 1505.6,
+                "timedTiles": 6,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 53.164
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 4,
+                "gpuTiles": 0,
+                "workerMs": 3009.5,
+                "timedTiles": 4,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 70.845
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 22,
+                "gpuTiles": 3,
+                "workerMs": 13137.2,
+                "timedTiles": 22,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 77.314
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 5.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 3.9,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.3,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 42,
+              "coalescedDispatches": 25
+            }
+          }
+        ],
+        "localGPU": [
+          {
+            "readyMs": 1761.0999999046326,
+            "stages": {
+              "setupMs": 5.200000643730164,
+              "queueMs": 1735.4999994039536,
+              "readbackMs": 17.40000033378601,
+              "computeMs": 1575.2888320000002,
+              "timedBatches": 32
+            },
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "readyMs": 1803.8999999761581,
+            "stages": {
+              "setupMs": 6.000000238418579,
+              "queueMs": 1779.5999997854233,
+              "readbackMs": 15.399999856948853,
+              "computeMs": 1593.7044479999997,
+              "timedBatches": 32
+            },
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "readyMs": 1695.9000000953674,
+            "stages": {
+              "setupMs": 4.8999998569488525,
+              "queueMs": 1669.5000002384186,
+              "readbackMs": 18.600000262260437,
+              "computeMs": 1553.9896319999998,
+              "timedBatches": 32
+            },
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "readyMs": 1748.5,
+            "stages": {
+              "setupMs": 4.200000166893005,
+              "queueMs": 1721.7000000476837,
+              "readbackMs": 19.799999713897705,
+              "computeMs": 1560.8709119999999,
+              "timedBatches": 32
+            },
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "readyMs": 1723.5,
+            "stages": {
+              "setupMs": 5.000000476837158,
+              "queueMs": 1701.3999998569489,
+              "readbackMs": 14.699999809265137,
+              "computeMs": 1565.7205759999997,
+              "timedBatches": 32
+            },
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "readyMs": 1769.1999999284744,
+            "stages": {
+              "setupMs": 5.399999618530273,
+              "queueMs": 1733.7000002861023,
+              "readbackMs": 27.200000047683716,
+              "computeMs": 1601.7653759999998,
+              "timedBatches": 32
+            },
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "readyMs": 1781.2999999523163,
+            "stages": {
+              "setupMs": 5.800000309944153,
+              "queueMs": 1752.9000002145767,
+              "readbackMs": 20.299999594688416,
+              "computeMs": 1611.988992,
+              "timedBatches": 32
+            },
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 1538.7000000476837,
+            "computeMs": 23869.49999976158,
+            "tiles": 32,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "threads": 16,
+            "readyMs": 1767.4000000953674,
+            "computeMs": 26371.300000071526,
+            "tiles": 32,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "threads": 16,
+            "readyMs": 1693,
+            "computeMs": 25106.300000071526,
+            "tiles": 32,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "threads": 16,
+            "readyMs": 1712.3999999761581,
+            "computeMs": 25369.19999885559,
+            "tiles": 32,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "threads": 16,
+            "readyMs": 1645.7999999523163,
+            "computeMs": 25267.000000357628,
+            "tiles": 32,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "threads": 16,
+            "readyMs": 1510.7999999523163,
+            "computeMs": 23741.900000452995,
+            "tiles": 32,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "threads": 16,
+            "readyMs": 1847.7999999523163,
+            "computeMs": 26887.50000023842,
+            "tiles": 32,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          }
+        ]
+      },
+      "gpuWarmup": {
+        "readyMs": 1775.5,
+        "stages": {
+          "setupMs": 6.099999785423279,
+          "queueMs": 1748.5999999046326,
+          "readbackMs": 17.200000166893005,
+          "computeMs": 1562.1160959999995,
+          "timedBatches": 32
+        },
+        "statistics": {
+          "n": 16384,
+          "baseline": 10433,
+          "expanded": 4601
+        },
+        "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+      }
+    }
+  ],
+  "failures": [],
+  "localGPU": {
+    "info": {
+      "vendor": "amd",
+      "architecture": "rdna-2",
+      "device": "",
+      "description": "",
+      "timestamps": true,
+      "fallback": false
+    },
+    "initializationMs": 423.90000009536743,
+    "compilationMs": 68.5
+  },
+  "devices": [
+    {
+      "name": "Phone",
+      "capability": {
+        "threads": 8,
+        "memoryGiB": 8,
+        "webgpu": "available",
+        "wasm": true,
+        "kind": "mobile"
+      },
+      "slotLimit": 2,
+      "gpuStatus": "ready",
+      "gpu": {
+        "adapter": {
+          "vendor": "arm",
+          "architecture": "valhall",
+          "device": "",
+          "description": "",
+          "timestamps": true,
+          "fallback": false
+        },
+        "setupMs": 42.09999990463257,
+        "compileMs": 395.7000000476837,
+        "samples": [
+          {
+            "arrivals": 8192,
+            "count": 128,
+            "cpuMs": 37.09999990463257,
+            "gpuMs": 36.90000009536743,
+            "firstMs": 93.70000004768372,
+            "computeMs": 22.806528,
+            "readbackMs": 3.5
+          },
+          {
+            "arrivals": 32768,
+            "count": 512,
+            "cpuMs": 440.60000014305115,
+            "gpuMs": 117.79999995231628,
+            "firstMs": 119,
+            "computeMs": 101.122048,
+            "readbackMs": 4.700000047683716
+          }
+        ]
+      }
+    },
+    {
+      "name": "dekstop",
+      "capability": {
+        "threads": 4,
+        "memoryGiB": 8,
+        "webgpu": "unavailable",
+        "wasm": true,
+        "kind": "computer"
+      },
+      "slotLimit": 3,
+      "gpuStatus": "unavailable",
+      "gpu": null
+    },
+    {
+      "name": "Host",
+      "capability": {
+        "threads": 16,
+        "memoryGiB": 16,
+        "webgpu": "available",
+        "wasm": true,
+        "kind": "computer"
+      },
+      "slotLimit": 12,
+      "gpuStatus": "ready",
+      "gpu": {
+        "adapter": {
+          "vendor": "amd",
+          "architecture": "rdna-2",
+          "device": "",
+          "description": "",
+          "timestamps": true,
+          "fallback": false
+        },
+        "setupMs": 10.799999952316284,
+        "compileMs": 61.700000047683716,
+        "samples": [
+          {
+            "arrivals": 8192,
+            "count": 128,
+            "cpuMs": 23.5,
+            "gpuMs": 14,
+            "firstMs": 52.39999997615814,
+            "computeMs": 11.927552,
+            "readbackMs": 0.30000007152557373
+          },
+          {
+            "arrivals": 32768,
+            "count": 512,
+            "cpuMs": 319.10000002384186,
+            "gpuMs": 52,
+            "firstMs": 68.69999992847443,
+            "computeMs": 47.579136,
+            "readbackMs": 0.3999999761581421
+          }
+        ]
+      }
+    }
+  ]
+}

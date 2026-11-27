@@ -1,0 +1,18 @@
+# SwarmCloud
+
+SwarmCloud lets invited browsers contribute compute to a private cluster. The live workspace uses Wasimoff to run and verify tiled Mandelbrot renders, seeded Monte Carlo queue simulations, and progressive ray tracing. Compatible browsers can explicitly opt into WebGPU acceleration for the queue simulation.
+
+If someone invited you, open their HTTPS link or scan their QR code. Accept the invitation and choose **Start sharing**. The host supplies the workspace.
+
+To host your own workspace, install Git, Node, Go, and Corepack, then run these commands from `frontend` on Windows:
+
+```powershell
+npm.cmd ci
+npm.cmd run live:setup
+npm.cmd run build
+npm.cmd run live:start
+```
+
+On Linux, use `npm` in place of `npm.cmd`. Setup fetches and builds the pinned Wasimoff runtime. Follow the [self-hosting guide](frontend/live/README.md) for operator sign-in and trusted HTTPS invitations through a reverse proxy or outbound tunnel.
+
+See the [benchmark archive](frontend/live/benchmark-evidence/) for measured results, reproduction commands, and verification scope.

@@ -1,0 +1,2735 @@
+{
+  "schema": 1,
+  "kernel": "sha256:76fbc0653ee98accdebe70babb0efbac6dfcc0c12fbe72a35881c4972a69b6dd",
+  "created": "2026-11-27T09:16:28.922Z",
+  "mode": "baseline",
+  "host": {
+    "os": "win32",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+    "logicalThreads": 16
+  },
+  "browser": "158.0.8127.88",
+  "suite": "capacity",
+  "stage": "Single laptop with 1 slots",
+  "resultFormat": "binary",
+  "threads": [],
+  "plannedSlots": {
+    "Host Chrome": 1
+  },
+  "cases": [
+    {
+      "settings": {
+        "width": 400,
+        "height": 256,
+        "scene": "overview",
+        "iterations": 320,
+        "id": "full-64",
+        "tileSize": 64
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 288,
+            "assemblyMs": 22.866,
+            "readyMs": 310.866,
+            "resultBodyBytes": 205024,
+            "hash": "c4fffe7f0332257ca38d0612793ca8e520a8889dab59290dc6f1b242490b736f",
+            "tiles": 28,
+            "phases": {
+              "queueMs": {
+                "count": 28,
+                "sum": 9.396
+              },
+              "executionMs": {
+                "count": 22,
+                "sum": 25.3
+              },
+              "transportEstimateMs": {
+                "count": 28,
+                "sum": 92.141
+              },
+              "replyJsonMs": {
+                "count": 28,
+                "sum": 1.122
+              },
+              "verificationMs": {
+                "count": 28,
+                "sum": 2.519
+              },
+              "persistenceMs": {
+                "count": 28,
+                "sum": 65.264
+              },
+              "dispatchBytes": {
+                "count": 28,
+                "sum": 22988
+              },
+              "resultBytes": {
+                "count": 28,
+                "sum": 301924
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 28,
+                "workerMs": 25.3,
+                "timedTiles": 22,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 8.785
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 38.4,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 31,
+              "coalescedDispatches": 28
+            }
+          },
+          {
+            "serviceMs": 249,
+            "assemblyMs": 40.156,
+            "readyMs": 289.156,
+            "resultBodyBytes": 205024,
+            "hash": "c4fffe7f0332257ca38d0612793ca8e520a8889dab59290dc6f1b242490b736f",
+            "tiles": 28,
+            "phases": {
+              "queueMs": {
+                "count": 28,
+                "sum": 9.839
+              },
+              "executionMs": {
+                "count": 23,
+                "sum": 26.4
+              },
+              "transportEstimateMs": {
+                "count": 28,
+                "sum": 59.767
+              },
+              "replyJsonMs": {
+                "count": 28,
+                "sum": 1.078
+              },
+              "verificationMs": {
+                "count": 28,
+                "sum": 1.739
+              },
+              "persistenceMs": {
+                "count": 28,
+                "sum": 37.996
+              },
+              "dispatchBytes": {
+                "count": 28,
+                "sum": 22988
+              },
+              "resultBytes": {
+                "count": 28,
+                "sum": 301988
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 28,
+                "workerMs": 26.4,
+                "timedTiles": 23,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 10.602
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 38.4,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 31,
+              "coalescedDispatches": 28
+            }
+          },
+          {
+            "serviceMs": 243,
+            "assemblyMs": 24.841,
+            "readyMs": 267.841,
+            "resultBodyBytes": 205024,
+            "hash": "c4fffe7f0332257ca38d0612793ca8e520a8889dab59290dc6f1b242490b736f",
+            "tiles": 28,
+            "phases": {
+              "queueMs": {
+                "count": 28,
+                "sum": 8.964
+              },
+              "executionMs": {
+                "count": 26,
+                "sum": 23.3
+              },
+              "transportEstimateMs": {
+                "count": 28,
+                "sum": 56.73
+              },
+              "replyJsonMs": {
+                "count": 28,
+                "sum": 0.922
+              },
+              "verificationMs": {
+                "count": 28,
+                "sum": 1.553
+              },
+              "persistenceMs": {
+                "count": 28,
+                "sum": 34.54
+              },
+              "dispatchBytes": {
+                "count": 28,
+                "sum": 23015
+              },
+              "resultBytes": {
+                "count": 28,
+                "sum": 302207
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 28,
+                "workerMs": 23.3,
+                "timedTiles": 26,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 9.588
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 38.4,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 31,
+              "coalescedDispatches": 28
+            }
+          },
+          {
+            "serviceMs": 309,
+            "assemblyMs": 21.127,
+            "readyMs": 330.127,
+            "resultBodyBytes": 205024,
+            "hash": "c4fffe7f0332257ca38d0612793ca8e520a8889dab59290dc6f1b242490b736f",
+            "tiles": 28,
+            "phases": {
+              "queueMs": {
+                "count": 28,
+                "sum": 23.907
+              },
+              "executionMs": {
+                "count": 22,
+                "sum": 27.4
+              },
+              "transportEstimateMs": {
+                "count": 28,
+                "sum": 63.253
+              },
+              "replyJsonMs": {
+                "count": 28,
+                "sum": 1.18
+              },
+              "verificationMs": {
+                "count": 28,
+                "sum": 1.973
+              },
+              "persistenceMs": {
+                "count": 28,
+                "sum": 38.458
+              },
+              "dispatchBytes": {
+                "count": 28,
+                "sum": 23044
+              },
+              "resultBytes": {
+                "count": 28,
+                "sum": 301980
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 28,
+                "workerMs": 27.4,
+                "timedTiles": 22,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 8.867
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 38.4,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 31,
+              "coalescedDispatches": 28
+            }
+          },
+          {
+            "serviceMs": 244,
+            "assemblyMs": 23.055,
+            "readyMs": 267.055,
+            "resultBodyBytes": 205024,
+            "hash": "c4fffe7f0332257ca38d0612793ca8e520a8889dab59290dc6f1b242490b736f",
+            "tiles": 28,
+            "phases": {
+              "queueMs": {
+                "count": 28,
+                "sum": 5.557
+              },
+              "executionMs": {
+                "count": 23,
+                "sum": 25.7
+              },
+              "transportEstimateMs": {
+                "count": 28,
+                "sum": 58.222
+              },
+              "replyJsonMs": {
+                "count": 28,
+                "sum": 1.02
+              },
+              "verificationMs": {
+                "count": 28,
+                "sum": 1.784
+              },
+              "persistenceMs": {
+                "count": 28,
+                "sum": 38.229
+              },
+              "dispatchBytes": {
+                "count": 28,
+                "sum": 23044
+              },
+              "resultBytes": {
+                "count": 28,
+                "sum": 302044
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 28,
+                "workerMs": 25.7,
+                "timedTiles": 23,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 10.533
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 38.4,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 31,
+              "coalescedDispatches": 28
+            }
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "width": 400,
+        "height": 256,
+        "scene": "overview",
+        "iterations": 320,
+        "id": "full-128",
+        "tileSize": 128
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 100,
+            "assemblyMs": 13.389,
+            "readyMs": 113.389,
+            "resultBodyBytes": 204864,
+            "hash": "c4fffe7f0332257ca38d0612793ca8e520a8889dab59290dc6f1b242490b736f",
+            "tiles": 8,
+            "phases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 21.096
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 21.3
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 19.668
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.345
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 0.778
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 10.306
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6584
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 281440
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 8,
+                "workerMs": 21.3,
+                "timedTiles": 8,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 21.3
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 38.4,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 13,
+              "coalescedDispatches": 6
+            }
+          },
+          {
+            "serviceMs": 101,
+            "assemblyMs": 11.676,
+            "readyMs": 112.676,
+            "resultBodyBytes": 204864,
+            "hash": "c4fffe7f0332257ca38d0612793ca8e520a8889dab59290dc6f1b242490b736f",
+            "tiles": 8,
+            "phases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 19.319
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 20.9
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 21.635
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.348
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 0.812
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 9.078
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6584
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 281440
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 8,
+                "workerMs": 20.9,
+                "timedTiles": 8,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 20.693
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 38.4,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 12,
+              "coalescedDispatches": 7
+            }
+          },
+          {
+            "serviceMs": 95,
+            "assemblyMs": 24.098,
+            "readyMs": 119.098,
+            "resultBodyBytes": 204864,
+            "hash": "c4fffe7f0332257ca38d0612793ca8e520a8889dab59290dc6f1b242490b736f",
+            "tiles": 8,
+            "phases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 10.471
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 21.4
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 18.742
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.368
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 0.812
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 14.194
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6584
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 281440
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 8,
+                "workerMs": 21.4,
+                "timedTiles": 8,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 22.526
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 38.4,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 11,
+              "coalescedDispatches": 8
+            }
+          },
+          {
+            "serviceMs": 87,
+            "assemblyMs": 11.169,
+            "readyMs": 98.169,
+            "resultBodyBytes": 204864,
+            "hash": "c4fffe7f0332257ca38d0612793ca8e520a8889dab59290dc6f1b242490b736f",
+            "tiles": 8,
+            "phases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 6.432
+              },
+              "executionMs": {
+                "count": 7,
+                "sum": 21.4
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 17.853
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.354
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 0.967
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 9.127
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6584
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 281376
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 8,
+                "workerMs": 21.4,
+                "timedTiles": 7,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 24.598
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 38.4,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 11,
+              "coalescedDispatches": 8
+            }
+          },
+          {
+            "serviceMs": 88,
+            "assemblyMs": 13.36,
+            "readyMs": 101.36,
+            "resultBodyBytes": 204864,
+            "hash": "c4fffe7f0332257ca38d0612793ca8e520a8889dab59290dc6f1b242490b736f",
+            "tiles": 8,
+            "phases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 8.379
+              },
+              "executionMs": {
+                "count": 6,
+                "sum": 21.3
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 20.737
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.376
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 0.877
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 9.87
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6584
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 281312
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 8,
+                "workerMs": 21.3,
+                "timedTiles": 6,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 24.205
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 38.4,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 11,
+              "coalescedDispatches": 8
+            }
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "width": 640,
+        "height": 384,
+        "scene": "valley",
+        "iterations": 1100,
+        "id": "valley-64",
+        "tileSize": 64
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 781,
+            "assemblyMs": 48.694,
+            "readyMs": 829.694,
+            "resultBodyBytes": 492000,
+            "hash": "f2825f8ad408c7d9c854ee48dd88a0e4d0f0667f5c11e454962eeded33df49b8",
+            "tiles": 60,
+            "phases": {
+              "queueMs": {
+                "count": 60,
+                "sum": 157.057
+              },
+              "executionMs": {
+                "count": 60,
+                "sum": 371.5
+              },
+              "transportEstimateMs": {
+                "count": 60,
+                "sum": 126.932
+              },
+              "replyJsonMs": {
+                "count": 60,
+                "sum": 2.147
+              },
+              "verificationMs": {
+                "count": 60,
+                "sum": 3.703
+              },
+              "persistenceMs": {
+                "count": 60,
+                "sum": 93.954
+              },
+              "dispatchBytes": {
+                "count": 60,
+                "sum": 49376
+              },
+              "resultBytes": {
+                "count": 60,
+                "sum": 718140
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 60,
+                "workerMs": 371.5,
+                "timedTiles": 60,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 47.567
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.3,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 65,
+              "coalescedDispatches": 58
+            }
+          },
+          {
+            "serviceMs": 771,
+            "assemblyMs": 52.169,
+            "readyMs": 823.169,
+            "resultBodyBytes": 492000,
+            "hash": "f2825f8ad408c7d9c854ee48dd88a0e4d0f0667f5c11e454962eeded33df49b8",
+            "tiles": 60,
+            "phases": {
+              "queueMs": {
+                "count": 60,
+                "sum": 144.773
+              },
+              "executionMs": {
+                "count": 60,
+                "sum": 367.2
+              },
+              "transportEstimateMs": {
+                "count": 60,
+                "sum": 124.038
+              },
+              "replyJsonMs": {
+                "count": 60,
+                "sum": 2.066
+              },
+              "verificationMs": {
+                "count": 60,
+                "sum": 3.686
+              },
+              "persistenceMs": {
+                "count": 60,
+                "sum": 90.826
+              },
+              "dispatchBytes": {
+                "count": 60,
+                "sum": 49376
+              },
+              "resultBytes": {
+                "count": 60,
+                "sum": 718140
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 60,
+                "workerMs": 367.2,
+                "timedTiles": 60,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 47.626
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.3,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 64,
+              "coalescedDispatches": 59
+            }
+          },
+          {
+            "serviceMs": 748,
+            "assemblyMs": 46.332,
+            "readyMs": 794.332,
+            "resultBodyBytes": 492000,
+            "hash": "f2825f8ad408c7d9c854ee48dd88a0e4d0f0667f5c11e454962eeded33df49b8",
+            "tiles": 60,
+            "phases": {
+              "queueMs": {
+                "count": 60,
+                "sum": 134.732
+              },
+              "executionMs": {
+                "count": 60,
+                "sum": 368.6
+              },
+              "transportEstimateMs": {
+                "count": 60,
+                "sum": 117.567
+              },
+              "replyJsonMs": {
+                "count": 60,
+                "sum": 2.467
+              },
+              "verificationMs": {
+                "count": 60,
+                "sum": 4.987
+              },
+              "persistenceMs": {
+                "count": 60,
+                "sum": 95.873
+              },
+              "dispatchBytes": {
+                "count": 60,
+                "sum": 49380
+              },
+              "resultBytes": {
+                "count": 60,
+                "sum": 718140
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 60,
+                "workerMs": 368.6,
+                "timedTiles": 60,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 49.278
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.3,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 64,
+              "coalescedDispatches": 59
+            }
+          },
+          {
+            "serviceMs": 776,
+            "assemblyMs": 46.396,
+            "readyMs": 822.396,
+            "resultBodyBytes": 492000,
+            "hash": "f2825f8ad408c7d9c854ee48dd88a0e4d0f0667f5c11e454962eeded33df49b8",
+            "tiles": 60,
+            "phases": {
+              "queueMs": {
+                "count": 60,
+                "sum": 147.169
+              },
+              "executionMs": {
+                "count": 60,
+                "sum": 370.3
+              },
+              "transportEstimateMs": {
+                "count": 60,
+                "sum": 118.059
+              },
+              "replyJsonMs": {
+                "count": 60,
+                "sum": 2.262
+              },
+              "verificationMs": {
+                "count": 60,
+                "sum": 3.838
+              },
+              "persistenceMs": {
+                "count": 60,
+                "sum": 91.426
+              },
+              "dispatchBytes": {
+                "count": 60,
+                "sum": 49380
+              },
+              "resultBytes": {
+                "count": 60,
+                "sum": 718140
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 60,
+                "workerMs": 370.3,
+                "timedTiles": 60,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 47.719
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.3,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 65,
+              "coalescedDispatches": 58
+            }
+          },
+          {
+            "serviceMs": 771,
+            "assemblyMs": 48.817,
+            "readyMs": 819.817,
+            "resultBodyBytes": 492000,
+            "hash": "f2825f8ad408c7d9c854ee48dd88a0e4d0f0667f5c11e454962eeded33df49b8",
+            "tiles": 60,
+            "phases": {
+              "queueMs": {
+                "count": 60,
+                "sum": 153.39
+              },
+              "executionMs": {
+                "count": 60,
+                "sum": 370
+              },
+              "transportEstimateMs": {
+                "count": 60,
+                "sum": 119.638
+              },
+              "replyJsonMs": {
+                "count": 60,
+                "sum": 2.129
+              },
+              "verificationMs": {
+                "count": 60,
+                "sum": 3.559
+              },
+              "persistenceMs": {
+                "count": 60,
+                "sum": 92.321
+              },
+              "dispatchBytes": {
+                "count": 60,
+                "sum": 49380
+              },
+              "resultBytes": {
+                "count": 60,
+                "sum": 718140
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 60,
+                "workerMs": 370,
+                "timedTiles": 60,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 47.99
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.3,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 65,
+              "coalescedDispatches": 58
+            }
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "width": 640,
+        "height": 384,
+        "scene": "valley",
+        "iterations": 1100,
+        "id": "valley-128",
+        "tileSize": 128
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 473,
+            "assemblyMs": 32.611,
+            "readyMs": 505.611,
+            "resultBodyBytes": 491640,
+            "hash": "f2825f8ad408c7d9c854ee48dd88a0e4d0f0667f5c11e454962eeded33df49b8",
+            "tiles": 15,
+            "phases": {
+              "queueMs": {
+                "count": 15,
+                "sum": 236.976
+              },
+              "executionMs": {
+                "count": 15,
+                "sum": 350
+              },
+              "transportEstimateMs": {
+                "count": 15,
+                "sum": 38.829
+              },
+              "replyJsonMs": {
+                "count": 15,
+                "sum": 0.763
+              },
+              "verificationMs": {
+                "count": 15,
+                "sum": 1.715
+              },
+              "persistenceMs": {
+                "count": 15,
+                "sum": 30.025
+              },
+              "dispatchBytes": {
+                "count": 15,
+                "sum": 12345
+              },
+              "resultBytes": {
+                "count": 15,
+                "sum": 671055
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 15,
+                "workerMs": 350,
+                "timedTiles": 15,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 73.996
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 19,
+              "coalescedDispatches": 14
+            }
+          },
+          {
+            "serviceMs": 483,
+            "assemblyMs": 28.638,
+            "readyMs": 511.638,
+            "resultBodyBytes": 491640,
+            "hash": "f2825f8ad408c7d9c854ee48dd88a0e4d0f0667f5c11e454962eeded33df49b8",
+            "tiles": 15,
+            "phases": {
+              "queueMs": {
+                "count": 15,
+                "sum": 248.191
+              },
+              "executionMs": {
+                "count": 15,
+                "sum": 349.3
+              },
+              "transportEstimateMs": {
+                "count": 15,
+                "sum": 43.473
+              },
+              "replyJsonMs": {
+                "count": 15,
+                "sum": 0.772
+              },
+              "verificationMs": {
+                "count": 15,
+                "sum": 1.863
+              },
+              "persistenceMs": {
+                "count": 15,
+                "sum": 22.6
+              },
+              "dispatchBytes": {
+                "count": 15,
+                "sum": 12345
+              },
+              "resultBytes": {
+                "count": 15,
+                "sum": 671055
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 15,
+                "workerMs": 349.3,
+                "timedTiles": 15,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 72.319
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 19,
+              "coalescedDispatches": 14
+            }
+          },
+          {
+            "serviceMs": 494,
+            "assemblyMs": 21.183,
+            "readyMs": 515.183,
+            "resultBodyBytes": 491640,
+            "hash": "f2825f8ad408c7d9c854ee48dd88a0e4d0f0667f5c11e454962eeded33df49b8",
+            "tiles": 15,
+            "phases": {
+              "queueMs": {
+                "count": 15,
+                "sum": 249.451
+              },
+              "executionMs": {
+                "count": 15,
+                "sum": 354.8
+              },
+              "transportEstimateMs": {
+                "count": 15,
+                "sum": 43.723
+              },
+              "replyJsonMs": {
+                "count": 15,
+                "sum": 0.849
+              },
+              "verificationMs": {
+                "count": 15,
+                "sum": 2.141
+              },
+              "persistenceMs": {
+                "count": 15,
+                "sum": 30.218
+              },
+              "dispatchBytes": {
+                "count": 15,
+                "sum": 12345
+              },
+              "resultBytes": {
+                "count": 15,
+                "sum": 671055
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 15,
+                "workerMs": 354.8,
+                "timedTiles": 15,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 71.822
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 13
+            }
+          },
+          {
+            "serviceMs": 471,
+            "assemblyMs": 27.18,
+            "readyMs": 498.18,
+            "resultBodyBytes": 491640,
+            "hash": "f2825f8ad408c7d9c854ee48dd88a0e4d0f0667f5c11e454962eeded33df49b8",
+            "tiles": 15,
+            "phases": {
+              "queueMs": {
+                "count": 15,
+                "sum": 248.644
+              },
+              "executionMs": {
+                "count": 15,
+                "sum": 347.6
+              },
+              "transportEstimateMs": {
+                "count": 15,
+                "sum": 40.542
+              },
+              "replyJsonMs": {
+                "count": 15,
+                "sum": 0.87
+              },
+              "verificationMs": {
+                "count": 15,
+                "sum": 1.885
+              },
+              "persistenceMs": {
+                "count": 15,
+                "sum": 21.665
+              },
+              "dispatchBytes": {
+                "count": 15,
+                "sum": 12345
+              },
+              "resultBytes": {
+                "count": 15,
+                "sum": 671055
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 15,
+                "workerMs": 347.6,
+                "timedTiles": 15,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 73.8
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 19,
+              "coalescedDispatches": 14
+            }
+          },
+          {
+            "serviceMs": 476,
+            "assemblyMs": 34.686,
+            "readyMs": 510.686,
+            "resultBodyBytes": 491640,
+            "hash": "f2825f8ad408c7d9c854ee48dd88a0e4d0f0667f5c11e454962eeded33df49b8",
+            "tiles": 15,
+            "phases": {
+              "queueMs": {
+                "count": 15,
+                "sum": 256.276
+              },
+              "executionMs": {
+                "count": 15,
+                "sum": 353.9
+              },
+              "transportEstimateMs": {
+                "count": 15,
+                "sum": 40.659
+              },
+              "replyJsonMs": {
+                "count": 15,
+                "sum": 0.795
+              },
+              "verificationMs": {
+                "count": 15,
+                "sum": 2.077
+              },
+              "persistenceMs": {
+                "count": 15,
+                "sum": 21.211
+              },
+              "dispatchBytes": {
+                "count": 15,
+                "sum": 12345
+              },
+              "resultBytes": {
+                "count": 15,
+                "sum": 671055
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 15,
+                "workerMs": 353.9,
+                "timedTiles": 15,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 74.349
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 19,
+              "coalescedDispatches": 14
+            }
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "width": 1024,
+        "height": 768,
+        "scene": "valley",
+        "iterations": 1200,
+        "id": "large-valley-64",
+        "tileSize": 64
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 2558,
+            "assemblyMs": 132.205,
+            "readyMs": 2690.205,
+            "resultBodyBytes": 1574400,
+            "hash": "0a7df211fe334c8fcd3032a53771bf4df12e9f86437b72c572100637e32520a1",
+            "tiles": 192,
+            "phases": {
+              "queueMs": {
+                "count": 192,
+                "sum": 526.084
+              },
+              "executionMs": {
+                "count": 192,
+                "sum": 1331.5
+              },
+              "transportEstimateMs": {
+                "count": 192,
+                "sum": 391.474
+              },
+              "replyJsonMs": {
+                "count": 192,
+                "sum": 7.027
+              },
+              "verificationMs": {
+                "count": 192,
+                "sum": 11.997
+              },
+              "persistenceMs": {
+                "count": 192,
+                "sum": 378.398
+              },
+              "dispatchBytes": {
+                "count": 192,
+                "sum": 158122
+              },
+              "resultBytes": {
+                "count": 192,
+                "sum": 2298154
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 192,
+                "workerMs": 1331.5,
+                "timedTiles": 192,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 52.052
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.6,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 197,
+              "coalescedDispatches": 190
+            }
+          },
+          {
+            "serviceMs": 2508,
+            "assemblyMs": 145.214,
+            "readyMs": 2653.214,
+            "resultBodyBytes": 1574400,
+            "hash": "0a7df211fe334c8fcd3032a53771bf4df12e9f86437b72c572100637e32520a1",
+            "tiles": 192,
+            "phases": {
+              "queueMs": {
+                "count": 192,
+                "sum": 513.633
+              },
+              "executionMs": {
+                "count": 192,
+                "sum": 1305.5
+              },
+              "transportEstimateMs": {
+                "count": 192,
+                "sum": 379.738
+              },
+              "replyJsonMs": {
+                "count": 192,
+                "sum": 6.924
+              },
+              "verificationMs": {
+                "count": 192,
+                "sum": 11.4
+              },
+              "persistenceMs": {
+                "count": 192,
+                "sum": 378.51
+              },
+              "dispatchBytes": {
+                "count": 192,
+                "sum": 158396
+              },
+              "resultBytes": {
+                "count": 192,
+                "sum": 2298432
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 192,
+                "workerMs": 1305.5,
+                "timedTiles": 192,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 52.053
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.9,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 198,
+              "coalescedDispatches": 189
+            }
+          },
+          {
+            "serviceMs": 2511,
+            "assemblyMs": 157.115,
+            "readyMs": 2668.115,
+            "resultBodyBytes": 1574400,
+            "hash": "0a7df211fe334c8fcd3032a53771bf4df12e9f86437b72c572100637e32520a1",
+            "tiles": 192,
+            "phases": {
+              "queueMs": {
+                "count": 192,
+                "sum": 540.512
+              },
+              "executionMs": {
+                "count": 192,
+                "sum": 1306.1
+              },
+              "transportEstimateMs": {
+                "count": 192,
+                "sum": 374.197
+              },
+              "replyJsonMs": {
+                "count": 192,
+                "sum": 7.138
+              },
+              "verificationMs": {
+                "count": 192,
+                "sum": 11.472
+              },
+              "persistenceMs": {
+                "count": 192,
+                "sum": 365.556
+              },
+              "dispatchBytes": {
+                "count": 192,
+                "sum": 158400
+              },
+              "resultBytes": {
+                "count": 192,
+                "sum": 2298432
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 192,
+                "workerMs": 1306.1,
+                "timedTiles": 192,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 52.015
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.9,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 199,
+              "coalescedDispatches": 188
+            }
+          },
+          {
+            "serviceMs": 2595,
+            "assemblyMs": 190.272,
+            "readyMs": 2785.272,
+            "resultBodyBytes": 1574400,
+            "hash": "0a7df211fe334c8fcd3032a53771bf4df12e9f86437b72c572100637e32520a1",
+            "tiles": 192,
+            "phases": {
+              "queueMs": {
+                "count": 192,
+                "sum": 530.625
+              },
+              "executionMs": {
+                "count": 192,
+                "sum": 1337.2
+              },
+              "transportEstimateMs": {
+                "count": 192,
+                "sum": 366.297
+              },
+              "replyJsonMs": {
+                "count": 192,
+                "sum": 7.213
+              },
+              "verificationMs": {
+                "count": 192,
+                "sum": 11.995
+              },
+              "persistenceMs": {
+                "count": 192,
+                "sum": 385.184
+              },
+              "dispatchBytes": {
+                "count": 192,
+                "sum": 158400
+              },
+              "resultBytes": {
+                "count": 192,
+                "sum": 2298432
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 192,
+                "workerMs": 1337.2,
+                "timedTiles": 192,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 51.53
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.7,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 198,
+              "coalescedDispatches": 189
+            }
+          },
+          {
+            "serviceMs": 2684,
+            "assemblyMs": 185.406,
+            "readyMs": 2869.406,
+            "resultBodyBytes": 1574400,
+            "hash": "0a7df211fe334c8fcd3032a53771bf4df12e9f86437b72c572100637e32520a1",
+            "tiles": 192,
+            "phases": {
+              "queueMs": {
+                "count": 192,
+                "sum": 579.11
+              },
+              "executionMs": {
+                "count": 192,
+                "sum": 1408.2
+              },
+              "transportEstimateMs": {
+                "count": 192,
+                "sum": 381.171
+              },
+              "replyJsonMs": {
+                "count": 192,
+                "sum": 7.526
+              },
+              "verificationMs": {
+                "count": 192,
+                "sum": 12.17
+              },
+              "persistenceMs": {
+                "count": 192,
+                "sum": 392.918
+              },
+              "dispatchBytes": {
+                "count": 192,
+                "sum": 158400
+              },
+              "resultBytes": {
+                "count": 192,
+                "sum": 2298432
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 192,
+                "workerMs": 1408.2,
+                "timedTiles": 192,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 52.466
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.7,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 199,
+              "coalescedDispatches": 188
+            }
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "width": 1024,
+        "height": 768,
+        "scene": "valley",
+        "iterations": 1200,
+        "id": "large-valley-128",
+        "tileSize": 128
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 1593,
+            "assemblyMs": 96.33,
+            "readyMs": 1689.33,
+            "resultBodyBytes": 1573248,
+            "hash": "0a7df211fe334c8fcd3032a53771bf4df12e9f86437b72c572100637e32520a1",
+            "tiles": 48,
+            "phases": {
+              "queueMs": {
+                "count": 48,
+                "sum": 984.62
+              },
+              "executionMs": {
+                "count": 48,
+                "sum": 1236.7
+              },
+              "transportEstimateMs": {
+                "count": 48,
+                "sum": 134.258
+              },
+              "replyJsonMs": {
+                "count": 48,
+                "sum": 2.481
+              },
+              "verificationMs": {
+                "count": 48,
+                "sum": 5.745
+              },
+              "persistenceMs": {
+                "count": 48,
+                "sum": 90.367
+              },
+              "dispatchBytes": {
+                "count": 48,
+                "sum": 39600
+              },
+              "resultBytes": {
+                "count": 48,
+                "sum": 2147472
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 48,
+                "workerMs": 1236.7,
+                "timedTiles": 48,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 77.633
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.8,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 52,
+              "coalescedDispatches": 47
+            }
+          },
+          {
+            "serviceMs": 1590,
+            "assemblyMs": 61.005,
+            "readyMs": 1651.005,
+            "resultBodyBytes": 1573248,
+            "hash": "0a7df211fe334c8fcd3032a53771bf4df12e9f86437b72c572100637e32520a1",
+            "tiles": 48,
+            "phases": {
+              "queueMs": {
+                "count": 48,
+                "sum": 978.313
+              },
+              "executionMs": {
+                "count": 48,
+                "sum": 1231
+              },
+              "transportEstimateMs": {
+                "count": 48,
+                "sum": 129.612
+              },
+              "replyJsonMs": {
+                "count": 48,
+                "sum": 2.666
+              },
+              "verificationMs": {
+                "count": 48,
+                "sum": 6.323
+              },
+              "persistenceMs": {
+                "count": 48,
+                "sum": 82.848
+              },
+              "dispatchBytes": {
+                "count": 48,
+                "sum": 39600
+              },
+              "resultBytes": {
+                "count": 48,
+                "sum": 2147472
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 48,
+                "workerMs": 1231,
+                "timedTiles": 48,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 77.421
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.3,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 53,
+              "coalescedDispatches": 46
+            }
+          },
+          {
+            "serviceMs": 1600,
+            "assemblyMs": 85.332,
+            "readyMs": 1685.332,
+            "resultBodyBytes": 1573248,
+            "hash": "0a7df211fe334c8fcd3032a53771bf4df12e9f86437b72c572100637e32520a1",
+            "tiles": 48,
+            "phases": {
+              "queueMs": {
+                "count": 48,
+                "sum": 995.693
+              },
+              "executionMs": {
+                "count": 48,
+                "sum": 1241.8
+              },
+              "transportEstimateMs": {
+                "count": 48,
+                "sum": 135.142
+              },
+              "replyJsonMs": {
+                "count": 48,
+                "sum": 2.575
+              },
+              "verificationMs": {
+                "count": 48,
+                "sum": 5.98
+              },
+              "persistenceMs": {
+                "count": 48,
+                "sum": 87.929
+              },
+              "dispatchBytes": {
+                "count": 48,
+                "sum": 39600
+              },
+              "resultBytes": {
+                "count": 48,
+                "sum": 2147472
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 48,
+                "workerMs": 1241.8,
+                "timedTiles": 48,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 77.613
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.3,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 53,
+              "coalescedDispatches": 46
+            }
+          },
+          {
+            "serviceMs": 1591,
+            "assemblyMs": 81.009,
+            "readyMs": 1672.009,
+            "resultBodyBytes": 1573248,
+            "hash": "0a7df211fe334c8fcd3032a53771bf4df12e9f86437b72c572100637e32520a1",
+            "tiles": 48,
+            "phases": {
+              "queueMs": {
+                "count": 48,
+                "sum": 991.841
+              },
+              "executionMs": {
+                "count": 48,
+                "sum": 1239.4
+              },
+              "transportEstimateMs": {
+                "count": 48,
+                "sum": 129.894
+              },
+              "replyJsonMs": {
+                "count": 48,
+                "sum": 2.603
+              },
+              "verificationMs": {
+                "count": 48,
+                "sum": 6.069
+              },
+              "persistenceMs": {
+                "count": 48,
+                "sum": 82.121
+              },
+              "dispatchBytes": {
+                "count": 48,
+                "sum": 39600
+              },
+              "resultBytes": {
+                "count": 48,
+                "sum": 2147472
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 48,
+                "workerMs": 1239.4,
+                "timedTiles": 48,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 77.901
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.3,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 53,
+              "coalescedDispatches": 46
+            }
+          },
+          {
+            "serviceMs": 1606,
+            "assemblyMs": 71.529,
+            "readyMs": 1677.529,
+            "resultBodyBytes": 1573248,
+            "hash": "0a7df211fe334c8fcd3032a53771bf4df12e9f86437b72c572100637e32520a1",
+            "tiles": 48,
+            "phases": {
+              "queueMs": {
+                "count": 48,
+                "sum": 993.059
+              },
+              "executionMs": {
+                "count": 48,
+                "sum": 1239.9
+              },
+              "transportEstimateMs": {
+                "count": 48,
+                "sum": 151.309
+              },
+              "replyJsonMs": {
+                "count": 48,
+                "sum": 2.781
+              },
+              "verificationMs": {
+                "count": 48,
+                "sum": 6.136
+              },
+              "persistenceMs": {
+                "count": 48,
+                "sum": 82.03
+              },
+              "dispatchBytes": {
+                "count": 48,
+                "sum": 39600
+              },
+              "resultBytes": {
+                "count": 48,
+                "sum": 2147472
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 48,
+                "workerMs": 1239.9,
+                "timedTiles": 48,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 77.204
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.9,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 53,
+              "coalescedDispatches": 46
+            }
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "width": 1024,
+        "height": 768,
+        "scene": "spiral",
+        "iterations": 1200,
+        "id": "large-spiral-64",
+        "tileSize": 64
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 1783,
+            "assemblyMs": 216.69,
+            "readyMs": 1999.69,
+            "resultBodyBytes": 1574400,
+            "hash": "f8bd9bdc36e7cc8f8fd44ae78e4617b7ac19db1dbf136c84289a4dbf88f87d0d",
+            "tiles": 192,
+            "phases": {
+              "queueMs": {
+                "count": 192,
+                "sum": 17.738
+              },
+              "executionMs": {
+                "count": 192,
+                "sum": 217.2
+              },
+              "transportEstimateMs": {
+                "count": 192,
+                "sum": 409.503
+              },
+              "replyJsonMs": {
+                "count": 192,
+                "sum": 7.766
+              },
+              "verificationMs": {
+                "count": 192,
+                "sum": 12.112
+              },
+              "persistenceMs": {
+                "count": 192,
+                "sum": 405.979
+              },
+              "dispatchBytes": {
+                "count": 192,
+                "sum": 158400
+              },
+              "resultBytes": {
+                "count": 192,
+                "sum": 2298432
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 192,
+                "workerMs": 217.2,
+                "timedTiles": 192,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 12.182
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.3,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 195,
+              "coalescedDispatches": 192
+            }
+          },
+          {
+            "serviceMs": 1714,
+            "assemblyMs": 201.499,
+            "readyMs": 1915.499,
+            "resultBodyBytes": 1574400,
+            "hash": "f8bd9bdc36e7cc8f8fd44ae78e4617b7ac19db1dbf136c84289a4dbf88f87d0d",
+            "tiles": 192,
+            "phases": {
+              "queueMs": {
+                "count": 192,
+                "sum": 11.387
+              },
+              "executionMs": {
+                "count": 192,
+                "sum": 197
+              },
+              "transportEstimateMs": {
+                "count": 192,
+                "sum": 421.468
+              },
+              "replyJsonMs": {
+                "count": 192,
+                "sum": 7.242
+              },
+              "verificationMs": {
+                "count": 192,
+                "sum": 11.564
+              },
+              "persistenceMs": {
+                "count": 192,
+                "sum": 403.011
+              },
+              "dispatchBytes": {
+                "count": 192,
+                "sum": 158400
+              },
+              "resultBytes": {
+                "count": 192,
+                "sum": 2298432
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 192,
+                "workerMs": 197,
+                "timedTiles": 192,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 11.494
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.3,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 195,
+              "coalescedDispatches": 192
+            }
+          },
+          {
+            "serviceMs": 1744,
+            "assemblyMs": 188.956,
+            "readyMs": 1932.956,
+            "resultBodyBytes": 1574400,
+            "hash": "f8bd9bdc36e7cc8f8fd44ae78e4617b7ac19db1dbf136c84289a4dbf88f87d0d",
+            "tiles": 192,
+            "phases": {
+              "queueMs": {
+                "count": 192,
+                "sum": 24.653
+              },
+              "executionMs": {
+                "count": 190,
+                "sum": 198.4
+              },
+              "transportEstimateMs": {
+                "count": 192,
+                "sum": 375.41
+              },
+              "replyJsonMs": {
+                "count": 192,
+                "sum": 7.264
+              },
+              "verificationMs": {
+                "count": 192,
+                "sum": 11.257
+              },
+              "persistenceMs": {
+                "count": 192,
+                "sum": 392.99
+              },
+              "dispatchBytes": {
+                "count": 192,
+                "sum": 158400
+              },
+              "resultBytes": {
+                "count": 192,
+                "sum": 2298170
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 192,
+                "workerMs": 198.4,
+                "timedTiles": 190,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 11.376
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.3,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 195,
+              "coalescedDispatches": 192
+            }
+          },
+          {
+            "serviceMs": 1832,
+            "assemblyMs": 243.581,
+            "readyMs": 2075.581,
+            "resultBodyBytes": 1574400,
+            "hash": "f8bd9bdc36e7cc8f8fd44ae78e4617b7ac19db1dbf136c84289a4dbf88f87d0d",
+            "tiles": 192,
+            "phases": {
+              "queueMs": {
+                "count": 192,
+                "sum": 23.679
+              },
+              "executionMs": {
+                "count": 192,
+                "sum": 210
+              },
+              "transportEstimateMs": {
+                "count": 192,
+                "sum": 428.18
+              },
+              "replyJsonMs": {
+                "count": 192,
+                "sum": 7.849
+              },
+              "verificationMs": {
+                "count": 192,
+                "sum": 11.99
+              },
+              "persistenceMs": {
+                "count": 192,
+                "sum": 420.812
+              },
+              "dispatchBytes": {
+                "count": 192,
+                "sum": 158400
+              },
+              "resultBytes": {
+                "count": 192,
+                "sum": 2298432
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 192,
+                "workerMs": 210,
+                "timedTiles": 192,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 11.463
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.7,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 195,
+              "coalescedDispatches": 192
+            }
+          },
+          {
+            "serviceMs": 1782,
+            "assemblyMs": 192.868,
+            "readyMs": 1974.868,
+            "resultBodyBytes": 1574400,
+            "hash": "f8bd9bdc36e7cc8f8fd44ae78e4617b7ac19db1dbf136c84289a4dbf88f87d0d",
+            "tiles": 192,
+            "phases": {
+              "queueMs": {
+                "count": 192,
+                "sum": 20.234
+              },
+              "executionMs": {
+                "count": 192,
+                "sum": 206.6
+              },
+              "transportEstimateMs": {
+                "count": 192,
+                "sum": 460.077
+              },
+              "replyJsonMs": {
+                "count": 192,
+                "sum": 7.484
+              },
+              "verificationMs": {
+                "count": 192,
+                "sum": 10.59
+              },
+              "persistenceMs": {
+                "count": 192,
+                "sum": 434.859
+              },
+              "dispatchBytes": {
+                "count": 192,
+                "sum": 158396
+              },
+              "resultBytes": {
+                "count": 192,
+                "sum": 2298432
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 192,
+                "workerMs": 206.6,
+                "timedTiles": 192,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 11.594
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.7,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 196,
+              "coalescedDispatches": 191
+            }
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "width": 1024,
+        "height": 768,
+        "scene": "spiral",
+        "iterations": 1200,
+        "id": "large-spiral-128",
+        "tileSize": 128
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 567,
+            "assemblyMs": 109.262,
+            "readyMs": 676.262,
+            "resultBodyBytes": 1573248,
+            "hash": "f8bd9bdc36e7cc8f8fd44ae78e4617b7ac19db1dbf136c84289a4dbf88f87d0d",
+            "tiles": 48,
+            "phases": {
+              "queueMs": {
+                "count": 48,
+                "sum": 26.748
+              },
+              "executionMs": {
+                "count": 48,
+                "sum": 182.7
+              },
+              "transportEstimateMs": {
+                "count": 48,
+                "sum": 136.437
+              },
+              "replyJsonMs": {
+                "count": 48,
+                "sum": 2.859
+              },
+              "verificationMs": {
+                "count": 48,
+                "sum": 5.876
+              },
+              "persistenceMs": {
+                "count": 48,
+                "sum": 84.052
+              },
+              "dispatchBytes": {
+                "count": 48,
+                "sum": 39600
+              },
+              "resultBytes": {
+                "count": 48,
+                "sum": 2147472
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 48,
+                "workerMs": 182.7,
+                "timedTiles": 48,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 32.222
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 3.1,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 52,
+              "coalescedDispatches": 47
+            }
+          },
+          {
+            "serviceMs": 573,
+            "assemblyMs": 101.736,
+            "readyMs": 674.736,
+            "resultBodyBytes": 1573248,
+            "hash": "f8bd9bdc36e7cc8f8fd44ae78e4617b7ac19db1dbf136c84289a4dbf88f87d0d",
+            "tiles": 48,
+            "phases": {
+              "queueMs": {
+                "count": 48,
+                "sum": 31.279
+              },
+              "executionMs": {
+                "count": 48,
+                "sum": 175.5
+              },
+              "transportEstimateMs": {
+                "count": 48,
+                "sum": 135.5
+              },
+              "replyJsonMs": {
+                "count": 48,
+                "sum": 2.775
+              },
+              "verificationMs": {
+                "count": 48,
+                "sum": 5.781
+              },
+              "persistenceMs": {
+                "count": 48,
+                "sum": 81.837
+              },
+              "dispatchBytes": {
+                "count": 48,
+                "sum": 39600
+              },
+              "resultBytes": {
+                "count": 48,
+                "sum": 2147472
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 48,
+                "workerMs": 175.5,
+                "timedTiles": 48,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 30.628
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 3.1,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 52,
+              "coalescedDispatches": 47
+            }
+          },
+          {
+            "serviceMs": 570,
+            "assemblyMs": 108.578,
+            "readyMs": 678.578,
+            "resultBodyBytes": 1573248,
+            "hash": "f8bd9bdc36e7cc8f8fd44ae78e4617b7ac19db1dbf136c84289a4dbf88f87d0d",
+            "tiles": 48,
+            "phases": {
+              "queueMs": {
+                "count": 48,
+                "sum": 20.21
+              },
+              "executionMs": {
+                "count": 48,
+                "sum": 174.1
+              },
+              "transportEstimateMs": {
+                "count": 48,
+                "sum": 136.809
+              },
+              "replyJsonMs": {
+                "count": 48,
+                "sum": 2.685
+              },
+              "verificationMs": {
+                "count": 48,
+                "sum": 5.69
+              },
+              "persistenceMs": {
+                "count": 48,
+                "sum": 79.026
+              },
+              "dispatchBytes": {
+                "count": 48,
+                "sum": 39600
+              },
+              "resultBytes": {
+                "count": 48,
+                "sum": 2147472
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 48,
+                "workerMs": 174.1,
+                "timedTiles": 48,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 30.544
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 3.1,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 52,
+              "coalescedDispatches": 47
+            }
+          },
+          {
+            "serviceMs": 577,
+            "assemblyMs": 89.106,
+            "readyMs": 666.106,
+            "resultBodyBytes": 1573248,
+            "hash": "f8bd9bdc36e7cc8f8fd44ae78e4617b7ac19db1dbf136c84289a4dbf88f87d0d",
+            "tiles": 48,
+            "phases": {
+              "queueMs": {
+                "count": 48,
+                "sum": 24.202
+              },
+              "executionMs": {
+                "count": 48,
+                "sum": 175.1
+              },
+              "transportEstimateMs": {
+                "count": 48,
+                "sum": 153.309
+              },
+              "replyJsonMs": {
+                "count": 48,
+                "sum": 3.03
+              },
+              "verificationMs": {
+                "count": 48,
+                "sum": 5.446
+              },
+              "persistenceMs": {
+                "count": 48,
+                "sum": 90.57
+              },
+              "dispatchBytes": {
+                "count": 48,
+                "sum": 39596
+              },
+              "resultBytes": {
+                "count": 48,
+                "sum": 2147472
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 48,
+                "workerMs": 175.1,
+                "timedTiles": 48,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 30.347
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 3.1,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 52,
+              "coalescedDispatches": 47
+            }
+          },
+          {
+            "serviceMs": 579,
+            "assemblyMs": 82.8,
+            "readyMs": 661.8,
+            "resultBodyBytes": 1573248,
+            "hash": "f8bd9bdc36e7cc8f8fd44ae78e4617b7ac19db1dbf136c84289a4dbf88f87d0d",
+            "tiles": 48,
+            "phases": {
+              "queueMs": {
+                "count": 48,
+                "sum": 27.438
+              },
+              "executionMs": {
+                "count": 48,
+                "sum": 175.2
+              },
+              "transportEstimateMs": {
+                "count": 48,
+                "sum": 141.025
+              },
+              "replyJsonMs": {
+                "count": 48,
+                "sum": 2.785
+              },
+              "verificationMs": {
+                "count": 48,
+                "sum": 5.909
+              },
+              "persistenceMs": {
+                "count": 48,
+                "sum": 80.274
+              },
+              "dispatchBytes": {
+                "count": 48,
+                "sum": 39600
+              },
+              "resultBytes": {
+                "count": 48,
+                "sum": 2147472
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 1,
+                "tiles": 48,
+                "workerMs": 175.2,
+                "timedTiles": 48,
+                "peakAssignments": 1,
+                "kernelSlotPercent": 30.259
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 3.2,
+                "slots": 1
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 52,
+              "coalescedDispatches": 47
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

@@ -37,6 +37,10 @@ function assign(tiles: Tile[], online: Device[]) {
 
 export function startSimulation(phone: boolean, autoDrop: boolean): Simulation {
   const online = allOnline.filter((device) => device !== "phone" || phone);
+  return startWorkerSimulation(online, autoDrop);
+}
+
+export function startWorkerSimulation(online: Device[], autoDrop: boolean): Simulation {
   return {
     online, tiles: assign(queued(), online), retired: [], transferred: [],
     status: "running", notice: "Workload split into nine tiles. Workers are computing.", dropIn: autoDrop ? 3 : null,

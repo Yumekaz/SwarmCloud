@@ -71,7 +71,7 @@ export function Hero() {
   }
 
   const action = (className: string) => (
-    <NetworkLink className={className} href="/workspace">
+    <NetworkLink className={className} href="/workspace/live">
       Enter the swarm <Icon name="arrow" />
     </NetworkLink>
   );
@@ -156,7 +156,7 @@ export function Hero() {
                 ? <a key={item.label} href={item.to} onClick={followAnchor}>{item.label}<Icon name="arrow" /></a>
                 : <button key={item.label} type="button" onClick={() => setPanel(item.panel)}>{item.label}<Icon name="arrow" /></button>
               )}
-              <NetworkLink href="/workspace" onClick={followAnchor}>Enter the swarm<Icon name="arrow" /></NetworkLink>
+              <NetworkLink href="/workspace/live" onClick={followAnchor}>Enter the swarm<Icon name="arrow" /></NetworkLink>
             </nav>
           </>
         ) : detail && (

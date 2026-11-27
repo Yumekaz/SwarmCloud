@@ -1,0 +1,26 @@
+{
+  "viewport": [
+    1440,
+    960
+  ],
+  "connected": {
+    "mainScroll": 1439,
+    "mainClient": 903,
+    "documentScroll": 960,
+    "routes": 0
+  },
+  "all": {
+    "mainScroll": 1439,
+    "mainClient": 903,
+    "documentScroll": 960,
+    "routes": 16
+  },
+  "pan": {
+    "frameCount": 119,
+    "medianMs": 16.699999999999818,
+    "p95Ms": 17.100000000000136,
+    "above33ms": 1
+  },
+  "browser": "158.0.8127.88",
+  "note": "Headless Chrome, single warm run, all admitted nodes, no simultaneous workload."
+}

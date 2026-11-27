@@ -1,0 +1,206 @@
+{
+  "trainingTrials": 54,
+  "usableTrainingTrials": 54,
+  "priorMedianAbsoluteError": 0.5888620357420358,
+  "calibratedMedianAbsoluteError": 0.26230901876182733,
+  "holdouts": [
+    {
+      "id": "holdout-between-64",
+      "slots": 4,
+      "batchSize": 64,
+      "observedMs": 348,
+      "priorMs": 267.7960123076923,
+      "calibratedMs": 384.955274982383,
+      "samples": 6,
+      "priorError": 0.23047122900088413,
+      "calibratedError": 0.10619331891489359
+    },
+    {
+      "id": "holdout-between-128",
+      "slots": 4,
+      "batchSize": 128,
+      "observedMs": 266,
+      "priorMs": 276.59556923076923,
+      "calibratedMs": 280.6093572616726,
+      "samples": 6,
+      "priorError": 0.039832967032967126,
+      "calibratedError": 0.05492239572057356
+    },
+    {
+      "id": "holdout-between-512",
+      "slots": 4,
+      "batchSize": 512,
+      "observedMs": 198,
+      "priorMs": 314.5946830769231,
+      "calibratedMs": 251.2556364977262,
+      "samples": 6,
+      "priorError": 0.5888620357420358,
+      "calibratedError": 0.2689678610996271
+    },
+    {
+      "id": "holdout-intensity-64",
+      "slots": 4,
+      "batchSize": 64,
+      "observedMs": 395,
+      "priorMs": 520.5911384615384,
+      "calibratedMs": 494.9668543629808,
+      "samples": 3,
+      "priorError": 0.31795224926971755,
+      "calibratedError": 0.25308064395691354
+    },
+    {
+      "id": "holdout-intensity-128",
+      "slots": 4,
+      "batchSize": 128,
+      "observedMs": 362,
+      "priorMs": 610.3893661538461,
+      "calibratedMs": 461.87003578245196,
+      "samples": 3,
+      "priorError": 0.686158470038249,
+      "calibratedError": 0.2758840767471049
+    },
+    {
+      "id": "holdout-intensity-512",
+      "slots": 4,
+      "batchSize": 512,
+      "observedMs": 391,
+      "priorMs": 801.3858215384614,
+      "calibratedMs": 426.7379499692307,
+      "samples": 3,
+      "priorError": 1.049580106236474,
+      "calibratedError": 0.09140140657092255
+    },
+    {
+      "id": "holdout-between-64",
+      "slots": 8,
+      "batchSize": 64,
+      "observedMs": 264,
+      "priorMs": 186.42867692307695,
+      "calibratedMs": 258.51569733403545,
+      "samples": 6,
+      "priorError": 0.2938307692307691,
+      "calibratedError": 0.020773873734714177
+    },
+    {
+      "id": "holdout-between-128",
+      "slots": 8,
+      "batchSize": 128,
+      "observedMs": 167,
+      "priorMs": 206.8744123076923,
+      "calibratedMs": 205.76953191522972,
+      "samples": 6,
+      "priorError": 0.23876893597420534,
+      "calibratedError": 0.23215288571993842
+    },
+    {
+      "id": "holdout-between-512",
+      "slots": 8,
+      "batchSize": 512,
+      "observedMs": 125,
+      "priorMs": 264.5658830769231,
+      "calibratedMs": 157.7886273452284,
+      "samples": 6,
+      "priorError": 1.116527064615385,
+      "calibratedError": 0.26230901876182733
+    },
+    {
+      "id": "holdout-intensity-64",
+      "slots": 8,
+      "batchSize": 64,
+      "observedMs": 257,
+      "priorMs": 387.14882461538457,
+      "calibratedMs": 336.14279569751596,
+      "samples": 3,
+      "priorError": 0.5064156599820411,
+      "calibratedError": 0.3079486213911127
+    },
+    {
+      "id": "holdout-intensity-128",
+      "slots": 8,
+      "batchSize": 128,
+      "observedMs": 294,
+      "priorMs": 502.5317661538461,
+      "calibratedMs": 371.16864187620195,
+      "samples": 3,
+      "priorError": 0.7092917216117214,
+      "calibratedError": 0.2624783737285781
+    },
+    {
+      "id": "holdout-intensity-512",
+      "slots": 8,
+      "batchSize": 512,
+      "observedMs": 453,
+      "priorMs": 982.0635323076921,
+      "calibratedMs": 522.948830953846,
+      "samples": 3,
+      "priorError": 1.1679106673458985,
+      "calibratedError": 0.15441243036169094
+    },
+    {
+      "id": "holdout-between-64",
+      "slots": 12,
+      "batchSize": 64,
+      "observedMs": 234,
+      "priorMs": 151.67574153846158,
+      "calibratedMs": 241.69410187277575,
+      "samples": 6,
+      "priorError": 0.35181307034845477,
+      "calibratedError": 0.032880777234084446
+    },
+    {
+      "id": "holdout-between-128",
+      "slots": 12,
+      "batchSize": 128,
+      "observedMs": 147,
+      "priorMs": 173.56765538461545,
+      "calibratedMs": 171.05503841786629,
+      "samples": 6,
+      "priorError": 0.18073234955520712,
+      "calibratedError": 0.16363971712834213
+    },
+    {
+      "id": "holdout-between-512",
+      "slots": 12,
+      "batchSize": 512,
+      "observedMs": 127,
+      "priorMs": 309.7353107692308,
+      "calibratedMs": 164.93405298461542,
+      "samples": 6,
+      "priorError": 1.438860714718353,
+      "calibratedError": 0.298693330587523
+    },
+    {
+      "id": "holdout-intensity-64",
+      "slots": 12,
+      "batchSize": 64,
+      "observedMs": 229,
+      "priorMs": 316.33531076923083,
+      "calibratedMs": 319.27214109780647,
+      "samples": 3,
+      "priorError": 0.38137690292240545,
+      "calibratedError": 0.39420148951007183
+    },
+    {
+      "id": "holdout-intensity-128",
+      "slots": 12,
+      "batchSize": 128,
+      "observedMs": 183,
+      "priorMs": 318.73531076923086,
+      "calibratedMs": 236.42569781981172,
+      "samples": 3,
+      "priorError": 0.7417230096679281,
+      "calibratedError": 0.2919437039333974
+    },
+    {
+      "id": "holdout-intensity-512",
+      "slots": 12,
+      "batchSize": 512,
+      "observedMs": 366,
+      "priorMs": 1162.741243076923,
+      "calibratedMs": 619.1597119384614,
+      "samples": 3,
+      "priorError": 2.176888642286675,
+      "calibratedError": 0.6916932020176543
+    }
+  ]
+}

@@ -1,0 +1,4769 @@
+{
+  "schema": 1,
+  "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+  "created": "2026-11-27T10:36:21.938Z",
+  "mode": "baseline",
+  "host": {
+    "os": "win32",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+    "logicalThreads": 16
+  },
+  "browser": "158.0.8127.88",
+  "suite": "calibration",
+  "stage": "unspecified",
+  "resultFormat": "binary",
+  "threads": [
+    1,
+    4,
+    8,
+    16
+  ],
+  "plannedSlots": {
+    "Host Chrome": 4
+  },
+  "cases": [
+    {
+      "settings": {
+        "seed": 3109,
+        "replications": 1024,
+        "arrivals": 8192,
+        "batchSize": 64,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "train-small-64"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 191,
+            "assemblyMs": 10.223,
+            "submitMs": 14.039,
+            "readyMs": 201.223,
+            "resultBodyBytes": 1152,
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e",
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 254.4
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 56.536
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.654
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 7.556
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.143
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 22.401
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12800
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 18096
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 16,
+                "workerMs": 254.4,
+                "timedTiles": 16,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 33.298
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 35.9,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 22,
+              "coalescedDispatches": 13
+            }
+          },
+          {
+            "serviceMs": 193,
+            "assemblyMs": 8.646,
+            "submitMs": 14.033,
+            "readyMs": 201.646,
+            "resultBodyBytes": 1152,
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e",
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 253
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 58.197
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.692
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 7.291
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.158
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 24.564
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12800
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 18096
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 16,
+                "workerMs": 253,
+                "timedTiles": 16,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 32.772
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 35.9,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 21,
+              "coalescedDispatches": 14
+            }
+          },
+          {
+            "serviceMs": 184,
+            "assemblyMs": 6.139,
+            "submitMs": 22.876,
+            "readyMs": 190.139,
+            "resultBodyBytes": 1152,
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e",
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 240.1
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 47.513
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.649
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 6.629
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.115
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 24.55
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12800
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 18096
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 16,
+                "workerMs": 240.1,
+                "timedTiles": 16,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 32.622
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 35.9,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 22,
+              "coalescedDispatches": 13
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 221.59999990463257,
+            "computeMs": 212.200000166893,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 1,
+            "readyMs": 171.10000002384186,
+            "computeMs": 166.799999833107,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 1,
+            "readyMs": 172.20000004768372,
+            "computeMs": 166.60000038146973,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 62.200000047683716,
+            "computeMs": 229.39999997615814,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 4,
+            "readyMs": 46,
+            "computeMs": 178.2000002861023,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 4,
+            "readyMs": 45,
+            "computeMs": 171.60000026226044,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 38.800000071525574,
+            "computeMs": 274.0999995470047,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 8,
+            "readyMs": 37.799999952316284,
+            "computeMs": 269.90000009536743,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 8,
+            "readyMs": 39.700000047683716,
+            "computeMs": 255.5999994277954,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 28.700000047683716,
+            "computeMs": 382.19999980926514,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 16,
+            "readyMs": 28.800000071525574,
+            "computeMs": 360.49999964237213,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 16,
+            "readyMs": 30.199999928474426,
+            "computeMs": 366.40000009536743,
+            "tiles": 16,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 3109,
+        "replications": 1024,
+        "arrivals": 8192,
+        "batchSize": 128,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "train-small-128"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 124,
+            "assemblyMs": 8.684,
+            "submitMs": 14.977,
+            "readyMs": 132.684,
+            "resultBodyBytes": 1088,
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e",
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "tiles": 8,
+            "phases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 230.4
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 37.505
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.318
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 3.261
+              },
+              "aggregationMs": {
+                "count": 8,
+                "sum": 0.057
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 13.418
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6400
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 9720
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 8,
+                "workerMs": 230.4,
+                "timedTiles": 8,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 46.452
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 35.9,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 13,
+              "coalescedDispatches": 6
+            }
+          },
+          {
+            "serviceMs": 119,
+            "assemblyMs": 7.147,
+            "submitMs": 14.901,
+            "readyMs": 126.147,
+            "resultBodyBytes": 1088,
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e",
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "tiles": 8,
+            "phases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 235.6
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 25.277
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.281
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 3.152
+              },
+              "aggregationMs": {
+                "count": 8,
+                "sum": 0.056
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 12.1
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6400
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 9720
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 8,
+                "workerMs": 235.6,
+                "timedTiles": 8,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 49.496
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 35.9,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 13,
+              "coalescedDispatches": 6
+            }
+          },
+          {
+            "serviceMs": 139,
+            "assemblyMs": 12.145,
+            "submitMs": 17.263,
+            "readyMs": 151.145,
+            "resultBodyBytes": 1088,
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e",
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "tiles": 8,
+            "phases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 275.6
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 28.077
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.39
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 3.667
+              },
+              "aggregationMs": {
+                "count": 8,
+                "sum": 0.062
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 12.356
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6400
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 9720
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 8,
+                "workerMs": 275.6,
+                "timedTiles": 8,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 49.568
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 35.9,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 13,
+              "coalescedDispatches": 6
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 164.80000007152557,
+            "computeMs": 160.700000166893,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 1,
+            "readyMs": 159.89999997615814,
+            "computeMs": 156.69999980926514,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 1,
+            "readyMs": 213,
+            "computeMs": 209.89999973773956,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 52.39999997615814,
+            "computeMs": 189.79999995231628,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 4,
+            "readyMs": 44.5,
+            "computeMs": 173.20000004768372,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 4,
+            "readyMs": 43.60000002384186,
+            "computeMs": 161.69999957084656,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 37.300000071525574,
+            "computeMs": 252.0000001192093,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 8,
+            "readyMs": 32.39999997615814,
+            "computeMs": 231.7000002861023,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 8,
+            "readyMs": 38.10000002384186,
+            "computeMs": 267.7999997138977,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 38,
+            "computeMs": 273.5000002384186,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 16,
+            "readyMs": 35.300000071525574,
+            "computeMs": 252.89999985694885,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 16,
+            "readyMs": 50.699999928474426,
+            "computeMs": 383.3999996185303,
+            "tiles": 8,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 3109,
+        "replications": 1024,
+        "arrivals": 8192,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "train-small-512"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 125,
+            "assemblyMs": 7.989,
+            "submitMs": 21.043,
+            "readyMs": 132.989,
+            "resultBodyBytes": 1040,
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e",
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "tiles": 2,
+            "phases": {
+              "queueMs": {
+                "count": 2,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 2,
+                "sum": 184.5
+              },
+              "transportEstimateMs": {
+                "count": 2,
+                "sum": 4.485
+              },
+              "replyJsonMs": {
+                "count": 2,
+                "sum": 0.054
+              },
+              "verificationMs": {
+                "count": 2,
+                "sum": 0.649
+              },
+              "aggregationMs": {
+                "count": 2,
+                "sum": 0.014
+              },
+              "persistenceMs": {
+                "count": 2,
+                "sum": 2.911
+              },
+              "dispatchBytes": {
+                "count": 2,
+                "sum": 1603
+              },
+              "resultBytes": {
+                "count": 2,
+                "sum": 3457
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 2,
+                "workerMs": 184.5,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 36.9
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 6,
+              "coalescedDispatches": 1
+            }
+          },
+          {
+            "serviceMs": 140,
+            "assemblyMs": 8.514,
+            "submitMs": 23.281,
+            "readyMs": 148.514,
+            "resultBodyBytes": 1040,
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e",
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "tiles": 2,
+            "phases": {
+              "queueMs": {
+                "count": 2,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 2,
+                "sum": 214.2
+              },
+              "transportEstimateMs": {
+                "count": 2,
+                "sum": 4.917
+              },
+              "replyJsonMs": {
+                "count": 2,
+                "sum": 0.052
+              },
+              "verificationMs": {
+                "count": 2,
+                "sum": 0.654
+              },
+              "aggregationMs": {
+                "count": 2,
+                "sum": 0.009
+              },
+              "persistenceMs": {
+                "count": 2,
+                "sum": 2.662
+              },
+              "dispatchBytes": {
+                "count": 2,
+                "sum": 1604
+              },
+              "resultBytes": {
+                "count": 2,
+                "sum": 3458
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 2,
+                "workerMs": 214.2,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 38.25
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 6,
+              "coalescedDispatches": 1
+            }
+          },
+          {
+            "serviceMs": 118,
+            "assemblyMs": 7.766,
+            "submitMs": 13.248,
+            "readyMs": 125.766,
+            "resultBodyBytes": 1040,
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e",
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "tiles": 2,
+            "phases": {
+              "queueMs": {
+                "count": 2,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 2,
+                "sum": 192.7
+              },
+              "transportEstimateMs": {
+                "count": 2,
+                "sum": 4.22
+              },
+              "replyJsonMs": {
+                "count": 2,
+                "sum": 0.059
+              },
+              "verificationMs": {
+                "count": 2,
+                "sum": 0.673
+              },
+              "aggregationMs": {
+                "count": 2,
+                "sum": 0.009
+              },
+              "persistenceMs": {
+                "count": 2,
+                "sum": 2.194
+              },
+              "dispatchBytes": {
+                "count": 2,
+                "sum": 1604
+              },
+              "resultBytes": {
+                "count": 2,
+                "sum": 3458
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 2,
+                "workerMs": 192.7,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 40.826
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 6,
+              "coalescedDispatches": 1
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 159,
+            "computeMs": 157.10000002384186,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 1,
+            "readyMs": 169.10000002384186,
+            "computeMs": 168.39999985694885,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 1,
+            "readyMs": 171.30000007152557,
+            "computeMs": 170.60000002384186,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 84.19999992847443,
+            "computeMs": 165,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 4,
+            "readyMs": 96,
+            "computeMs": 188.20000004768372,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 4,
+            "readyMs": 92.10000002384186,
+            "computeMs": 182.69999992847443,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 90.90000009536743,
+            "computeMs": 179.60000002384186,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 8,
+            "readyMs": 96.39999997615814,
+            "computeMs": 192.19999980926514,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 8,
+            "readyMs": 90.89999997615814,
+            "computeMs": 176.60000002384186,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 92,
+            "computeMs": 181.20000004768372,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 16,
+            "readyMs": 127.90000009536743,
+            "computeMs": 251.5,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          },
+          {
+            "threads": 16,
+            "readyMs": 101.30000007152557,
+            "computeMs": 201.40000009536743,
+            "tiles": 2,
+            "statistics": {
+              "n": 1024,
+              "baseline": 634,
+              "expanded": 286
+            },
+            "hash": "dde2ed4de07cfa801717837bfea47bb2fd184341ed91bd4deed1a654444b9a2e"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 3109,
+        "replications": 4096,
+        "arrivals": 8192,
+        "batchSize": 64,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "train-large-64"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 661,
+            "assemblyMs": 27.559,
+            "submitMs": 20.684,
+            "readyMs": 688.559,
+            "resultBodyBytes": 4608,
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1",
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "tiles": 64,
+            "phases": {
+              "queueMs": {
+                "count": 64,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 64,
+                "sum": 936.8
+              },
+              "transportEstimateMs": {
+                "count": 64,
+                "sum": 202.866
+              },
+              "replyJsonMs": {
+                "count": 64,
+                "sum": 2.345
+              },
+              "verificationMs": {
+                "count": 64,
+                "sum": 27.352
+              },
+              "aggregationMs": {
+                "count": 64,
+                "sum": 0.587
+              },
+              "persistenceMs": {
+                "count": 64,
+                "sum": 111.175
+              },
+              "dispatchBytes": {
+                "count": 64,
+                "sum": 51328
+              },
+              "resultBytes": {
+                "count": 64,
+                "sum": 72512
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 64,
+                "workerMs": 936.8,
+                "timedTiles": 64,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 35.431
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 71,
+              "coalescedDispatches": 60
+            }
+          },
+          {
+            "serviceMs": 654,
+            "assemblyMs": 30.77,
+            "submitMs": 21.23,
+            "readyMs": 684.77,
+            "resultBodyBytes": 4608,
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1",
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "tiles": 64,
+            "phases": {
+              "queueMs": {
+                "count": 64,
+                "sum": 0.325
+              },
+              "executionMs": {
+                "count": 64,
+                "sum": 926.7
+              },
+              "transportEstimateMs": {
+                "count": 64,
+                "sum": 210.757
+              },
+              "replyJsonMs": {
+                "count": 64,
+                "sum": 2.502
+              },
+              "verificationMs": {
+                "count": 64,
+                "sum": 27.238
+              },
+              "aggregationMs": {
+                "count": 64,
+                "sum": 0.557
+              },
+              "persistenceMs": {
+                "count": 64,
+                "sum": 115.491
+              },
+              "dispatchBytes": {
+                "count": 64,
+                "sum": 51328
+              },
+              "resultBytes": {
+                "count": 64,
+                "sum": 72512
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 64,
+                "workerMs": 926.7,
+                "timedTiles": 64,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 35.424
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 70,
+              "coalescedDispatches": 61
+            }
+          },
+          {
+            "serviceMs": 679,
+            "assemblyMs": 29.862,
+            "submitMs": 22.501,
+            "readyMs": 708.862,
+            "resultBodyBytes": 4608,
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1",
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "tiles": 64,
+            "phases": {
+              "queueMs": {
+                "count": 64,
+                "sum": 2.675
+              },
+              "executionMs": {
+                "count": 64,
+                "sum": 935.9
+              },
+              "transportEstimateMs": {
+                "count": 64,
+                "sum": 212.548
+              },
+              "replyJsonMs": {
+                "count": 64,
+                "sum": 2.603
+              },
+              "verificationMs": {
+                "count": 64,
+                "sum": 27.431
+              },
+              "aggregationMs": {
+                "count": 64,
+                "sum": 0.585
+              },
+              "persistenceMs": {
+                "count": 64,
+                "sum": 126.299
+              },
+              "dispatchBytes": {
+                "count": 64,
+                "sum": 51328
+              },
+              "resultBytes": {
+                "count": 64,
+                "sum": 72512
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 64,
+                "workerMs": 935.9,
+                "timedTiles": 64,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 34.459
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 71,
+              "coalescedDispatches": 60
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 685.3000000715256,
+            "computeMs": 666.7000005245209,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 1,
+            "readyMs": 692.3999999761581,
+            "computeMs": 677.5000003576279,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 1,
+            "readyMs": 675.6000000238419,
+            "computeMs": 655.8000003099442,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 186.70000004768372,
+            "computeMs": 733.0999997854233,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 4,
+            "readyMs": 189.20000004768372,
+            "computeMs": 740.7999993562698,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 4,
+            "readyMs": 192,
+            "computeMs": 745.8000004291534,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 127,
+            "computeMs": 963.6000007390976,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 8,
+            "readyMs": 121.39999997615814,
+            "computeMs": 941.3999998569489,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 8,
+            "readyMs": 122.5,
+            "computeMs": 945.2000000476837,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 100.89999997615814,
+            "computeMs": 1496.1999992132187,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 16,
+            "readyMs": 90.89999997615814,
+            "computeMs": 1427.6000003814697,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 16,
+            "readyMs": 94,
+            "computeMs": 1461.9000002145767,
+            "tiles": 64,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 3109,
+        "replications": 4096,
+        "arrivals": 8192,
+        "batchSize": 128,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "train-large-128"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 423,
+            "assemblyMs": 15.889,
+            "submitMs": 11.86,
+            "readyMs": 438.889,
+            "resultBodyBytes": 4352,
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1",
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 0.513
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 917.3
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 90.623
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.136
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 13.523
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.255
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 51.407
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 38944
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 32,
+                "workerMs": 917.3,
+                "timedTiles": 32,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 54.214
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 42,
+              "coalescedDispatches": 25
+            }
+          },
+          {
+            "serviceMs": 437,
+            "assemblyMs": 12.385,
+            "submitMs": 12.433,
+            "readyMs": 449.385,
+            "resultBodyBytes": 4352,
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1",
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 896.6
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 88.271
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.246
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 13.52
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.243
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 54.428
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 38944
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 32,
+                "workerMs": 896.6,
+                "timedTiles": 32,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 51.293
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.4,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 43,
+              "coalescedDispatches": 24
+            }
+          },
+          {
+            "serviceMs": 443,
+            "assemblyMs": 12.467,
+            "submitMs": 21.187,
+            "readyMs": 455.467,
+            "resultBodyBytes": 4352,
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1",
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 905.4
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 95.39
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.239
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 13.748
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.263
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 58.434
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25660
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 38944
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 32,
+                "workerMs": 905.4,
+                "timedTiles": 32,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 51.095
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.4,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 43,
+              "coalescedDispatches": 24
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 656.8999999761581,
+            "computeMs": 647.7999995946884,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 1,
+            "readyMs": 657.7000000476837,
+            "computeMs": 650.8999992609024,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 1,
+            "readyMs": 651.7999999523163,
+            "computeMs": 642.7000000476837,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 182.10000002384186,
+            "computeMs": 719.8000000715256,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 4,
+            "readyMs": 172.5,
+            "computeMs": 680.4000002145767,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 4,
+            "readyMs": 188.60000002384186,
+            "computeMs": 736.6999998092651,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 118.29999995231628,
+            "computeMs": 917.5000001192093,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 8,
+            "readyMs": 116.30000007152557,
+            "computeMs": 907.3000000715256,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 8,
+            "readyMs": 126.80000007152557,
+            "computeMs": 996.6999994516373,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 96.09999990463257,
+            "computeMs": 1445.4000002145767,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 16,
+            "readyMs": 88.5,
+            "computeMs": 1387.600000500679,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 16,
+            "readyMs": 96,
+            "computeMs": 1505.6000001430511,
+            "tiles": 32,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 3109,
+        "replications": 4096,
+        "arrivals": 8192,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "train-large-512"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 288,
+            "assemblyMs": 7.586,
+            "submitMs": 22.704,
+            "readyMs": 295.586,
+            "resultBodyBytes": 4160,
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1",
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "tiles": 8,
+            "phases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 879.8
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 22.515
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.271
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 3.248
+              },
+              "aggregationMs": {
+                "count": 8,
+                "sum": 0.04
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 11.292
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6416
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 13832
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 8,
+                "workerMs": 879.8,
+                "timedTiles": 8,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 76.372
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.4,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 13,
+              "coalescedDispatches": 6
+            }
+          },
+          {
+            "serviceMs": 266,
+            "assemblyMs": 7.699,
+            "submitMs": 13.597,
+            "readyMs": 273.699,
+            "resultBodyBytes": 4160,
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1",
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "tiles": 8,
+            "phases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 831
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 27.626
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.294
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 2.885
+              },
+              "aggregationMs": {
+                "count": 8,
+                "sum": 0.042
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 11.621
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6416
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 13832
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 8,
+                "workerMs": 831,
+                "timedTiles": 8,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 78.102
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 13,
+              "coalescedDispatches": 6
+            }
+          },
+          {
+            "serviceMs": 287,
+            "assemblyMs": 8.339,
+            "submitMs": 17.554,
+            "readyMs": 295.339,
+            "resultBodyBytes": 4160,
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1",
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "tiles": 8,
+            "phases": {
+              "queueMs": {
+                "count": 8,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 8,
+                "sum": 884.4
+              },
+              "transportEstimateMs": {
+                "count": 8,
+                "sum": 25.234
+              },
+              "replyJsonMs": {
+                "count": 8,
+                "sum": 0.286
+              },
+              "verificationMs": {
+                "count": 8,
+                "sum": 3.15
+              },
+              "aggregationMs": {
+                "count": 8,
+                "sum": 0.082
+              },
+              "persistenceMs": {
+                "count": 8,
+                "sum": 15.064
+              },
+              "dispatchBytes": {
+                "count": 8,
+                "sum": 6416
+              },
+              "resultBytes": {
+                "count": 8,
+                "sum": 13832
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 8,
+                "workerMs": 884.4,
+                "timedTiles": 8,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 77.038
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 13,
+              "coalescedDispatches": 6
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 633.6000000238419,
+            "computeMs": 631.5000001192093,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 1,
+            "readyMs": 631.2999999523163,
+            "computeMs": 629.700000166893,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 1,
+            "readyMs": 636.2999999523163,
+            "computeMs": 633.6999996900558,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 183.39999997615814,
+            "computeMs": 727.1000003814697,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 4,
+            "readyMs": 175.80000007152557,
+            "computeMs": 695.3000000715256,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 4,
+            "readyMs": 184.89999997615814,
+            "computeMs": 730.5999999046326,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 122.70000004768372,
+            "computeMs": 956.4000000953674,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 8,
+            "readyMs": 121.29999995231628,
+            "computeMs": 933.0000004768372,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 8,
+            "readyMs": 125.10000002384186,
+            "computeMs": 968.3000004291534,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 133.59999990463257,
+            "computeMs": 1005.9999998807907,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 16,
+            "readyMs": 117.70000004768372,
+            "computeMs": 930.1000000238419,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          },
+          {
+            "threads": 16,
+            "readyMs": 137.29999995231628,
+            "computeMs": 1051.7000002861023,
+            "tiles": 8,
+            "statistics": {
+              "n": 4096,
+              "baseline": 2562,
+              "expanded": 1120
+            },
+            "hash": "675ef9cf385376fc9071d52a8ea39e8a8c3da04fd437523d09c0abb072d77ab1"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 4111,
+        "replications": 2304,
+        "arrivals": 8192,
+        "batchSize": 64,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "holdout-between-64"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 348,
+            "assemblyMs": 19.193,
+            "submitMs": 12.779,
+            "readyMs": 367.193,
+            "resultBodyBytes": 2592,
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988",
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "tiles": 36,
+            "phases": {
+              "queueMs": {
+                "count": 36,
+                "sum": 0.508
+              },
+              "executionMs": {
+                "count": 36,
+                "sum": 505.7
+              },
+              "transportEstimateMs": {
+                "count": 36,
+                "sum": 112.247
+              },
+              "replyJsonMs": {
+                "count": 36,
+                "sum": 1.227
+              },
+              "verificationMs": {
+                "count": 36,
+                "sum": 14.649
+              },
+              "aggregationMs": {
+                "count": 36,
+                "sum": 0.313
+              },
+              "persistenceMs": {
+                "count": 36,
+                "sum": 63.509
+              },
+              "dispatchBytes": {
+                "count": 36,
+                "sum": 28872
+              },
+              "resultBytes": {
+                "count": 36,
+                "sum": 40788
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 36,
+                "workerMs": 505.7,
+                "timedTiles": 36,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 36.329
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 43,
+              "coalescedDispatches": 32
+            }
+          },
+          {
+            "serviceMs": 371,
+            "assemblyMs": 20.823,
+            "submitMs": 19.648,
+            "readyMs": 391.823,
+            "resultBodyBytes": 2592,
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988",
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "tiles": 36,
+            "phases": {
+              "queueMs": {
+                "count": 36,
+                "sum": 0.512
+              },
+              "executionMs": {
+                "count": 36,
+                "sum": 507.1
+              },
+              "transportEstimateMs": {
+                "count": 36,
+                "sum": 104.177
+              },
+              "replyJsonMs": {
+                "count": 36,
+                "sum": 1.384
+              },
+              "verificationMs": {
+                "count": 36,
+                "sum": 14.786
+              },
+              "aggregationMs": {
+                "count": 36,
+                "sum": 0.35
+              },
+              "persistenceMs": {
+                "count": 36,
+                "sum": 63.149
+              },
+              "dispatchBytes": {
+                "count": 36,
+                "sum": 28872
+              },
+              "resultBytes": {
+                "count": 36,
+                "sum": 40788
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 36,
+                "workerMs": 507.1,
+                "timedTiles": 36,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 34.171
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 45,
+              "coalescedDispatches": 30
+            }
+          },
+          {
+            "serviceMs": 340,
+            "assemblyMs": 19.832,
+            "submitMs": 13.464,
+            "readyMs": 359.832,
+            "resultBodyBytes": 2592,
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988",
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "tiles": 36,
+            "phases": {
+              "queueMs": {
+                "count": 36,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 36,
+                "sum": 503.9
+              },
+              "transportEstimateMs": {
+                "count": 36,
+                "sum": 96.028
+              },
+              "replyJsonMs": {
+                "count": 36,
+                "sum": 1.264
+              },
+              "verificationMs": {
+                "count": 36,
+                "sum": 14.254
+              },
+              "aggregationMs": {
+                "count": 36,
+                "sum": 0.369
+              },
+              "persistenceMs": {
+                "count": 36,
+                "sum": 58.199
+              },
+              "dispatchBytes": {
+                "count": 36,
+                "sum": 28872
+              },
+              "resultBytes": {
+                "count": 36,
+                "sum": 40788
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 36,
+                "workerMs": 503.9,
+                "timedTiles": 36,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 37.051
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 42,
+              "coalescedDispatches": 33
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 380.8000000715256,
+            "computeMs": 371.8999993801117,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 1,
+            "readyMs": 383.5,
+            "computeMs": 377.40000009536743,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 1,
+            "readyMs": 390.7000000476837,
+            "computeMs": 378.5,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 103.69999992847443,
+            "computeMs": 400.60000002384186,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 4,
+            "readyMs": 96.89999997615814,
+            "computeMs": 376.400000333786,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 4,
+            "readyMs": 101.79999995231628,
+            "computeMs": 396.19999969005585,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 73.19999992847443,
+            "computeMs": 515.4000006914139,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 8,
+            "readyMs": 68.70000004768372,
+            "computeMs": 493.60000002384186,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 8,
+            "readyMs": 75.10000002384186,
+            "computeMs": 531.1000001430511,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 61.39999997615814,
+            "computeMs": 773.799999833107,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 16,
+            "readyMs": 56.300000071525574,
+            "computeMs": 724.1999999284744,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 16,
+            "readyMs": 59.700000047683716,
+            "computeMs": 761.6999996900558,
+            "tiles": 36,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 4111,
+        "replications": 2304,
+        "arrivals": 8192,
+        "batchSize": 128,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "holdout-between-128"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 266,
+            "assemblyMs": 15.723,
+            "submitMs": 22.299,
+            "readyMs": 281.723,
+            "resultBodyBytes": 2448,
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988",
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "tiles": 18,
+            "phases": {
+              "queueMs": {
+                "count": 18,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 18,
+                "sum": 498.4
+              },
+              "transportEstimateMs": {
+                "count": 18,
+                "sum": 56.154
+              },
+              "replyJsonMs": {
+                "count": 18,
+                "sum": 0.63
+              },
+              "verificationMs": {
+                "count": 18,
+                "sum": 7.303
+              },
+              "aggregationMs": {
+                "count": 18,
+                "sum": 0.121
+              },
+              "persistenceMs": {
+                "count": 18,
+                "sum": 26.759
+              },
+              "dispatchBytes": {
+                "count": 18,
+                "sum": 14436
+              },
+              "resultBytes": {
+                "count": 18,
+                "sum": 21906
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 18,
+                "workerMs": 498.4,
+                "timedTiles": 18,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 46.842
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 25,
+              "coalescedDispatches": 14
+            }
+          },
+          {
+            "serviceMs": 254,
+            "assemblyMs": 15.832,
+            "submitMs": 20.418,
+            "readyMs": 269.832,
+            "resultBodyBytes": 2448,
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988",
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "tiles": 18,
+            "phases": {
+              "queueMs": {
+                "count": 18,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 18,
+                "sum": 470.5
+              },
+              "transportEstimateMs": {
+                "count": 18,
+                "sum": 51.831
+              },
+              "replyJsonMs": {
+                "count": 18,
+                "sum": 0.679
+              },
+              "verificationMs": {
+                "count": 18,
+                "sum": 7.034
+              },
+              "aggregationMs": {
+                "count": 18,
+                "sum": 0.157
+              },
+              "persistenceMs": {
+                "count": 18,
+                "sum": 26.107
+              },
+              "dispatchBytes": {
+                "count": 18,
+                "sum": 14436
+              },
+              "resultBytes": {
+                "count": 18,
+                "sum": 21906
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 18,
+                "workerMs": 470.5,
+                "timedTiles": 18,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 46.309
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.5,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 26,
+              "coalescedDispatches": 13
+            }
+          },
+          {
+            "serviceMs": 269,
+            "assemblyMs": 13.592,
+            "submitMs": 12.712,
+            "readyMs": 282.592,
+            "resultBodyBytes": 2448,
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988",
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "tiles": 18,
+            "phases": {
+              "queueMs": {
+                "count": 18,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 18,
+                "sum": 500.7
+              },
+              "transportEstimateMs": {
+                "count": 18,
+                "sum": 52.303
+              },
+              "replyJsonMs": {
+                "count": 18,
+                "sum": 0.649
+              },
+              "verificationMs": {
+                "count": 18,
+                "sum": 7.657
+              },
+              "aggregationMs": {
+                "count": 18,
+                "sum": 0.16
+              },
+              "persistenceMs": {
+                "count": 18,
+                "sum": 31.765
+              },
+              "dispatchBytes": {
+                "count": 18,
+                "sum": 14436
+              },
+              "resultBytes": {
+                "count": 18,
+                "sum": 21906
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 18,
+                "workerMs": 500.7,
+                "timedTiles": 18,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 46.533
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.5,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 26,
+              "coalescedDispatches": 13
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 367.60000002384186,
+            "computeMs": 362.7999997138977,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 1,
+            "readyMs": 370.90000009536743,
+            "computeMs": 366.89999973773956,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 1,
+            "readyMs": 372.7000000476837,
+            "computeMs": 365.2999995946884,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 114.69999992847443,
+            "computeMs": 411.200000166893,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 4,
+            "readyMs": 101.5,
+            "computeMs": 363.3999996185303,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 4,
+            "readyMs": 105.80000007152557,
+            "computeMs": 379.40000009536743,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 83.29999995231628,
+            "computeMs": 512.9000000953674,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 8,
+            "readyMs": 79.60000002384186,
+            "computeMs": 505.2999999523163,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 8,
+            "readyMs": 81,
+            "computeMs": 495.69999980926514,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 68,
+            "computeMs": 721.1999999284744,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 16,
+            "readyMs": 66.19999992847443,
+            "computeMs": 708.0000001192093,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 16,
+            "readyMs": 70,
+            "computeMs": 767.9000006914139,
+            "tiles": 18,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 4111,
+        "replications": 2304,
+        "arrivals": 8192,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "holdout-between-512"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 199,
+            "assemblyMs": 7.12,
+            "submitMs": 21.615,
+            "readyMs": 206.12,
+            "resultBodyBytes": 2344,
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988",
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "tiles": 5,
+            "phases": {
+              "queueMs": {
+                "count": 5,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 5,
+                "sum": 461.4
+              },
+              "transportEstimateMs": {
+                "count": 5,
+                "sum": 16.668
+              },
+              "replyJsonMs": {
+                "count": 5,
+                "sum": 0.149
+              },
+              "verificationMs": {
+                "count": 5,
+                "sum": 2.099
+              },
+              "aggregationMs": {
+                "count": 5,
+                "sum": 0.026
+              },
+              "persistenceMs": {
+                "count": 5,
+                "sum": 6.832
+              },
+              "dispatchBytes": {
+                "count": 5,
+                "sum": 4010
+              },
+              "resultBytes": {
+                "count": 5,
+                "sum": 8305
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 5,
+                "workerMs": 461.4,
+                "timedTiles": 5,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 57.965
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.5,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 10,
+              "coalescedDispatches": 3
+            }
+          },
+          {
+            "serviceMs": 195,
+            "assemblyMs": 7.108,
+            "submitMs": 18.805,
+            "readyMs": 202.108,
+            "resultBodyBytes": 2344,
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988",
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "tiles": 5,
+            "phases": {
+              "queueMs": {
+                "count": 5,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 5,
+                "sum": 459.2
+              },
+              "transportEstimateMs": {
+                "count": 5,
+                "sum": 13.133
+              },
+              "replyJsonMs": {
+                "count": 5,
+                "sum": 0.169
+              },
+              "verificationMs": {
+                "count": 5,
+                "sum": 2.109
+              },
+              "aggregationMs": {
+                "count": 5,
+                "sum": 0.024
+              },
+              "persistenceMs": {
+                "count": 5,
+                "sum": 7.213
+              },
+              "dispatchBytes": {
+                "count": 5,
+                "sum": 4010
+              },
+              "resultBytes": {
+                "count": 5,
+                "sum": 8305
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 5,
+                "workerMs": 459.2,
+                "timedTiles": 5,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 58.872
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.5,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 9,
+              "coalescedDispatches": 4
+            }
+          },
+          {
+            "serviceMs": 198,
+            "assemblyMs": 6.711,
+            "submitMs": 20.36,
+            "readyMs": 204.711,
+            "resultBodyBytes": 2344,
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988",
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "tiles": 5,
+            "phases": {
+              "queueMs": {
+                "count": 5,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 5,
+                "sum": 456
+              },
+              "transportEstimateMs": {
+                "count": 5,
+                "sum": 14.257
+              },
+              "replyJsonMs": {
+                "count": 5,
+                "sum": 0.164
+              },
+              "verificationMs": {
+                "count": 5,
+                "sum": 1.789
+              },
+              "aggregationMs": {
+                "count": 5,
+                "sum": 0.049
+              },
+              "persistenceMs": {
+                "count": 5,
+                "sum": 8.896
+              },
+              "dispatchBytes": {
+                "count": 5,
+                "sum": 4010
+              },
+              "resultBytes": {
+                "count": 5,
+                "sum": 8305
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 5,
+                "workerMs": 456,
+                "timedTiles": 5,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 57.576
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.5,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 10,
+              "coalescedDispatches": 3
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 367.5,
+            "computeMs": 366.30000019073486,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 1,
+            "readyMs": 366.5,
+            "computeMs": 364.2999999523163,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 1,
+            "readyMs": 356.39999997615814,
+            "computeMs": 354.8000000715256,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 129.39999997615814,
+            "computeMs": 395.10000014305115,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 4,
+            "readyMs": 121.5,
+            "computeMs": 369.4999998807907,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 4,
+            "readyMs": 128,
+            "computeMs": 384.60000002384186,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 101.29999995231628,
+            "computeMs": 445.9000002145767,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 8,
+            "readyMs": 95.39999997615814,
+            "computeMs": 411.90000009536743,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 8,
+            "readyMs": 100.79999995231628,
+            "computeMs": 448.89999973773956,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 100.79999995231628,
+            "computeMs": 452.59999990463257,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 16,
+            "readyMs": 96.10000002384186,
+            "computeMs": 430.60000002384186,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          },
+          {
+            "threads": 16,
+            "readyMs": 102.60000002384186,
+            "computeMs": 456.2999999523163,
+            "tiles": 5,
+            "statistics": {
+              "n": 2304,
+              "baseline": 1425,
+              "expanded": 613
+            },
+            "hash": "e566352f7f6857233ee991ea5daacc629a53cfc96d52be7918748c2bd910b988"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 4111,
+        "replications": 1152,
+        "arrivals": 32768,
+        "batchSize": 64,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "holdout-intensity-64"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 395,
+            "assemblyMs": 15.031,
+            "submitMs": 22.96,
+            "readyMs": 410.031,
+            "resultBodyBytes": 1296,
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8",
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "tiles": 18,
+            "phases": {
+              "queueMs": {
+                "count": 18,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 18,
+                "sum": 939.6
+              },
+              "transportEstimateMs": {
+                "count": 18,
+                "sum": 50.817
+              },
+              "replyJsonMs": {
+                "count": 18,
+                "sum": 0.648
+              },
+              "verificationMs": {
+                "count": 18,
+                "sum": 22.597
+              },
+              "aggregationMs": {
+                "count": 18,
+                "sum": 0.154
+              },
+              "persistenceMs": {
+                "count": 18,
+                "sum": 25.287
+              },
+              "dispatchBytes": {
+                "count": 18,
+                "sum": 14436
+              },
+              "resultBytes": {
+                "count": 18,
+                "sum": 20394
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 18,
+                "workerMs": 939.6,
+                "timedTiles": 18,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 59.468
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.5,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 26,
+              "coalescedDispatches": 13
+            }
+          },
+          {
+            "serviceMs": 395,
+            "assemblyMs": 14.499,
+            "submitMs": 11.963,
+            "readyMs": 409.499,
+            "resultBodyBytes": 1296,
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8",
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "tiles": 18,
+            "phases": {
+              "queueMs": {
+                "count": 18,
+                "sum": 1.316
+              },
+              "executionMs": {
+                "count": 18,
+                "sum": 1003.8
+              },
+              "transportEstimateMs": {
+                "count": 18,
+                "sum": 65.616
+              },
+              "replyJsonMs": {
+                "count": 18,
+                "sum": 0.665
+              },
+              "verificationMs": {
+                "count": 18,
+                "sum": 23.475
+              },
+              "aggregationMs": {
+                "count": 18,
+                "sum": 0.124
+              },
+              "persistenceMs": {
+                "count": 18,
+                "sum": 24.316
+              },
+              "dispatchBytes": {
+                "count": 18,
+                "sum": 14436
+              },
+              "resultBytes": {
+                "count": 18,
+                "sum": 20394
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 18,
+                "workerMs": 1003.8,
+                "timedTiles": 18,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 63.532
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.9,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 25,
+              "coalescedDispatches": 14
+            }
+          },
+          {
+            "serviceMs": 387,
+            "assemblyMs": 15.268,
+            "submitMs": 11.606,
+            "readyMs": 402.268,
+            "resultBodyBytes": 1296,
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8",
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "tiles": 18,
+            "phases": {
+              "queueMs": {
+                "count": 18,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 18,
+                "sum": 938.4
+              },
+              "transportEstimateMs": {
+                "count": 18,
+                "sum": 62.615
+              },
+              "replyJsonMs": {
+                "count": 18,
+                "sum": 0.711
+              },
+              "verificationMs": {
+                "count": 18,
+                "sum": 23.105
+              },
+              "aggregationMs": {
+                "count": 18,
+                "sum": 0.189
+              },
+              "persistenceMs": {
+                "count": 18,
+                "sum": 26.375
+              },
+              "dispatchBytes": {
+                "count": 18,
+                "sum": 14436
+              },
+              "resultBytes": {
+                "count": 18,
+                "sum": 20394
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 18,
+                "workerMs": 938.4,
+                "timedTiles": 18,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 60.62
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 0.9,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 25,
+              "coalescedDispatches": 14
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 718.6999999284744,
+            "computeMs": 713.1000002622604,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 1,
+            "readyMs": 721.7000000476837,
+            "computeMs": 716.7999994754791,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 1,
+            "readyMs": 731.2999999523163,
+            "computeMs": 725.299999833107,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 222.69999992847443,
+            "computeMs": 805.1000001430511,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 4,
+            "readyMs": 212.60000002384186,
+            "computeMs": 762.2000002861023,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 4,
+            "readyMs": 227.89999997615814,
+            "computeMs": 823.2000002861023,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 162.39999997615814,
+            "computeMs": 1025.2999993562698,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 8,
+            "readyMs": 157.29999995231628,
+            "computeMs": 990.299999833107,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 8,
+            "readyMs": 164.69999992847443,
+            "computeMs": 1031.8000003099442,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 139.89999997615814,
+            "computeMs": 1541.0999994277954,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 16,
+            "readyMs": 134.10000002384186,
+            "computeMs": 1471.7000005245209,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 16,
+            "readyMs": 143.79999995231628,
+            "computeMs": 1546.2000005245209,
+            "tiles": 18,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 4111,
+        "replications": 1152,
+        "arrivals": 32768,
+        "batchSize": 128,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "holdout-intensity-128"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 362,
+            "assemblyMs": 8.771,
+            "submitMs": 20.986,
+            "readyMs": 370.771,
+            "resultBodyBytes": 1224,
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8",
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "tiles": 9,
+            "phases": {
+              "queueMs": {
+                "count": 9,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 9,
+                "sum": 913
+              },
+              "transportEstimateMs": {
+                "count": 9,
+                "sum": 22.924
+              },
+              "replyJsonMs": {
+                "count": 9,
+                "sum": 0.28
+              },
+              "verificationMs": {
+                "count": 9,
+                "sum": 11.244
+              },
+              "aggregationMs": {
+                "count": 9,
+                "sum": 0.073
+              },
+              "persistenceMs": {
+                "count": 9,
+                "sum": 14.233
+              },
+              "dispatchBytes": {
+                "count": 9,
+                "sum": 7218
+              },
+              "resultBytes": {
+                "count": 9,
+                "sum": 10953
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 9,
+                "workerMs": 913,
+                "timedTiles": 9,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 63.052
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 14,
+              "coalescedDispatches": 7
+            }
+          },
+          {
+            "serviceMs": 396,
+            "assemblyMs": 8.021,
+            "submitMs": 12.932,
+            "readyMs": 404.021,
+            "resultBodyBytes": 1224,
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8",
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "tiles": 9,
+            "phases": {
+              "queueMs": {
+                "count": 9,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 9,
+                "sum": 1016.3
+              },
+              "transportEstimateMs": {
+                "count": 9,
+                "sum": 24.633
+              },
+              "replyJsonMs": {
+                "count": 9,
+                "sum": 0.305
+              },
+              "verificationMs": {
+                "count": 9,
+                "sum": 11.735
+              },
+              "aggregationMs": {
+                "count": 9,
+                "sum": 0.05
+              },
+              "persistenceMs": {
+                "count": 9,
+                "sum": 13.571
+              },
+              "dispatchBytes": {
+                "count": 9,
+                "sum": 7218
+              },
+              "resultBytes": {
+                "count": 9,
+                "sum": 10953
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 9,
+                "workerMs": 1016.3,
+                "timedTiles": 9,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 64.16
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 14,
+              "coalescedDispatches": 7
+            }
+          },
+          {
+            "serviceMs": 362,
+            "assemblyMs": 6.757,
+            "submitMs": 14.235,
+            "readyMs": 368.757,
+            "resultBodyBytes": 1224,
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8",
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "tiles": 9,
+            "phases": {
+              "queueMs": {
+                "count": 9,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 9,
+                "sum": 920.7
+              },
+              "transportEstimateMs": {
+                "count": 9,
+                "sum": 22.038
+              },
+              "replyJsonMs": {
+                "count": 9,
+                "sum": 0.278
+              },
+              "verificationMs": {
+                "count": 9,
+                "sum": 10.61
+              },
+              "aggregationMs": {
+                "count": 9,
+                "sum": 0.054
+              },
+              "persistenceMs": {
+                "count": 9,
+                "sum": 12.388
+              },
+              "dispatchBytes": {
+                "count": 9,
+                "sum": 7218
+              },
+              "resultBytes": {
+                "count": 9,
+                "sum": 10953
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 9,
+                "workerMs": 920.7,
+                "timedTiles": 9,
+                "peakAssignments": 4,
+                "kernelSlotPercent": 63.584
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 14,
+              "coalescedDispatches": 7
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 712.6000000238419,
+            "computeMs": 710.1999999284744,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 1,
+            "readyMs": 787.5,
+            "computeMs": 785.2000002861023,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 1,
+            "readyMs": 717.8999999761581,
+            "computeMs": 713.9000002145767,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 318.5,
+            "computeMs": 1009.200000166893,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 4,
+            "readyMs": 311.2000000476837,
+            "computeMs": 979.3000001907349,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 4,
+            "readyMs": 326.1999999284744,
+            "computeMs": 1013.9000000953674,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 238.80000007152557,
+            "computeMs": 1254.0999999046326,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 8,
+            "readyMs": 226,
+            "computeMs": 1180.5000002384186,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 8,
+            "readyMs": 201.89999997615814,
+            "computeMs": 1033.6999999284744,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 156.70000004768372,
+            "computeMs": 1346.0000003576279,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 16,
+            "readyMs": 146.89999997615814,
+            "computeMs": 1209.2999997138977,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 16,
+            "readyMs": 129.39999997615814,
+            "computeMs": 1109.3000004291534,
+            "tiles": 9,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 4111,
+        "replications": 1152,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "holdout-intensity-512"
+      },
+      "runs": {
+        "single": [
+          {
+            "serviceMs": 391,
+            "assemblyMs": 8.12,
+            "submitMs": 13.406,
+            "readyMs": 399.12,
+            "resultBodyBytes": 1176,
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8",
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "tiles": 3,
+            "phases": {
+              "queueMs": {
+                "count": 3,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 3,
+                "sum": 812.3
+              },
+              "transportEstimateMs": {
+                "count": 3,
+                "sum": 6.905
+              },
+              "replyJsonMs": {
+                "count": 3,
+                "sum": 0.099
+              },
+              "verificationMs": {
+                "count": 3,
+                "sum": 3.93
+              },
+              "aggregationMs": {
+                "count": 3,
+                "sum": 0.02
+              },
+              "persistenceMs": {
+                "count": 3,
+                "sum": 13.572
+              },
+              "dispatchBytes": {
+                "count": 3,
+                "sum": 2406
+              },
+              "resultBytes": {
+                "count": 3,
+                "sum": 4675
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 3,
+                "workerMs": 812.3,
+                "timedTiles": 3,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 51.937
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 7,
+              "coalescedDispatches": 2
+            }
+          },
+          {
+            "serviceMs": 386,
+            "assemblyMs": 6.839,
+            "submitMs": 21.61,
+            "readyMs": 392.839,
+            "resultBodyBytes": 1176,
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8",
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "tiles": 3,
+            "phases": {
+              "queueMs": {
+                "count": 3,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 3,
+                "sum": 790.9
+              },
+              "transportEstimateMs": {
+                "count": 3,
+                "sum": 6.68
+              },
+              "replyJsonMs": {
+                "count": 3,
+                "sum": 0.115
+              },
+              "verificationMs": {
+                "count": 3,
+                "sum": 3.735
+              },
+              "aggregationMs": {
+                "count": 3,
+                "sum": 0.012
+              },
+              "persistenceMs": {
+                "count": 3,
+                "sum": 12.592
+              },
+              "dispatchBytes": {
+                "count": 3,
+                "sum": 2406
+              },
+              "resultBytes": {
+                "count": 3,
+                "sum": 4675
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 3,
+                "workerMs": 790.9,
+                "timedTiles": 3,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 51.224
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.2,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 7,
+              "coalescedDispatches": 2
+            }
+          },
+          {
+            "serviceMs": 398,
+            "assemblyMs": 8.296,
+            "submitMs": 18.779,
+            "readyMs": 406.296,
+            "resultBodyBytes": 1176,
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8",
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "tiles": 3,
+            "phases": {
+              "queueMs": {
+                "count": 3,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 3,
+                "sum": 807.9
+              },
+              "transportEstimateMs": {
+                "count": 3,
+                "sum": 7.887
+              },
+              "replyJsonMs": {
+                "count": 3,
+                "sum": 0.121
+              },
+              "verificationMs": {
+                "count": 3,
+                "sum": 3.936
+              },
+              "aggregationMs": {
+                "count": 3,
+                "sum": 0.017
+              },
+              "persistenceMs": {
+                "count": 3,
+                "sum": 13.385
+              },
+              "dispatchBytes": {
+                "count": 3,
+                "sum": 2406
+              },
+              "resultBytes": {
+                "count": 3,
+                "sum": 4675
+              }
+            },
+            "workers": [
+              {
+                "name": "Host Chrome",
+                "slots": 4,
+                "tiles": 3,
+                "workerMs": 807.9,
+                "timedTiles": 3,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 50.747
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Host Chrome",
+                "rttMs": 1.2,
+                "slots": 4
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 7,
+              "coalescedDispatches": 2
+            }
+          }
+        ],
+        "local": [
+          {
+            "threads": 1,
+            "readyMs": 714.1999999284744,
+            "computeMs": 713.3000001907349,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 1,
+            "readyMs": 707.1999999284744,
+            "computeMs": 706.5,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 1,
+            "readyMs": 705.2000000476837,
+            "computeMs": 704.4000000953674,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ],
+        "local4": [
+          {
+            "threads": 4,
+            "readyMs": 329.6999999284744,
+            "computeMs": 729.6999999284744,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 4,
+            "readyMs": 315.5,
+            "computeMs": 709,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 4,
+            "readyMs": 326.2999999523163,
+            "computeMs": 728.200000166893,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ],
+        "local8": [
+          {
+            "threads": 8,
+            "readyMs": 335.6999999284744,
+            "computeMs": 756.299999833107,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 8,
+            "readyMs": 327.39999997615814,
+            "computeMs": 734.9000000953674,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 8,
+            "readyMs": 341.1999999284744,
+            "computeMs": 767.5999999046326,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 337.10000002384186,
+            "computeMs": 760.3000000715256,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 16,
+            "readyMs": 335.39999997615814,
+            "computeMs": 755.5999999046326,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          },
+          {
+            "threads": 16,
+            "readyMs": 330.60000002384186,
+            "computeMs": 748.5000001192093,
+            "tiles": 3,
+            "statistics": {
+              "n": 1152,
+              "baseline": 722,
+              "expanded": 334
+            },
+            "hash": "cc8ec9030bdb641abb3a8349dafe012f49edc4ca3309f6c3b4d8c5a11d998cd8"
+          }
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "devices": [
+    {
+      "name": "Host Chrome",
+      "capability": {
+        "threads": 16,
+        "memoryGiB": 16,
+        "webgpu": "available",
+        "wasm": true,
+        "kind": "computer"
+      },
+      "slotLimit": 4
+    }
+  ]
+}

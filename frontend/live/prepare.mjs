@@ -1,0 +1,65 @@
+import { execFileSync } from "node:child_process";
+import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import wabt from "wabt";
+import { frontend, upstream, runtime, revision, loadKernel, hash } from "./config.mjs";
+import { fractalRef } from "./mandelbrot.mjs";
+import { simulationRef } from "./queue-simulation.mjs";
+import { rayRef } from "./ray-scene.mjs";
+
+const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: upstream, encoding: "utf8" }).trim();
+if (head !== revision) throw new Error("Wasimoff checkout differs from the Phase 0 revision.");
+const edits = execFileSync("git", ["status", "--porcelain", "--untracked-files=no"], { cwd: upstream, encoding: "utf8" });
+if (edits.trim()) throw new Error("The pinned Wasimoff checkout contains tracked source changes.");
+await loadKernel();
+await mkdir(runtime, { recursive: true });
+const library = resolve(upstream, "webprovider/lib");
+const typeConfig = resolve(runtime, "provider-tsconfig.json");
+await writeFile(typeConfig, JSON.stringify({
+  compilerOptions: {
+    target: "ES2022", module: "ESNext", moduleResolution: "Bundler",
+    lib: ["ESNext", "DOM", "DOM.Iterable", "WebWorker"], strict: true, skipLibCheck: true,
+    noEmit: true, allowJs: true, types: [], paths: { "@wasimoff/*": [library + "/*"] },
+  },
+  files: ["../live/provider.ts", "../live/wasimoff-wire.mts", "../live/render-timings.mts"],
+}));
+execFileSync(process.execPath, [resolve(frontend, "node_modules/typescript/bin/tsc"), "-p", typeConfig], { stdio: "inherit" });
+const toolkit = await wabt();
+for (const [name, reference] of [["mandelbrot", fractalRef], ["queue-simulation", simulationRef]]) {
+  const source = name + ".wat";
+  const mod = toolkit.parseWat(source, await readFile(resolve(frontend, "live", source), "utf8"));
+  try {
+    mod.validate();
+    const { buffer } = mod.toBinary({ write_debug_names: false });
+    if ("sha256:" + hash(buffer) !== reference) throw new Error("Compiled " + name + " module does not match the trusted hash.");
+    await writeFile(resolve(runtime, name + ".wasm"), buffer);
+  } finally {
+    mod.destroy();
+  }
+}
+const rayFile = resolve(runtime, "ray-trace.wasm");
+execFileSync(process.execPath, [resolve(frontend, "node_modules/assemblyscript/bin/asc.js"), "live/ray-kernel.ts",
+  "--runtime", "stub", "--enable", "simd", "--use", "abort=", "--optimize", "--noAssert", "--outFile", rayFile], { cwd: frontend, stdio: "inherit" });
+if ("sha256:" + hash(await readFile(rayFile)) !== rayRef) throw new Error("Compiled ray tracer does not match the trusted hash.");
+const vite = await import(pathToFileURL(resolve(upstream, "webprovider/node_modules/vite/dist/node/index.js")));
+const destination = resolve(runtime, "provider");
+await vite.build({
+  configFile: false,
+  root: frontend,
+  base: "/live-runtime/",
+  publicDir: false,
+  cacheDir: resolve(runtime, "vite-cache"),
+  resolve: { alias: { "@wasimoff": library } },
+  worker: { format: "es" },
+  build: {
+    outDir: destination,
+    emptyOutDir: true,
+    target: "es2022",
+    lib: { entry: resolve(frontend, "live/provider.ts"), formats: ["es"], fileName: () => "provider.js" },
+  },
+});
+await copyFile(resolve(upstream, "LICENSE"), resolve(destination, "wasimoff-license.txt"));
+await copyFile(resolve(upstream, "wasi-apps/travelling_salesman/LICENSE"), resolve(destination, "kernel-license.txt"));
+await copyFile(resolve(frontend, "live/WASMHIVE-LICENSE.txt"), resolve(destination, "ray-license.txt"));
+await writeFile(resolve(destination, "revision.txt"), revision + "\n");

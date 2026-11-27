@@ -126,15 +126,16 @@ export function Arrival({ children }: { children: ReactNode }) {
       ], { duration: 270, easing: "cubic-bezier(.22, .8, .3, 1)" }));
       const field = node.closest<HTMLElement>(".network-field");
       if (!field) return;
-      const bounds = field.getBoundingClientRect();
       field.querySelectorAll<HTMLElement>("[data-entry-marker]").forEach((marker, index) => {
         const route = field.querySelector<SVGPathElement>(`[data-entry-route="${marker.dataset.entryMarker}"]`);
         if (!route?.ownerSVGElement) return;
         const view = route.ownerSVGElement.viewBox.baseVal;
+        const plane = marker.offsetParent as HTMLElement | null;
+        if (!plane) return;
         const length = route.getTotalLength();
         animations.push(marker.animate(frames((t) => {
           const { x, y } = route.getPointAtLength(length * t);
-          return { x: x / view.width * bounds.width, y: y / view.height * bounds.height };
+          return { x: x / view.width * plane.clientWidth, y: y / view.height * plane.clientHeight };
         }), { duration: 335, delay: 35 + index * 24, easing: "cubic-bezier(.38, .05, .46, 1)" }));
       });
     }

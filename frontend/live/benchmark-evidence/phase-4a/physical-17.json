@@ -1,0 +1,4006 @@
+{
+  "schema": 1,
+  "kernel": "sha256:52da6fa0cee558a7a8aa97b900d4dd64b0656c9348acd8b7b9673f43e7b43b0c",
+  "created": "2026-11-27T10:26:19.790Z",
+  "mode": "physical",
+  "host": {
+    "os": "win32",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         ",
+    "logicalThreads": 16
+  },
+  "browser": "158.0.8127.88",
+  "suite": "scheduling",
+  "stage": "Host=12, Phone=2, dekstop=3",
+  "resultFormat": "binary",
+  "threads": [
+    16
+  ],
+  "plannedSlots": {
+    "Host": 12,
+    "Phone": 2,
+    "dekstop": 3
+  },
+  "paired": true,
+  "compareStrategy": true,
+  "cases": [
+    {
+      "settings": {
+        "seed": 2026,
+        "replications": 2048,
+        "arrivals": 8192,
+        "batchSize": 128,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "control-128"
+      },
+      "runs": {
+        "physical": [
+          {
+            "serviceMs": 203,
+            "assemblyMs": 9.917,
+            "submitMs": 14.712,
+            "readyMs": 212.917,
+            "resultBodyBytes": 2176,
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a",
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 1.786
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 893.2
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 387.005
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.692
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 9.804
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.062
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 34.535
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12800
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 19440
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 2,
+                "workerMs": 54.4,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 13.399
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 3,
+                "workerMs": 150.7,
+                "timedTiles": 3,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 24.745
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 11,
+                "workerMs": 688.1,
+                "timedTiles": 11,
+                "peakAssignments": 11,
+                "kernelSlotPercent": 28.247
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 111.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 4.6,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 3.2,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 15
+            }
+          },
+          {
+            "serviceMs": 174,
+            "assemblyMs": 9.873,
+            "submitMs": 14.135,
+            "readyMs": 183.873,
+            "resultBodyBytes": 2176,
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a",
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 1.849
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 927.9
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 292.129
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.654
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 8.22
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.052
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 23.717
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12800
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 19440
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 2,
+                "workerMs": 65.5,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 18.822
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 3,
+                "workerMs": 184.7,
+                "timedTiles": 3,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 35.383
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 11,
+                "workerMs": 677.7,
+                "timedTiles": 11,
+                "peakAssignments": 11,
+                "kernelSlotPercent": 32.457
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 111.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 4.6,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 3.2,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 15
+            }
+          },
+          {
+            "serviceMs": 267,
+            "assemblyMs": 10.654,
+            "submitMs": 15.226,
+            "readyMs": 277.654,
+            "resultBodyBytes": 2176,
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a",
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "tiles": 16,
+            "phases": {
+              "queueMs": {
+                "count": 16,
+                "sum": 2.7
+              },
+              "executionMs": {
+                "count": 16,
+                "sum": 1251.6
+              },
+              "transportEstimateMs": {
+                "count": 16,
+                "sum": 540.765
+              },
+              "replyJsonMs": {
+                "count": 16,
+                "sum": 0.917
+              },
+              "verificationMs": {
+                "count": 16,
+                "sum": 11.976
+              },
+              "aggregationMs": {
+                "count": 16,
+                "sum": 0.107
+              },
+              "persistenceMs": {
+                "count": 16,
+                "sum": 33.87
+              },
+              "dispatchBytes": {
+                "count": 16,
+                "sum": 12800
+              },
+              "resultBytes": {
+                "count": 16,
+                "sum": 19440
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 2,
+                "workerMs": 54.6,
+                "timedTiles": 2,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 10.225
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 3,
+                "workerMs": 165.7,
+                "timedTiles": 3,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 20.687
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 11,
+                "workerMs": 1031.3,
+                "timedTiles": 11,
+                "peakAssignments": 11,
+                "kernelSlotPercent": 32.188
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 111.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 4.6,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 3.2,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 20,
+              "coalescedDispatches": 15
+            }
+          }
+        ],
+        "adaptive": [
+          {
+            "serviceMs": 158,
+            "assemblyMs": 17.661,
+            "submitMs": 18.089,
+            "readyMs": 178.094,
+            "resultBodyBytes": 2304,
+            "strategy": {
+              "route": "local",
+              "unitSize": 64,
+              "workUnits": 32,
+              "slots": 8,
+              "participants": [
+                {
+                  "id": "workstation",
+                  "name": "Gateway workstation",
+                  "slots": 8,
+                  "samples": 32,
+                  "transportMs": 8,
+                  "reliability": 1,
+                  "rate": 25838
+                }
+              ],
+              "predictedMs": 145.88625671570782,
+              "version": "finish-time-v1",
+              "selectionMs": 2.433099999994738,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 145.88625671570782,
+                  "slots": 8,
+                  "unitSize": 64
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 144.78730674667543,
+                  "slots": 15,
+                  "unitSize": 128
+                }
+              ],
+              "reason": "The remote estimate offers too little margin to justify offloading.",
+              "adjustments": []
+            },
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a",
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 920.931
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 0.345
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.27
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 69.178
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Gateway workstation",
+                "slots": 8,
+                "tiles": 32,
+                "workerMs": 920.931,
+                "timedTiles": 32,
+                "peakAssignments": 8,
+                "kernelSlotPercent": 72.858
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 111.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 4.6,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 3.2,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 35,
+              "coalescedDispatches": 32
+            }
+          },
+          {
+            "serviceMs": 145,
+            "assemblyMs": 16.764,
+            "submitMs": 26.211,
+            "readyMs": 163.944,
+            "resultBodyBytes": 2304,
+            "strategy": {
+              "route": "local",
+              "unitSize": 64,
+              "workUnits": 32,
+              "slots": 8,
+              "participants": [
+                {
+                  "id": "workstation",
+                  "name": "Gateway workstation",
+                  "slots": 8,
+                  "samples": 64,
+                  "transportMs": 8,
+                  "reliability": 1,
+                  "rate": 27525
+                }
+              ],
+              "predictedMs": 138.61882349702978,
+              "version": "finish-time-v1",
+              "selectionMs": 2.179999999993015,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 138.61882349702978,
+                  "slots": 8,
+                  "unitSize": 64
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 145.02130674667544,
+                  "slots": 15,
+                  "unitSize": 128
+                }
+              ],
+              "reason": "The remote estimate offers too little margin to justify offloading.",
+              "adjustments": []
+            },
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a",
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 773.691
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 0.217
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.262
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 63.859
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Gateway workstation",
+                "slots": 8,
+                "tiles": 32,
+                "workerMs": 773.691,
+                "timedTiles": 32,
+                "peakAssignments": 8,
+                "kernelSlotPercent": 66.698
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 111.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 4.6,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 3.2,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 35,
+              "coalescedDispatches": 32
+            }
+          },
+          {
+            "serviceMs": 191,
+            "assemblyMs": 21.265,
+            "submitMs": 21.885,
+            "readyMs": 214.615,
+            "resultBodyBytes": 2304,
+            "strategy": {
+              "route": "local",
+              "unitSize": 64,
+              "workUnits": 32,
+              "slots": 8,
+              "participants": [
+                {
+                  "id": "workstation",
+                  "name": "Gateway workstation",
+                  "slots": 8,
+                  "samples": 96,
+                  "transportMs": 8,
+                  "reliability": 1,
+                  "rate": 29163
+                }
+              ],
+              "predictedMs": 131.79650536828763,
+              "version": "finish-time-v1",
+              "selectionMs": 2.3501999999862164,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 131.79650536828763,
+                  "slots": 8,
+                  "unitSize": 64
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 153.95562026666408,
+                  "slots": 17,
+                  "unitSize": 64
+                }
+              ],
+              "reason": "The remote estimate offers too little margin to justify offloading.",
+              "adjustments": []
+            },
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a",
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 1133.946
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 0.357
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.332
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 82.452
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Gateway workstation",
+                "slots": 8,
+                "tiles": 32,
+                "workerMs": 1133.946,
+                "timedTiles": 32,
+                "peakAssignments": 8,
+                "kernelSlotPercent": 74.211
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 111.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 4.6,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 3.2,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 35,
+              "coalescedDispatches": 32
+            }
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 73.60000002384186,
+            "computeMs": 925.8000005483627,
+            "tiles": 16,
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a"
+          },
+          {
+            "threads": 16,
+            "readyMs": 59.5,
+            "computeMs": 876.400000333786,
+            "tiles": 16,
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a"
+          },
+          {
+            "threads": 16,
+            "readyMs": 61.89999997615814,
+            "computeMs": 844.6999998092651,
+            "tiles": 16,
+            "statistics": {
+              "n": 2048,
+              "baseline": 1289,
+              "expanded": 560
+            },
+            "hash": "445fdcd13119b52368cc89ff348f5928125db1ae3a7031aa672e0abeda30814a"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 2026,
+        "replications": 16384,
+        "arrivals": 32768,
+        "batchSize": 128,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "extended-128"
+      },
+      "runs": {
+        "physical": [
+          {
+            "serviceMs": 4118,
+            "assemblyMs": 129.752,
+            "submitMs": 21.408,
+            "readyMs": 4247.752,
+            "resultBodyBytes": 17408,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 128,
+            "phases": {
+              "queueMs": {
+                "count": 128,
+                "sum": 30.314
+              },
+              "executionMs": {
+                "count": 128,
+                "sum": 37424.1
+              },
+              "transportEstimateMs": {
+                "count": 128,
+                "sum": 5402.607
+              },
+              "replyJsonMs": {
+                "count": 128,
+                "sum": 11.892
+              },
+              "verificationMs": {
+                "count": 128,
+                "sum": 602.916
+              },
+              "aggregationMs": {
+                "count": 128,
+                "sum": 1.552
+              },
+              "persistenceMs": {
+                "count": 128,
+                "sum": 838.397
+              },
+              "dispatchBytes": {
+                "count": 128,
+                "sum": 102599
+              },
+              "resultBytes": {
+                "count": 128,
+                "sum": 155719
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 25,
+                "workerMs": 2718.7,
+                "timedTiles": 25,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 33.01
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 33,
+                "workerMs": 5529.9,
+                "timedTiles": 33,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 44.762
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 70,
+                "workerMs": 29175.5,
+                "timedTiles": 70,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 59.041
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 8.7,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 24.6,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.6,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 145,
+              "coalescedDispatches": 114
+            }
+          },
+          {
+            "serviceMs": 4284,
+            "assemblyMs": 106.902,
+            "submitMs": 22.36,
+            "readyMs": 4390.902,
+            "resultBodyBytes": 17408,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 128,
+            "phases": {
+              "queueMs": {
+                "count": 128,
+                "sum": 29.086
+              },
+              "executionMs": {
+                "count": 128,
+                "sum": 42276.4
+              },
+              "transportEstimateMs": {
+                "count": 128,
+                "sum": 9366.932
+              },
+              "replyJsonMs": {
+                "count": 128,
+                "sum": 10.446
+              },
+              "verificationMs": {
+                "count": 128,
+                "sum": 525.915
+              },
+              "aggregationMs": {
+                "count": 128,
+                "sum": 1.409
+              },
+              "persistenceMs": {
+                "count": 128,
+                "sum": 738.236
+              },
+              "dispatchBytes": {
+                "count": 128,
+                "sum": 102656
+              },
+              "resultBytes": {
+                "count": 128,
+                "sum": 155776
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 33,
+                "workerMs": 3594.3,
+                "timedTiles": 33,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 41.95
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 20,
+                "workerMs": 3716.8,
+                "timedTiles": 20,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 28.92
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 75,
+                "workerMs": 34965.3,
+                "timedTiles": 75,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 68.015
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 5.6,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 9.2,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.2,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 156,
+              "coalescedDispatches": 103
+            }
+          },
+          {
+            "serviceMs": 4002,
+            "assemblyMs": 137.78,
+            "submitMs": 15.829,
+            "readyMs": 4139.78,
+            "resultBodyBytes": 17408,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 128,
+            "phases": {
+              "queueMs": {
+                "count": 128,
+                "sum": 42.114
+              },
+              "executionMs": {
+                "count": 128,
+                "sum": 40700
+              },
+              "transportEstimateMs": {
+                "count": 128,
+                "sum": 4590.503
+              },
+              "replyJsonMs": {
+                "count": 128,
+                "sum": 11.712
+              },
+              "verificationMs": {
+                "count": 128,
+                "sum": 549.072
+              },
+              "aggregationMs": {
+                "count": 128,
+                "sum": 1.922
+              },
+              "persistenceMs": {
+                "count": 128,
+                "sum": 739.904
+              },
+              "dispatchBytes": {
+                "count": 128,
+                "sum": 102656
+              },
+              "resultBytes": {
+                "count": 128,
+                "sum": 155776
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 25,
+                "workerMs": 2716.1,
+                "timedTiles": 25,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 33.934
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 31,
+                "workerMs": 5274.4,
+                "timedTiles": 31,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 43.931
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 72,
+                "workerMs": 32709.5,
+                "timedTiles": 72,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 68.111
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 15.5,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 4.2,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 2.4,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 147,
+              "coalescedDispatches": 112
+            }
+          }
+        ],
+        "adaptive": [
+          {
+            "serviceMs": 4879,
+            "assemblyMs": 155.544,
+            "submitMs": 65.206,
+            "readyMs": 5042.46,
+            "resultBodyBytes": 18432,
+            "strategy": {
+              "route": "local",
+              "unitSize": 64,
+              "workUnits": 256,
+              "slots": 15,
+              "participants": [
+                {
+                  "id": "workstation",
+                  "name": "Gateway workstation",
+                  "slots": 15,
+                  "samples": 96,
+                  "transportMs": 8,
+                  "reliability": 1,
+                  "rate": 29163
+                }
+              ],
+              "predictedMs": 2655.826719010585,
+              "version": "finish-time-v1",
+              "selectionMs": 7.916299999997136,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 2655.826719010585,
+                  "slots": 15,
+                  "unitSize": 64
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 2314.142438205563,
+                  "slots": 17,
+                  "unitSize": 256
+                }
+              ],
+              "reason": "The remote estimate offers too little margin to justify offloading.",
+              "adjustments": []
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 64615.135
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 2.754
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 3.571
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 2081.511
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Gateway workstation",
+                "slots": 15,
+                "tiles": 256,
+                "workerMs": 64615.135,
+                "timedTiles": 256,
+                "peakAssignments": 15,
+                "kernelSlotPercent": 88.29
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 52.1,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 52.2,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 20.1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 286,
+              "coalescedDispatches": 229
+            }
+          },
+          {
+            "serviceMs": 2792,
+            "assemblyMs": 36.714,
+            "submitMs": 18.967,
+            "readyMs": 2832.997,
+            "resultBodyBytes": 16896,
+            "strategy": {
+              "route": "distributed",
+              "unitSize": 256,
+              "workUnits": 64,
+              "slots": 17,
+              "participants": [
+                {
+                  "name": "dekstop",
+                  "slots": 3,
+                  "samples": 81,
+                  "transportMs": 27.924,
+                  "reliability": 1,
+                  "rate": 28508
+                },
+                {
+                  "name": "Phone",
+                  "slots": 2,
+                  "samples": 67,
+                  "transportMs": 53.021,
+                  "reliability": 1,
+                  "rate": 39124
+                },
+                {
+                  "name": "Host",
+                  "slots": 12,
+                  "samples": 204,
+                  "transportMs": 18.334,
+                  "reliability": 1,
+                  "rate": 20239
+                }
+              ],
+              "predictedMs": 2307.8574066716646,
+              "version": "finish-time-v1",
+              "selectionMs": 4.282699999996112,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 3643.406189922416,
+                  "slots": 15,
+                  "unitSize": 64
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 2307.8574066716646,
+                  "slots": 17,
+                  "unitSize": 256
+                }
+              ],
+              "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+              "adjustments": []
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 64,
+            "phases": {
+              "queueMs": {
+                "count": 64,
+                "sum": 2.264
+              },
+              "executionMs": {
+                "count": 64,
+                "sum": 35368.8
+              },
+              "transportEstimateMs": {
+                "count": 64,
+                "sum": 1297.881
+              },
+              "replyJsonMs": {
+                "count": 64,
+                "sum": 5.908
+              },
+              "verificationMs": {
+                "count": 64,
+                "sum": 263.13
+              },
+              "aggregationMs": {
+                "count": 64,
+                "sum": 0.638
+              },
+              "persistenceMs": {
+                "count": 64,
+                "sum": 337.996
+              },
+              "dispatchBytes": {
+                "count": 64,
+                "sum": 51316
+              },
+              "resultBytes": {
+                "count": 64,
+                "sum": 88884
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 14,
+                "workerMs": 3017.8,
+                "timedTiles": 14,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 54.044
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 15,
+                "workerMs": 5438.7,
+                "timedTiles": 15,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 64.932
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 35,
+                "workerMs": 26912.3,
+                "timedTiles": 35,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 80.326
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 32.8,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 23.4,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 2.1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 77,
+              "coalescedDispatches": 54
+            }
+          },
+          {
+            "serviceMs": 2868,
+            "assemblyMs": 35.973,
+            "submitMs": 38.846,
+            "readyMs": 2912.667,
+            "resultBodyBytes": 16896,
+            "strategy": {
+              "route": "distributed",
+              "unitSize": 256,
+              "workUnits": 64,
+              "slots": 17,
+              "participants": [
+                {
+                  "name": "dekstop",
+                  "slots": 3,
+                  "samples": 141,
+                  "transportMs": 33.89,
+                  "reliability": 1,
+                  "rate": 28508
+                },
+                {
+                  "name": "Host",
+                  "slots": 12,
+                  "samples": 364,
+                  "transportMs": 23.5,
+                  "reliability": 1,
+                  "rate": 19246
+                },
+                {
+                  "name": "Phone",
+                  "slots": 2,
+                  "samples": 135,
+                  "transportMs": 90.6,
+                  "reliability": 1,
+                  "rate": 39124
+                }
+              ],
+              "predictedMs": 2436.7747793127937,
+              "version": "finish-time-v1",
+              "selectionMs": 8.693599999998696,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 3691.799455342015,
+                  "slots": 15,
+                  "unitSize": 64
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 2436.7747793127937,
+                  "slots": 17,
+                  "unitSize": 256
+                }
+              ],
+              "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+              "adjustments": []
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 64,
+            "phases": {
+              "queueMs": {
+                "count": 64,
+                "sum": 15.865
+              },
+              "executionMs": {
+                "count": 64,
+                "sum": 36456.5
+              },
+              "transportEstimateMs": {
+                "count": 64,
+                "sum": 1523.131
+              },
+              "replyJsonMs": {
+                "count": 64,
+                "sum": 5.274
+              },
+              "verificationMs": {
+                "count": 64,
+                "sum": 240.924
+              },
+              "aggregationMs": {
+                "count": 64,
+                "sum": 0.768
+              },
+              "persistenceMs": {
+                "count": 64,
+                "sum": 285.916
+              },
+              "dispatchBytes": {
+                "count": 64,
+                "sum": 51328
+              },
+              "resultBytes": {
+                "count": 64,
+                "sum": 88896
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 14,
+                "workerMs": 3025.2,
+                "timedTiles": 14,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 52.741
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 15,
+                "workerMs": 5494,
+                "timedTiles": 15,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 63.854
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 35,
+                "workerMs": 27937.3,
+                "timedTiles": 35,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 81.175
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 90.6,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 30.9,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 23.5,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 82,
+              "coalescedDispatches": 49
+            }
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 2192.2000000476837,
+            "computeMs": 34219.60000085831,
+            "tiles": 128,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "threads": 16,
+            "readyMs": 2085.7999999523163,
+            "computeMs": 32583.99999988079,
+            "tiles": 128,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "threads": 16,
+            "readyMs": 2578.5999999046326,
+            "computeMs": 39468.000000715256,
+            "tiles": 128,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 2026,
+        "replications": 16384,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "extended-512"
+      },
+      "runs": {
+        "physical": [
+          {
+            "serviceMs": 1949,
+            "assemblyMs": 17.844,
+            "submitMs": 21.47,
+            "readyMs": 1966.844,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 4.115
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 25469.7
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 551.563
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.596
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 76.186
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.218
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 70.789
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25664
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55328
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 6,
+                "workerMs": 2579.1,
+                "timedTiles": 6,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 66.165
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 6,
+                "workerMs": 4511.3,
+                "timedTiles": 6,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 77.156
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 20,
+                "workerMs": 18379.3,
+                "timedTiles": 20,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 78.584
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 10.8,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 49.9,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.7,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 41,
+              "coalescedDispatches": 26
+            }
+          },
+          {
+            "serviceMs": 1615,
+            "assemblyMs": 14.487,
+            "submitMs": 22.297,
+            "readyMs": 1629.487,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.53
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 21905.7
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 608.61
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.461
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 54.208
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.198
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 75.379
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25696
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55360
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 4,
+                "workerMs": 1714.3,
+                "timedTiles": 4,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 53.074
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 4,
+                "workerMs": 3069.5,
+                "timedTiles": 4,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 63.354
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 24,
+                "workerMs": 17121.9,
+                "timedTiles": 24,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 88.348
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 84.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 20.8,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 6.7,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 39,
+              "coalescedDispatches": 28
+            }
+          },
+          {
+            "serviceMs": 1556,
+            "assemblyMs": 14.63,
+            "submitMs": 20.584,
+            "readyMs": 1570.63,
+            "resultBodyBytes": 16640,
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 32,
+            "phases": {
+              "queueMs": {
+                "count": 32,
+                "sum": 1.664
+              },
+              "executionMs": {
+                "count": 32,
+                "sum": 21511.6
+              },
+              "transportEstimateMs": {
+                "count": 32,
+                "sum": 458.062
+              },
+              "replyJsonMs": {
+                "count": 32,
+                "sum": 1.411
+              },
+              "verificationMs": {
+                "count": 32,
+                "sum": 55.923
+              },
+              "aggregationMs": {
+                "count": 32,
+                "sum": 0.182
+              },
+              "persistenceMs": {
+                "count": 32,
+                "sum": 100.165
+              },
+              "dispatchBytes": {
+                "count": 32,
+                "sum": 25696
+              },
+              "resultBytes": {
+                "count": 32,
+                "sum": 55360
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 4,
+                "workerMs": 1719.4,
+                "timedTiles": 4,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 55.251
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 4,
+                "workerMs": 3024.9,
+                "timedTiles": 4,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 64.801
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 24,
+                "workerMs": 16767.3,
+                "timedTiles": 24,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 89.799
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 86.9,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 3,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 6.7,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 39,
+              "coalescedDispatches": 28
+            }
+          }
+        ],
+        "adaptive": [
+          {
+            "serviceMs": 2599,
+            "assemblyMs": 68.08,
+            "submitMs": 20.411,
+            "readyMs": 2673.093,
+            "resultBodyBytes": 17408,
+            "strategy": {
+              "route": "distributed",
+              "unitSize": 128,
+              "workUnits": 128,
+              "slots": 17,
+              "participants": [
+                {
+                  "name": "Phone",
+                  "slots": 2,
+                  "samples": 124,
+                  "transportMs": 29.488,
+                  "reliability": 1,
+                  "rate": 39193
+                },
+                {
+                  "name": "Host",
+                  "slots": 12,
+                  "samples": 329,
+                  "transportMs": 14.942,
+                  "reliability": 1,
+                  "rate": 19477
+                },
+                {
+                  "name": "dekstop",
+                  "slots": 3,
+                  "samples": 123,
+                  "transportMs": 49.9,
+                  "reliability": 1,
+                  "rate": 26940
+                }
+              ],
+              "predictedMs": 2418.015092151667,
+              "version": "finish-time-v1",
+              "selectionMs": 6.013399999996182,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 3748.53906530437,
+                  "slots": 15,
+                  "unitSize": 64
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 2418.015092151667,
+                  "slots": 17,
+                  "unitSize": 128
+                }
+              ],
+              "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+              "adjustments": []
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 128,
+            "phases": {
+              "queueMs": {
+                "count": 128,
+                "sum": 19.373
+              },
+              "executionMs": {
+                "count": 128,
+                "sum": 30855.9
+              },
+              "transportEstimateMs": {
+                "count": 128,
+                "sum": 2295.691
+              },
+              "replyJsonMs": {
+                "count": 128,
+                "sum": 7.543
+              },
+              "verificationMs": {
+                "count": 128,
+                "sum": 392.125
+              },
+              "aggregationMs": {
+                "count": 128,
+                "sum": 1.31
+              },
+              "persistenceMs": {
+                "count": 128,
+                "sum": 509.218
+              },
+              "dispatchBytes": {
+                "count": 128,
+                "sum": 102745
+              },
+              "resultBytes": {
+                "count": 128,
+                "sum": 155865
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 24,
+                "workerMs": 2597.8,
+                "timedTiles": 24,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 49.977
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 28,
+                "workerMs": 5231.6,
+                "timedTiles": 28,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 67.098
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 76,
+                "workerMs": 23026.5,
+                "timedTiles": 76,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 73.831
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 10.8,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 49.9,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.7,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 147,
+              "coalescedDispatches": 112
+            }
+          },
+          {
+            "serviceMs": 3743,
+            "assemblyMs": 150.453,
+            "submitMs": 38.14,
+            "readyMs": 3900.93,
+            "resultBodyBytes": 18432,
+            "strategy": {
+              "route": "local",
+              "unitSize": 64,
+              "workUnits": 256,
+              "slots": 15,
+              "participants": [
+                {
+                  "id": "workstation",
+                  "name": "Gateway workstation",
+                  "slots": 15,
+                  "samples": 0,
+                  "transportMs": 8,
+                  "reliability": 1,
+                  "rate": 52000
+                }
+              ],
+              "predictedMs": 1456.3667169230775,
+              "version": "finish-time-v1",
+              "selectionMs": 7.476599999994505,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 1456.3667169230775,
+                  "slots": 15,
+                  "unitSize": 64
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 2335.242362638981,
+                  "slots": 17,
+                  "unitSize": 128
+                }
+              ],
+              "reason": "The remote estimate offers too little margin to justify offloading.",
+              "adjustments": []
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 49794.937
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 2.294
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 2.318
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 1237.119
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Gateway workstation",
+                "slots": 15,
+                "tiles": 256,
+                "workerMs": 49794.937,
+                "timedTiles": 256,
+                "peakAssignments": 15,
+                "kernelSlotPercent": 88.69
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 30.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 15.6,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.2,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 284,
+              "coalescedDispatches": 231
+            }
+          },
+          {
+            "serviceMs": 2362,
+            "assemblyMs": 128.576,
+            "submitMs": 26.182,
+            "readyMs": 2495.967,
+            "resultBodyBytes": 18432,
+            "strategy": {
+              "route": "local",
+              "unitSize": 64,
+              "workUnits": 256,
+              "slots": 15,
+              "participants": [
+                {
+                  "id": "workstation",
+                  "name": "Gateway workstation",
+                  "slots": 15,
+                  "samples": 256,
+                  "transportMs": 8,
+                  "reliability": 1,
+                  "rate": 29512
+                }
+              ],
+              "predictedMs": 2551.321103660956,
+              "version": "finish-time-v1",
+              "selectionMs": 5.39069999998901,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 2551.321103660956,
+                  "slots": 15,
+                  "unitSize": 64
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 2239.2543618248083,
+                  "slots": 17,
+                  "unitSize": 128
+                }
+              ],
+              "reason": "The remote estimate offers too little margin to justify offloading.",
+              "adjustments": []
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff",
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 32043.165
+              },
+              "transportEstimateMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "replyJsonMs": {
+                "count": 0,
+                "sum": 0
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 1.576
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 1.137
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 901.535
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 0
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 0
+              }
+            },
+            "workers": [
+              {
+                "name": "Gateway workstation",
+                "slots": 15,
+                "tiles": 256,
+                "workerMs": 32043.165,
+                "timedTiles": 256,
+                "peakAssignments": 15,
+                "kernelSlotPercent": 90.441
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 86.9,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 3,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 2.1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 273,
+              "coalescedDispatches": 242
+            }
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 2342.899999976158,
+            "computeMs": 36028.89999973774,
+            "tiles": 32,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "threads": 16,
+            "readyMs": 1809.2999999523163,
+            "computeMs": 26455.299999713898,
+            "tiles": 32,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          },
+          {
+            "threads": 16,
+            "readyMs": 1613,
+            "computeMs": 24524.400000691414,
+            "tiles": 32,
+            "statistics": {
+              "n": 16384,
+              "baseline": 10433,
+              "expanded": 4601
+            },
+            "hash": "69ab323ef5905771fafd917c1889626ecde1e5b5a1eb7a7f39cd547407af97ff"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 2026,
+        "replications": 32768,
+        "arrivals": 32768,
+        "batchSize": 128,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "maximum-128"
+      },
+      "runs": {
+        "physical": [
+          {
+            "serviceMs": 3835,
+            "assemblyMs": 145.94,
+            "submitMs": 26.084,
+            "readyMs": 3980.94,
+            "resultBodyBytes": 34816,
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 256,
+                "sum": 8.163
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 44836.6
+              },
+              "transportEstimateMs": {
+                "count": 256,
+                "sum": 3928.181
+              },
+              "replyJsonMs": {
+                "count": 256,
+                "sum": 13.058
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 497.183
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 0.773
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 1045.472
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 205696
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 311936
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 40,
+                "workerMs": 4325.1,
+                "timedTiles": 40,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 56.39
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 44,
+                "workerMs": 8048.2,
+                "timedTiles": 44,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 69.954
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 172,
+                "workerMs": 32463.3,
+                "timedTiles": 172,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 70.542
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 24.8,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 7.1,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 11.8,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 278,
+              "coalescedDispatches": 237
+            }
+          },
+          {
+            "serviceMs": 3683,
+            "assemblyMs": 142.771,
+            "submitMs": 28.948,
+            "readyMs": 3825.771,
+            "resultBodyBytes": 34816,
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 256,
+                "sum": 13.586
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 43626.3
+              },
+              "transportEstimateMs": {
+                "count": 256,
+                "sum": 3415.556
+              },
+              "replyJsonMs": {
+                "count": 256,
+                "sum": 11.687
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 482.052
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 0.727
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 987.848
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 205738
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 311978
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 41,
+                "workerMs": 4636.2,
+                "timedTiles": 41,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 62.941
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 45,
+                "workerMs": 8365.2,
+                "timedTiles": 45,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 75.71
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 170,
+                "workerMs": 30624.9,
+                "timedTiles": 170,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 69.293
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 65.1,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 7.6,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 279,
+              "coalescedDispatches": 236
+            }
+          },
+          {
+            "serviceMs": 3885,
+            "assemblyMs": 128.842,
+            "submitMs": 26.711,
+            "readyMs": 4013.842,
+            "resultBodyBytes": 34816,
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 256,
+                "sum": 9.477
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 43827.8
+              },
+              "transportEstimateMs": {
+                "count": 256,
+                "sum": 4201.954
+              },
+              "replyJsonMs": {
+                "count": 256,
+                "sum": 11.195
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 477.743
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 0.827
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 970.933
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 205740
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 311984
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 39,
+                "workerMs": 4594.3,
+                "timedTiles": 39,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 59.129
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 41,
+                "workerMs": 7745.2,
+                "timedTiles": 41,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 66.454
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 176,
+                "workerMs": 31488.3,
+                "timedTiles": 176,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 67.542
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 3.9,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 3.5,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 2.3,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 278,
+              "coalescedDispatches": 237
+            }
+          }
+        ],
+        "adaptive": [
+          {
+            "serviceMs": 3734,
+            "assemblyMs": 142.031,
+            "submitMs": 31.717,
+            "readyMs": 3884.045,
+            "resultBodyBytes": 34816,
+            "strategy": {
+              "route": "distributed",
+              "unitSize": 128,
+              "workUnits": 256,
+              "slots": 17,
+              "participants": [
+                {
+                  "name": "Host",
+                  "slots": 12,
+                  "samples": 555,
+                  "transportMs": 7.923,
+                  "reliability": 1,
+                  "rate": 38629
+                },
+                {
+                  "name": "Phone",
+                  "slots": 2,
+                  "samples": 133,
+                  "transportMs": 20.123,
+                  "reliability": 1,
+                  "rate": 39089
+                },
+                {
+                  "name": "dekstop",
+                  "slots": 3,
+                  "samples": 144,
+                  "transportMs": 37.9,
+                  "reliability": 1,
+                  "rate": 25309
+                }
+              ],
+              "predictedMs": 3031.4422787956287,
+              "version": "finish-time-v1",
+              "selectionMs": 8.013500000000931,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 4381.660226288394,
+                  "slots": 15,
+                  "unitSize": 128
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 3031.4422787956287,
+                  "slots": 17,
+                  "unitSize": 128
+                }
+              ],
+              "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+              "adjustments": []
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 256,
+                "sum": 12.933
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 43751.7
+              },
+              "transportEstimateMs": {
+                "count": 256,
+                "sum": 3927.966
+              },
+              "replyJsonMs": {
+                "count": 256,
+                "sum": 12.438
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 481.648
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 0.74
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 989.219
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 205741
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 311981
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 39,
+                "workerMs": 4204.1,
+                "timedTiles": 39,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 56.295
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 44,
+                "workerMs": 8205,
+                "timedTiles": 44,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 73.246
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 173,
+                "workerMs": 31342.6,
+                "timedTiles": 173,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 69.949
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 5.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 37.9,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.8,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 273,
+              "coalescedDispatches": 242
+            }
+          },
+          {
+            "serviceMs": 3714,
+            "assemblyMs": 137.906,
+            "submitMs": 33.287,
+            "readyMs": 3859.795,
+            "resultBodyBytes": 34816,
+            "strategy": {
+              "route": "distributed",
+              "unitSize": 128,
+              "workUnits": 256,
+              "slots": 17,
+              "participants": [
+                {
+                  "name": "Host",
+                  "slots": 12,
+                  "samples": 652,
+                  "transportMs": 7.998,
+                  "reliability": 1,
+                  "rate": 39211
+                },
+                {
+                  "name": "Phone",
+                  "slots": 2,
+                  "samples": 148,
+                  "transportMs": 20.089,
+                  "reliability": 1,
+                  "rate": 39141
+                },
+                {
+                  "name": "dekstop",
+                  "slots": 3,
+                  "samples": 160,
+                  "transportMs": 24.6,
+                  "reliability": 1,
+                  "rate": 25454
+                }
+              ],
+              "predictedMs": 2995.8745941908646,
+              "version": "finish-time-v1",
+              "selectionMs": 7.889100000000326,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 4381.632226288394,
+                  "slots": 15,
+                  "unitSize": 128
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 2995.8745941908646,
+                  "slots": 17,
+                  "unitSize": 128
+                }
+              ],
+              "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+              "adjustments": []
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 256,
+                "sum": 6.604
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 43711.7
+              },
+              "transportEstimateMs": {
+                "count": 256,
+                "sum": 4332.967
+              },
+              "replyJsonMs": {
+                "count": 256,
+                "sum": 11.438
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 484.08
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 0.714
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 946.974
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 205745
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 311985
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 37,
+                "workerMs": 4139.1,
+                "timedTiles": 37,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 55.723
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 42,
+                "workerMs": 7746.8,
+                "timedTiles": 42,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 69.528
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 177,
+                "workerMs": 31825.8,
+                "timedTiles": 177,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 71.41
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 19.3,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 24.6,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 280,
+              "coalescedDispatches": 235
+            }
+          },
+          {
+            "serviceMs": 3848,
+            "assemblyMs": 117.863,
+            "submitMs": 48.67,
+            "readyMs": 3974.777,
+            "resultBodyBytes": 34816,
+            "strategy": {
+              "route": "distributed",
+              "unitSize": 128,
+              "workUnits": 256,
+              "slots": 17,
+              "participants": [
+                {
+                  "name": "Host",
+                  "slots": 12,
+                  "samples": 1127,
+                  "transportMs": 8.187,
+                  "reliability": 1,
+                  "rate": 39231
+                },
+                {
+                  "name": "Phone",
+                  "slots": 2,
+                  "samples": 257,
+                  "transportMs": 20.29,
+                  "reliability": 1,
+                  "rate": 39055
+                },
+                {
+                  "name": "dekstop",
+                  "slots": 3,
+                  "samples": 280,
+                  "transportMs": 13.303,
+                  "reliability": 1,
+                  "rate": 25625
+                }
+              ],
+              "predictedMs": 2987.5845727015803,
+              "version": "finish-time-v1",
+              "selectionMs": 8.91380000000936,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 4257.502356971291,
+                  "slots": 15,
+                  "unitSize": 128
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 2987.5845727015803,
+                  "slots": 17,
+                  "unitSize": 128
+                }
+              ],
+              "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+              "adjustments": []
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 256,
+                "sum": 15.781
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 45072.8
+              },
+              "transportEstimateMs": {
+                "count": 256,
+                "sum": 3960.549
+              },
+              "replyJsonMs": {
+                "count": 256,
+                "sum": 12.446
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 496.845
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 0.755
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 1022.242
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 205739
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 311979
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 39,
+                "workerMs": 4506.9,
+                "timedTiles": 39,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 58.562
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 46,
+                "workerMs": 8380.4,
+                "timedTiles": 46,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 72.595
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 171,
+                "workerMs": 32185.5,
+                "timedTiles": 171,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 69.702
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 13.4,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 12.3,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 7.1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 283,
+              "coalescedDispatches": 232
+            }
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 3182.6999999284744,
+            "computeMs": 50011,
+            "tiles": 256,
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d"
+          },
+          {
+            "threads": 16,
+            "readyMs": 3124.899999976158,
+            "computeMs": 48954.1000007391,
+            "tiles": 256,
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d"
+          },
+          {
+            "threads": 16,
+            "readyMs": 3115.6999999284744,
+            "computeMs": 48723.40000164509,
+            "tiles": 256,
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d"
+          }
+        ]
+      }
+    },
+    {
+      "settings": {
+        "seed": 2026,
+        "replications": 32768,
+        "arrivals": 32768,
+        "batchSize": 512,
+        "demand": 23,
+        "servers": 4,
+        "targetMs": 250,
+        "kind": "queue-risk",
+        "id": "maximum-512"
+      },
+      "runs": {
+        "physical": [
+          {
+            "serviceMs": 2982,
+            "assemblyMs": 36.006,
+            "submitMs": 21.277,
+            "readyMs": 3018.006,
+            "resultBodyBytes": 33280,
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 64,
+            "phases": {
+              "queueMs": {
+                "count": 64,
+                "sum": 5.69
+              },
+              "executionMs": {
+                "count": 64,
+                "sum": 41962.1
+              },
+              "transportEstimateMs": {
+                "count": 64,
+                "sum": 640.394
+              },
+              "replyJsonMs": {
+                "count": 64,
+                "sum": 2.881
+              },
+              "verificationMs": {
+                "count": 64,
+                "sum": 111.324
+              },
+              "aggregationMs": {
+                "count": 64,
+                "sum": 0.145
+              },
+              "persistenceMs": {
+                "count": 64,
+                "sum": 149.735
+              },
+              "dispatchBytes": {
+                "count": 64,
+                "sum": 51436
+              },
+              "resultBytes": {
+                "count": 64,
+                "sum": 110764
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 10,
+                "workerMs": 4315,
+                "timedTiles": 10,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 72.351
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 10,
+                "workerMs": 7762.4,
+                "timedTiles": 10,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 86.77
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 44,
+                "workerMs": 29884.7,
+                "timedTiles": 44,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 83.514
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 112.8,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 7.4,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 4.6,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 83,
+              "coalescedDispatches": 48
+            }
+          },
+          {
+            "serviceMs": 2971,
+            "assemblyMs": 35.385,
+            "submitMs": 24.123,
+            "readyMs": 3006.385,
+            "resultBodyBytes": 33280,
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 64,
+            "phases": {
+              "queueMs": {
+                "count": 64,
+                "sum": 3.158
+              },
+              "executionMs": {
+                "count": 64,
+                "sum": 42680.7
+              },
+              "transportEstimateMs": {
+                "count": 64,
+                "sum": 660.087
+              },
+              "replyJsonMs": {
+                "count": 64,
+                "sum": 2.795
+              },
+              "verificationMs": {
+                "count": 64,
+                "sum": 114.418
+              },
+              "aggregationMs": {
+                "count": 64,
+                "sum": 0.139
+              },
+              "persistenceMs": {
+                "count": 64,
+                "sum": 174.067
+              },
+              "dispatchBytes": {
+                "count": 64,
+                "sum": 51436
+              },
+              "resultBytes": {
+                "count": 64,
+                "sum": 110764
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 10,
+                "workerMs": 4343.3,
+                "timedTiles": 10,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 73.095
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 10,
+                "workerMs": 7681.4,
+                "timedTiles": 10,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 86.182
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 44,
+                "workerMs": 30656,
+                "timedTiles": 44,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 85.987
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 6.1,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 8.9,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 77,
+              "coalescedDispatches": 54
+            }
+          },
+          {
+            "serviceMs": 3186,
+            "assemblyMs": 38.9,
+            "submitMs": 23.66,
+            "readyMs": 3224.9,
+            "resultBodyBytes": 33280,
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 64,
+            "phases": {
+              "queueMs": {
+                "count": 64,
+                "sum": 1.853
+              },
+              "executionMs": {
+                "count": 64,
+                "sum": 47037.3
+              },
+              "transportEstimateMs": {
+                "count": 64,
+                "sum": 716.928
+              },
+              "replyJsonMs": {
+                "count": 64,
+                "sum": 2.769
+              },
+              "verificationMs": {
+                "count": 64,
+                "sum": 117.017
+              },
+              "aggregationMs": {
+                "count": 64,
+                "sum": 0.133
+              },
+              "persistenceMs": {
+                "count": 64,
+                "sum": 158.789
+              },
+              "dispatchBytes": {
+                "count": 64,
+                "sum": 51440
+              },
+              "resultBytes": {
+                "count": 64,
+                "sum": 110768
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 6,
+                "workerMs": 5851.2,
+                "timedTiles": 6,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 91.827
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 10,
+                "workerMs": 7844.8,
+                "timedTiles": 10,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 82.076
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 48,
+                "workerMs": 33341.3,
+                "timedTiles": 48,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 87.208
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 57.5,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 2.5,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 79,
+              "coalescedDispatches": 52
+            }
+          }
+        ],
+        "adaptive": [
+          {
+            "serviceMs": 3817,
+            "assemblyMs": 125.702,
+            "submitMs": 24.359,
+            "readyMs": 3951.173,
+            "resultBodyBytes": 34816,
+            "strategy": {
+              "route": "distributed",
+              "unitSize": 128,
+              "workUnits": 256,
+              "slots": 17,
+              "participants": [
+                {
+                  "name": "Host",
+                  "slots": 12,
+                  "samples": 956,
+                  "transportMs": 8.196,
+                  "reliability": 1,
+                  "rate": 39494
+                },
+                {
+                  "name": "Phone",
+                  "slots": 2,
+                  "samples": 215,
+                  "transportMs": 20.905,
+                  "reliability": 1,
+                  "rate": 38986
+                },
+                {
+                  "name": "dekstop",
+                  "slots": 3,
+                  "samples": 237,
+                  "transportMs": 13.544,
+                  "reliability": 1,
+                  "rate": 25687
+                }
+              ],
+              "predictedMs": 2968.796680188819,
+              "version": "finish-time-v1",
+              "selectionMs": 8.470600000000559,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 4252.058588058008,
+                  "slots": 15,
+                  "unitSize": 128
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 2968.796680188819,
+                  "slots": 17,
+                  "unitSize": 128
+                }
+              ],
+              "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+              "adjustments": []
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 256,
+                "sum": 9.052
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 44043.4
+              },
+              "transportEstimateMs": {
+                "count": 256,
+                "sum": 4365.356
+              },
+              "replyJsonMs": {
+                "count": 256,
+                "sum": 11.449
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 478.874
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 0.768
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 964.473
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 205742
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 311982
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 38,
+                "workerMs": 4313.1,
+                "timedTiles": 38,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 56.499
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 44,
+                "workerMs": 8133.1,
+                "timedTiles": 44,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 71.025
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 174,
+                "workerMs": 31597.2,
+                "timedTiles": 174,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 68.983
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 9,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 11.8,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 1.1,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 280,
+              "coalescedDispatches": 235
+            }
+          },
+          {
+            "serviceMs": 4481,
+            "assemblyMs": 130.38,
+            "submitMs": 37.112,
+            "readyMs": 4620.458,
+            "resultBodyBytes": 34816,
+            "strategy": {
+              "route": "distributed",
+              "unitSize": 128,
+              "workUnits": 256,
+              "slots": 17,
+              "participants": [
+                {
+                  "name": "Host",
+                  "slots": 12,
+                  "samples": 957,
+                  "transportMs": 8.6,
+                  "reliability": 1,
+                  "rate": 39453
+                },
+                {
+                  "name": "Phone",
+                  "slots": 2,
+                  "samples": 214,
+                  "transportMs": 25.3,
+                  "reliability": 1,
+                  "rate": 38780
+                },
+                {
+                  "name": "dekstop",
+                  "slots": 3,
+                  "samples": 237,
+                  "transportMs": 13.382,
+                  "reliability": 1,
+                  "rate": 25861
+                }
+              ],
+              "predictedMs": 2983.8013646500913,
+              "version": "finish-time-v1",
+              "selectionMs": 9.077899999974761,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 4252.045588058008,
+                  "slots": 15,
+                  "unitSize": 128
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 2983.8013646500913,
+                  "slots": 17,
+                  "unitSize": 128
+                }
+              ],
+              "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+              "adjustments": []
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 256,
+                "sum": 11.181
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 45449.4
+              },
+              "transportEstimateMs": {
+                "count": 256,
+                "sum": 4406.129
+              },
+              "replyJsonMs": {
+                "count": 256,
+                "sum": 11.664
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 463.758
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 0.817
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 1000.593
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 205742
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 311982
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 37,
+                "workerMs": 4196.3,
+                "timedTiles": 37,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 46.823
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 45,
+                "workerMs": 8427.1,
+                "timedTiles": 45,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 62.688
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 174,
+                "workerMs": 32826,
+                "timedTiles": 174,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 61.047
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 25.3,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 8.7,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 8.6,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 284,
+              "coalescedDispatches": 231
+            }
+          },
+          {
+            "serviceMs": 3885,
+            "assemblyMs": 137.325,
+            "submitMs": 23.415,
+            "readyMs": 4028.927,
+            "resultBodyBytes": 34816,
+            "strategy": {
+              "route": "distributed",
+              "unitSize": 128,
+              "workUnits": 256,
+              "slots": 17,
+              "participants": [
+                {
+                  "name": "Host",
+                  "slots": 12,
+                  "samples": 700,
+                  "transportMs": 7.492,
+                  "reliability": 1,
+                  "rate": 39617
+                },
+                {
+                  "name": "dekstop",
+                  "slots": 3,
+                  "samples": 174,
+                  "transportMs": 11.993,
+                  "reliability": 1,
+                  "rate": 25142
+                },
+                {
+                  "name": "Phone",
+                  "slots": 2,
+                  "samples": 150,
+                  "transportMs": 68.9,
+                  "reliability": 1,
+                  "rate": 38644
+                }
+              ],
+              "predictedMs": 3052.4032319743214,
+              "version": "finish-time-v1",
+              "selectionMs": 6.602400000003399,
+              "alternatives": [
+                {
+                  "route": "local",
+                  "predictedMs": 4251.931588058009,
+                  "slots": 15,
+                  "unitSize": 128
+                },
+                {
+                  "route": "distributed",
+                  "predictedMs": 3052.4032319743214,
+                  "slots": 17,
+                  "unitSize": 128
+                }
+              ],
+              "reason": "Predicted finish is at least 15% sooner on the selected browsers.",
+              "adjustments": []
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d",
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "tiles": 256,
+            "phases": {
+              "queueMs": {
+                "count": 256,
+                "sum": 11.975
+              },
+              "executionMs": {
+                "count": 256,
+                "sum": 49030.5
+              },
+              "transportEstimateMs": {
+                "count": 256,
+                "sum": 2912.874
+              },
+              "replyJsonMs": {
+                "count": 256,
+                "sum": 11.764
+              },
+              "verificationMs": {
+                "count": 256,
+                "sum": 489.868
+              },
+              "aggregationMs": {
+                "count": 256,
+                "sum": 0.758
+              },
+              "persistenceMs": {
+                "count": 256,
+                "sum": 952.994
+              },
+              "dispatchBytes": {
+                "count": 256,
+                "sum": 205753
+              },
+              "resultBytes": {
+                "count": 256,
+                "sum": 311993
+              }
+            },
+            "workers": [
+              {
+                "name": "Phone",
+                "slots": 2,
+                "tiles": 24,
+                "workerMs": 5890.3,
+                "timedTiles": 24,
+                "peakAssignments": 2,
+                "kernelSlotPercent": 75.808
+              },
+              {
+                "name": "dekstop",
+                "slots": 3,
+                "tiles": 47,
+                "workerMs": 8733.8,
+                "timedTiles": 47,
+                "peakAssignments": 3,
+                "kernelSlotPercent": 74.936
+              },
+              {
+                "name": "Host",
+                "slots": 12,
+                "tiles": 185,
+                "workerMs": 34406.4,
+                "timedTiles": 185,
+                "peakAssignments": 12,
+                "kernelSlotPercent": 73.802
+              }
+            ],
+            "rtt": [
+              {
+                "name": "Phone",
+                "rttMs": 68.9,
+                "slots": 2
+              },
+              {
+                "name": "dekstop",
+                "rttMs": 3.2,
+                "slots": 3
+              },
+              {
+                "name": "Host",
+                "rttMs": 0.9,
+                "slots": 12
+              }
+            ],
+            "reassignments": 0,
+            "persistence": {
+              "writes": 283,
+              "coalescedDispatches": 232
+            }
+          }
+        ],
+        "local16": [
+          {
+            "threads": 16,
+            "readyMs": 3128.7000000476837,
+            "computeMs": 48958.89999985695,
+            "tiles": 64,
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d"
+          },
+          {
+            "threads": 16,
+            "readyMs": 3155.100000023842,
+            "computeMs": 49187.899999022484,
+            "tiles": 64,
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d"
+          },
+          {
+            "threads": 16,
+            "readyMs": 3116.5,
+            "computeMs": 48498.2000002861,
+            "tiles": 64,
+            "statistics": {
+              "n": 32768,
+              "baseline": 20935,
+              "expanded": 9220
+            },
+            "hash": "87e3afa0f3547e31bf18b2725e4cd4f6922f71b32e3d016154a779f58867b07d"
+          }
+        ]
+      }
+    }
+  ],
+  "failures": [],
+  "devices": [
+    {
+      "name": "Phone",
+      "capability": {
+        "threads": 8,
+        "memoryGiB": 8,
+        "webgpu": "available",
+        "wasm": true,
+        "kind": "mobile"
+      },
+      "slotLimit": 2
+    },
+    {
+      "name": "dekstop",
+      "capability": {
+        "threads": 4,
+        "memoryGiB": 8,
+        "webgpu": "unavailable",
+        "wasm": true,
+        "kind": "computer"
+      },
+      "slotLimit": 3
+    },
+    {
+      "name": "Host",
+      "capability": {
+        "threads": 16,
+        "memoryGiB": 16,
+        "webgpu": "available",
+        "wasm": true,
+        "kind": "computer"
+      },
+      "slotLimit": 12
+    }
+  ]
+}
