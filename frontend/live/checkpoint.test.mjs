@@ -4,6 +4,8 @@ import { DatabaseSync } from "node:sqlite";
 import { decodeEnvelope, Replies, resources, taskPayload, taskReplyMatches, types } from "./wasimoff-wire.mts";
 import { measureTile, traceSpan } from "./render-timings.mts";
 import { renderStore } from "./render-store.mjs";
+import { benchmarkCatalog } from "./benchmark-catalog.mjs";
+import { fileURLToPath } from "node:url";
 import { acceptsTile, partition, renderParameters, tileInput } from "./mandelbrot.mjs";
 import { packTileBatch, unpackTileBatch } from "./tile-batch.mjs";
 import { slotPolicy } from "./capacity.mjs";
@@ -18,11 +20,42 @@ import { hostId } from "./host-pool.mjs";
 import { calibrateService, serviceSample } from "./strategy-calibration.mjs";
 import { gpuBenchmarkProfile, gpuCost, gpuTracePrefix, readGPUTiming } from "./gpu-policy.mjs";
 import { acceptsRay, defaultRay, rayInput, rayParameters } from "./ray-scene.mjs";
+import { acceptsVoxel, partitionVoxel, voxelInput, voxelParameters, voxelWindow } from "./voxel-world.mjs";
 
 const payload = (name, fields = {}) => ({ "@type": "wasimoff/" + name, ...fields });
 const response = (sequence, name) => decodeEnvelope(JSON.stringify({
   type: "Response", sequence, payload: payload(name),
 }));
+
+test("benchmark archive keeps strong, bounded and earlier verification sessions separate", async () => {
+  const frontend = fileURLToPath(new URL("../", import.meta.url));
+  const emptyRuntime = fileURLToPath(new URL("./benchmark-evidence/phase-5a", import.meta.url));
+  const reports = await benchmarkCatalog(frontend, emptyRuntime);
+  const early = reports.find((report) => report.session === "archive/phase-4b/gpu-paired-extended");
+  const full = reports.find((report) => report.session === "archive/phase-4c/mixed-recheck");
+  const bounded = reports.find((report) => report.session === "archive/phase-4c/mixed-bounded-recheck");
+  assert(early && full && bounded);
+  assert.equal(early.provenance.commit, null);
+  assert.notEqual(full.provenance.verification, bounded.provenance.verification);
+  const candidate = reports.find((report) => report.session === "archive/phase-5a/lab-strong");
+  assert(candidate?.provenance.commit);
+  assert.match(candidate.provenance.cohort, /One physical laptop/);
+});
+
+test("terrain policy bounds seeds and unique signed chunk coordinates and keeps probes private", () => {
+  const center = { x: -1, z: -1 };
+  const request = { seed: 0xffffffff, preset: "basin", chunks: voxelWindow(center, 2) };
+  const accepted = voxelParameters(request);
+  assert(accepted);
+  assert.equal(partitionVoxel(accepted).length, 25);
+  assert.deepEqual(partitionVoxel(accepted)[0], { ...center, number: 1 });
+  assert(acceptsVoxel(voxelInput(accepted, center)));
+  assert(!acceptsVoxel(voxelInput(accepted, center, 255)));
+  assert(!acceptsVoxel(voxelInput(accepted, { x: -2048, z: 0 })));
+  assert.equal(voxelParameters({ ...request, seed: 2 ** 32 }), null);
+  assert.equal(voxelParameters({ ...request, chunks: [center, center] }), null);
+  assert.equal(voxelParameters({ ...request, chunks: voxelWindow(center, 3) }), null);
+});
 
 test("ray task policy limits scene, geometry, sampling work and binary shape", () => {
   const high = { ...defaultRay, width: 1024, height: 640, samples: 64, depth: 8, tileSize: 96 };

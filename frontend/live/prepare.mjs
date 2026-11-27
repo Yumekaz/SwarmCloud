@@ -7,6 +7,7 @@ import { frontend, upstream, runtime, revision, loadKernel, hash } from "./confi
 import { fractalRef } from "./mandelbrot.mjs";
 import { simulationRef } from "./queue-simulation.mjs";
 import { rayRef } from "./ray-scene.mjs";
+import { voxelRef } from "./voxel-world.mjs";
 
 const head = execFileSync("git", ["rev-parse", "HEAD"], { cwd: upstream, encoding: "utf8" }).trim();
 if (head !== revision) throw new Error("Wasimoff checkout differs from the Phase 0 revision.");
@@ -38,10 +39,15 @@ for (const [name, reference] of [["mandelbrot", fractalRef], ["queue-simulation"
     mod.destroy();
   }
 }
-const rayFile = resolve(runtime, "ray-trace.wasm");
-execFileSync(process.execPath, [resolve(frontend, "node_modules/assemblyscript/bin/asc.js"), "live/ray-kernel.ts",
-  "--runtime", "stub", "--enable", "simd", "--use", "abort=", "--optimize", "--noAssert", "--outFile", rayFile], { cwd: frontend, stdio: "inherit" });
-if ("sha256:" + hash(await readFile(rayFile)) !== rayRef) throw new Error("Compiled ray tracer does not match the trusted hash.");
+for (const [source, name, ref, features] of [
+  ["ray-kernel", "ray-trace", rayRef, ["--enable", "simd"]],
+  ["voxel-kernel", "voxel-chunk", voxelRef, []],
+]) {
+  const wasm = resolve(runtime, name + ".wasm");
+  execFileSync(process.execPath, [resolve(frontend, "node_modules/assemblyscript/bin/asc.js"), "live/" + source + ".ts",
+    "--runtime", "stub", ...features, "--use", "abort=", "--optimize", "--noAssert", "--outFile", wasm], { cwd: frontend, stdio: "inherit" });
+  if ("sha256:" + hash(await readFile(wasm)) !== ref) throw new Error("Compiled " + name + " does not match the trusted hash.");
+}
 const vite = await import(pathToFileURL(resolve(upstream, "webprovider/node_modules/vite/dist/node/index.js")));
 const destination = resolve(runtime, "provider");
 await vite.build({

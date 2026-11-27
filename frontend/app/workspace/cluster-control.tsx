@@ -12,7 +12,7 @@ export function ClusterControl() {
   const [mode, setMode] = useState<"rename" | "create">("rename");
   const [name, setName] = useState("");
   const [problem, setProblem] = useState("");
-  if (path === "/workspace/live" || path.startsWith("/workspace/live/")) return null;
+  if (path === "/workspace/playground" || path === "/workspace/live" || path.startsWith("/workspace/live/")) return null;
 
   function changeMode(next: typeof mode) {
     setMode(next);
@@ -88,6 +88,7 @@ export function ClusterControl() {
 
 export function ConnectionStatus() {
   const path = usePathname();
+  if (path === "/workspace/playground") return <span className="live-tag">Playground</span>;
   if (path === "/workspace/live" || path.startsWith("/workspace/live/")) return <span className="live-tag">Live mode</span>;
   return <span className="workspace-connection"><i />Rehearsal</span>;
 }

@@ -63,6 +63,9 @@
 .console-cluster-select{display:flex;min-width:0;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted)}
 .console-cluster-select svg{flex:none;color:var(--cyan)}
 .console-cluster-select select{max-width:min(40vw,17rem);min-width:0;color:var(--ivory);background-color:var(--field);border:1px solid var(--line);padding:.3rem .55rem}
+@supports not (appearance:base-select){
+ .console-cluster-select select{padding-inline-end:1.55rem}
+}
 .console-connection{display:flex;align-items:center;gap:.37rem;margin-inline:.25rem;color:var(--muted);font-size:.76rem}
 .console-connection i,.console-device-row i{display:inline-block;flex:none;width:.42rem;height:.42rem;border-radius:50%;background:var(--console-scroll)}
 .console-connection[data-state="connected"] i,.console-device-row i[data-online="true"]{background:var(--cyan)}
@@ -220,7 +223,7 @@
  .console-shell .workspace-rail{grid-row:2;padding:.3rem .45rem max(.35rem,env(safe-area-inset-bottom));border-inline-end:0;border-top:1px solid var(--line);border-bottom:0;overflow:visible}
  .console-shell .workspace-rail-note,.console-shell .workspace-context-name{display:none}
  .console-shell .workspace-mode-switch{margin:.05rem .12rem}
- .console-shell .workspace-nav{grid-template-columns:repeat(5,minmax(0,1fr));margin:.15rem 0 0}
+ .console-shell .workspace-nav{grid-template-columns:repeat(6,minmax(0,1fr));margin:.15rem 0 0}
  .console-shell .workspace-nav a{flex-direction:column;gap:.23rem;font-size:clamp(.62rem,2.05vw,.74rem);padding-inline:0;min-height:2.6rem;justify-content:center}
  .console-shell .workspace-nav a[aria-current="page"]{box-shadow:inset 0 2px var(--cyan)}
  .console-shell .workspace-bar{min-height:3.15rem;grid-template-columns:minmax(0,1fr) auto}

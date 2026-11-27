@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { liveApi } from "../../live-client";
 import { rayScenes } from "../../../live/ray-scene.mjs";
 
-type Kind = "local" | "localCPU" | "localGPU" | "single" | "physical" | "heterogeneous" | "recovery";
+type Kind = "local" | "localCPU" | "localGPU" | "single" | "physical" | "heterogeneous" | "recovery" | "adaptive";
 type Trial = {
   readyMs: number;
   serviceMs?: number;
@@ -22,18 +22,22 @@ type Row = {
   runs: Record<string, Trial[] | undefined>;
 };
 type Report = {
-  mode: "baseline" | "physical" | "recovery";
+  mode: "baseline" | "physical" | "recovery" | "lab";
   created: string;
   suite?: string;
   paired?: boolean;
   host: { cpu: string; os: string };
   failures: string[];
   cases: Row[];
+  session: string;
+  source: "archive" | "workstation";
+  sourceLabel: string;
+  provenance: { commit: string | null; sourceState: string; verification: string; cohort: string };
 };
 
 const labels: Record<Kind, string> = {
   local: "Direct browser WASM", localCPU: "Direct browser CPU", localGPU: "Direct browser WebGPU",
-  single: "Single-device Wasimoff", physical: "Distributed CPU", heterogeneous: "Distributed CPU + WebGPU", recovery: "Disconnect test",
+  adaptive: "Adaptive", single: "Single-device Wasimoff", physical: "Distributed CPU", heterogeneous: "Distributed CPU + WebGPU", recovery: "Disconnect test",
 };
 const timings = [
   ["queueMs", "Broker queue"], ["executionMs", "Worker execution"], ["transportEstimateMs", "Transport estimate"],
@@ -54,7 +58,8 @@ function median(values: number[]) {
 
 export function BenchmarkComparisons() {
   const [reports, setReports] = useState<Report[] | null>(null);
-  const [caseId, setCase] = useState("full-64");
+  const [caseId, setCase] = useState("");
+  const [sessionId, setSession] = useState("");
   const [problem, setProblem] = useState("");
   const [refresh, setRefresh] = useState(0);
   useEffect(() => {
@@ -65,41 +70,24 @@ export function BenchmarkComparisons() {
     return () => controller.abort();
   }, [refresh]);
 
-  const complete = (reports ?? []).filter((report) => !report.failures.length);
-  const available = new Map(complete.flatMap(({ cases }) => cases.map(({ settings }) => [settings.id, settings])));
+  const session = reports?.find((report) => report.session === sessionId) ?? reports?.[0];
+  const available = new Map(session?.cases.map(({ settings }) => [settings.id, settings]));
   const id = available.has(caseId) ? caseId : available.keys().next().value;
   const settings = id && available.get(id);
   const queue = settings && settings.kind === "queue-risk";
-  const typedCPU = queue || settings && settings.kind === "ray-trace";
-  const paired = typedCPU && complete.some(({ mode, cases }) => mode === "physical" && cases.some((row) => row.settings.id === id));
-  const baselineId = id?.replace(/-recheck$/, "");
-  const baseline = complete.filter((report) => report.mode === "baseline" && report.cases.some((row) => row.settings.id === baselineId))
-    .sort((a, b) => b.created.localeCompare(a.created))[0];
-  const groups = complete.filter((report) => report.mode !== "baseline" || report === baseline).flatMap((report) => {
-    const row = report.cases.find((candidate) => candidate.settings.id === (report.mode === "baseline" ? baselineId : id));
-    if (!row) return [];
-    const directCPU = typedCPU && Object.entries(row.runs).filter(([key, trials]) => /^local\d+$/.test(key) && trials?.length)
-      .sort(([a], [b]) => Number(b.slice(5)) - Number(a.slice(5)))[0]?.[0];
-    return Object.entries(row.runs).flatMap(([key, rows]) => {
-        const kind = key === directCPU ? "localCPU" : key;
-        if (!Object.hasOwn(labels, kind) || (typedCPU && key === "local" && directCPU) || (paired && report.mode === "baseline" && kind !== "single")) return [];
-        const samples = (rows ?? []).filter((trial) => Number.isFinite(trial.readyMs) && trial.readyMs > 0);
-        if (!samples.length) return [];
-        const names = [...new Set(samples.flatMap((trial) => trial.workers?.map(({ name }) => name) ?? []))];
-        return [{ kind: kind as Kind, report, samples, names, time: median(samples.map(({ readyMs }) => readyMs)) }];
-    });
+  const row = session?.cases.find(({ settings }) => settings.id === id);
+  const groups = Object.entries(row?.runs ?? {}).flatMap(([key, rows]) => {
+    const kind = /^local\d+$/.test(key) ? "localCPU" : key;
+    if (!session || !Object.hasOwn(labels, kind)) return [];
+    const samples = (rows ?? []).filter((trial) => Number.isFinite(trial.readyMs) && trial.readyMs > 0);
+    if (!samples.length) return [];
+    const names = [...new Set(samples.flatMap((trial) => trial.workers?.filter(({ tiles }) => tiles > 0).map(({ name }) => name) ?? []))];
+    return [{ key, kind: kind as Kind, report: session, samples, names, time: median(samples.map(({ readyMs }) => readyMs)) }];
   }).sort((a, b) => Object.keys(labels).indexOf(a.kind) - Object.keys(labels).indexOf(b.kind));
   const longest = Math.max(1, ...groups.flatMap(({ samples }) => samples.map(({ readyMs }) => readyMs)));
-  const single = groups.find(({ kind }) => kind === "single");
-  const direct = groups.find(({ kind }) => kind === "local" || kind === "localCPU");
-  const comparable = (group: (typeof groups)[number]) => single && settings &&
-    group.report.host.cpu === single.report.host.cpu && group.report.host.os === single.report.host.os &&
-    group.samples.every(({ hash }) => hash === single.samples[0].hash);
   const repeated = groups.filter((group) => group.kind !== "recovery" && group.samples.length >= 2);
-  const sessions = [...new Set(repeated.map(({ report }) => report))].sort((a, b) =>
-    Number(Boolean(b.paired)) - Number(Boolean(a.paired)) || b.created.localeCompare(a.created));
-  const cohort = sessions.map((report) => repeated.filter((group) => group.report === report))
-    .find((rows) => rows.length >= 2 && rows.every(({ samples }) => samples.every(({ hash }) => Boolean(hash) && hash === rows[0].samples[0].hash)));
+  const cohort = session && session.failures.length === 0 && repeated.every(({ samples }) =>
+    samples.every(({ hash }) => Boolean(hash) && hash === repeated[0]?.samples[0].hash)) ? repeated : [];
   const [winner, runnerUp] = cohort?.toSorted((a, b) => a.time - b.time) ?? [];
   const spread = winner ? winner.samples.map(({ readyMs }) => readyMs) : [];
   const failed = (reports ?? []).reduce((sum, report) => sum + report.failures.length, 0);
@@ -107,6 +95,17 @@ export function BenchmarkComparisons() {
     <div className="deck-bar"><h2 id="benchmark-title">Benchmark comparison</h2>
       <button className="workspace-button" type="button" onClick={() => setRefresh((n) => n + 1)}>Refresh results</button></div>
     {problem && <p className="workspace-inline-note" role="alert">{problem}</p>}
+    {session && <div className="benchmark-settings">
+      <label className="workspace-field">Benchmark session<select value={session.session} onChange={(event) => { setSession(event.target.value); setCase(""); }}>
+        {reports?.map((report) => <option key={report.session} value={report.session}>
+          {report.source === "archive" ? "Archive" : "Workstation"} · {report.sourceLabel} · {report.created.slice(0, 10)}
+        </option>)}
+      </select></label>
+      <p>{session.host.cpu.trim()} · {session.host.os} · {session.provenance.cohort}<br />
+        {session.provenance.verification} · Commit {session.provenance.commit?.slice(0, 12) ?? "unrecorded"}
+        {session.provenance.sourceState === "dirty" && " (working-tree changes)"}</p>
+    </div>}
+    {session && session.failures.length > 0 && <p className="workspace-inline-note" role="status">Incomplete session. Completed observations remain visible without a winner.</p>}
     {!settings ? !problem && <p className="render-empty" role="status">{reports === null ? "Loading recorded benchmarks…" : "Completed benchmark reports appear here after a run."}</p> : <>
       <div className="benchmark-settings">
         <label className="workspace-field">Test case<select value={id} onChange={(event) => setCase(event.target.value)}>
@@ -136,7 +135,7 @@ export function BenchmarkComparisons() {
           const { kind, samples, names, time } = group;
           const duration = samples.map(({ readyMs }) => readyMs);
           const completed = samples[0].recovery;
-          return <li key={kind + group.report.created + names.join(",")} data-winner={group === winner || undefined}>
+          return <li key={group.key} data-winner={group === winner || undefined}>
             <div className="benchmark-main"><strong>{configuration(kind, samples, names)}</strong>
               <strong>{time.toFixed(1)} ms</strong></div>
             <div className="benchmark-distribution" aria-hidden="true">
@@ -147,10 +146,6 @@ export function BenchmarkComparisons() {
             <small>{samples.length} {samples.length === 1 ? "trial" : "trials"} · {Math.min(...duration).toFixed(1)}–{Math.max(...duration).toFixed(1)} ms
               {" · " + (settings.kind === "queue-risk" ? `${Math.round(settings.replications * 1000 / time).toLocaleString()} replications/s` : `${Math.round(settings.width * settings.height * 1000 / time).toLocaleString()} pixels/s`)}
             </small>
-            {(kind === "physical" || kind === "heterogeneous") && comparable(group) && single && <small>
-              {(single.time / time).toFixed(2)}× vs single-device Wasimoff{single.report !== group.report ? " (separate session)" : ""}
-              {direct && comparable(direct) && ` · ${(direct.time / time).toFixed(2)}× vs direct CPU${direct.report !== group.report ? " (separate session)" : ""}`}
-            </small>}
             {names.length > 0 && <small>{names.map((name) => name + " " +
               samples.reduce((sum, trial) => sum + (trial.workers?.find((worker) => worker.name === name)?.tiles ?? 0), 0) + (queue ? " batches" : " tiles")).join(" · ")}</small>}
             {kind === "heterogeneous" && <small>{samples.reduce((sum, trial) => sum + (trial.backends?.gpu ?? 0), 0)} GPU batches across these trials</small>}
@@ -168,6 +163,6 @@ export function BenchmarkComparisons() {
         })}
       </ul>
     </>}
-    {failed > 0 && <p className="workspace-inline-note">{failed} failed {failed === 1 ? "run" : "runs"} retained in the source reports and excluded from comparisons.</p>}
+    {failed > 0 && <p className="workspace-inline-note">{failed} failed {failed === 1 ? "run" : "runs"} recorded across sessions.</p>}
   </section>;
 }

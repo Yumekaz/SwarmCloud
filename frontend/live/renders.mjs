@@ -10,6 +10,7 @@ import { hostId } from "./host-pool.mjs";
 import { accelerationModes, readGPUTiming } from "./gpu-policy.mjs";
 import { simulationRef, simulationArgs, simulationParameters, partitionSimulation, simulationInput,
   emptyStatistics, advanceStatistics, countOutcomes } from "./queue-simulation.mjs";
+import { partitionVoxel, voxelArgs, voxelBytes, voxelColumnBytes, voxelEdge, voxelInput, voxelParameters, voxelRef } from "./voxel-world.mjs";
 
 const deadlineMs = 90_000;
 const tileDeadlineMs = 14_000;
@@ -31,6 +32,8 @@ const workloads = new Map([
     parameters: simulationParameters, partition: partitionSimulation, input: simulationInput, bytes: ({ count }) => count }],
   ["ray-trace", { name: "3D path trace", unit: "tile", units: "tiles", ref: rayRef, args: rayArgs,
     parameters: rayParameters, partition: partitionRay, input: rayInput, bytes: (task) => task.width * task.height * 4 }],
+  ["voxel-chunk", { name: "SwarmCraft terrain window", unit: "chunk", units: "chunks", ref: voxelRef, args: voxelArgs,
+    parameters: voxelParameters, partition: partitionVoxel, input: voxelInput, bytes: () => voxelBytes }],
 ]);
 
 function expectedCount(input, x, y) {
@@ -49,7 +52,7 @@ function expectedCount(input, x, y) {
   return cap;
 }
 
-function verifyOutput(message, request, verifySimulation, verifyRay, strong) {
+function verifyOutput(message, request, verifiers, strong) {
   const { task, worker, brokerTask } = request;
   const { job, model } = request.run;
   const raw = message.ok?.stdout;
@@ -64,6 +67,20 @@ function verifyOutput(message, request, verifySimulation, verifyRay, strong) {
   if (counts.toString("base64") !== raw || counts.length !== expectedBytes) {
     throw new InvalidTile("Unexpected tile output size.");
   }
+  if (job.kind === "voxel-chunk") {
+    const samples = new Set();
+    const columns = voxelEdge ** 2;
+    while (samples.size < (strong ? 4 : 2)) samples.add(randomInt(columns));
+    for (let column = 0; column < columns; column++) {
+      const from = column * voxelColumnBytes;
+      if ((counts[from] & 15) !== 1) throw new InvalidTile("Terrain column has an invalid floor.");
+      if (samples.has(column) && !counts.subarray(from, from + voxelColumnBytes)
+        .equals(verifiers.voxel(voxelInput(job.parameters, task, column), voxelColumnBytes))) {
+        throw new InvalidTile("Terrain column did not match trusted replay.");
+      }
+    }
+    return { counts };
+  }
   if (job.kind === "ray-trace") {
     const pixels = task.width * task.height;
     for (let i = 3; i < counts.length; i += 4) if (counts[i] !== 255) throw new InvalidTile("Invalid ray-trace alpha channel.");
@@ -71,7 +88,7 @@ function verifyOutput(message, request, verifySimulation, verifyRay, strong) {
     while (probes.size < Math.min(pixels, strong ? 3 : 1)) probes.add(randomInt(pixels));
     for (const pixel of probes) {
       const probe = { x: task.x + pixel % task.width, y: task.y + Math.floor(pixel / task.width), width: 1, height: 1 };
-      if (!counts.subarray(pixel * 4, pixel * 4 + 4).equals(verifyRay(rayInput(job.parameters, probe), 4))) {
+      if (!counts.subarray(pixel * 4, pixel * 4 + 4).equals(verifiers.ray(rayInput(job.parameters, probe), 4))) {
         throw new InvalidTile("Path tracing pixel did not match trusted replay.");
       }
     }
@@ -84,7 +101,7 @@ function verifyOutput(message, request, verifySimulation, verifyRay, strong) {
     const samples = new Set([randomInt(task.count)]);
     if (strong) while (samples.size < 2) samples.add(randomInt(task.count));
     for (const sample of samples) {
-      const local = verifySimulation(simulationInput(job.parameters, { first: task.first + sample, count: 1 }), 1);
+      const local = verifiers.simulation(simulationInput(job.parameters, { first: task.first + sample, count: 1 }), 1);
       if (counts[sample] !== local[0]) throw new InvalidTile("Simulation batch failed its sampled correctness check.");
     }
     return { counts, outcomes };
@@ -132,12 +149,13 @@ async function auditOutput(audit, request, counts) {
   return ms(replay.elapsedMs);
 }
 
-export function makeRenders({ store, brokers, changed, workerPool, projectCapacity, host, referenceRunning, verifySimulation, verifyRay,
+export function makeRenders({ store, brokers, changed, workerPool, projectCapacity, host, referenceRunning, verifySimulation, verifyRay, verifyVoxel,
   audit, workerResult, eligible, strong = true,
   batchDispatch = process.env.SWARMCLOUD_RENDER_BATCH !== "0" }) {
   const active = new Map();
   const waiting = new Map(store.waiting().map((job) => [job.cluster, job]));
   const requests = new Map();
+  const verifiers = { simulation: verifySimulation, ray: verifyRay, voxel: verifyVoxel };
   let closing = false;
 
   function event(job, kind, text, extra = {}) {
@@ -280,7 +298,7 @@ export function makeRenders({ store, brokers, changed, workerPool, projectCapaci
         token = request.token;
         const receivedAt = request.receivedAt;
         const checkedAt = performance.now();
-        output = verifyOutput(message, request, verifySimulation, verifyRay, strong);
+        output = verifyOutput(message, request, verifiers, strong);
         // Select after receipt so browser workers cannot predict a trusted replay.
         const audited = strong && randomInt(100) < 5;
         const auditMs = audited ? await auditOutput(audit, request, output.counts) : null;
@@ -349,7 +367,7 @@ export function makeRenders({ store, brokers, changed, workerPool, projectCapaci
         workerMs: workerMs ?? 0, timedTiles: workerMs === null ? 0 : 1 });
     }
     const persistenceStart = performance.now();
-    if (!persist(next, event(job, "return", `${model.unit === "tile" ? "Tile" : "Batch"} ${task.number} returned by ${worker.name}.`, {
+    if (!persist(next, event(job, "return", `${model.unit[0].toUpperCase() + model.unit.slice(1)} ${task.number} returned by ${worker.name}.`, {
       worker: worker.id, tile: task.number, workerMs, backend,
     }), { number: task.number, counts: output.counts, token, worker: worker.id })) throw new Error("Work unit lease expired or was superseded.");
     timing.persistenceMs = ms(performance.now() - persistenceStart);
@@ -515,6 +533,7 @@ export function makeRenders({ store, brokers, changed, workerPool, projectCapaci
       if (!model) throw problem(400, "Choose a supported workload.");
       const strategy = input.strategy ?? "fixed";
       if (!["fixed", "adaptive", "local"].includes(strategy)) throw problem(400, "Choose a supported execution strategy.");
+      if (kind === "voxel-chunk" && strategy !== "fixed") throw problem(400, "Terrain placement is selected by the playground.");
       const acceleration = input.acceleration ?? "cpu";
       if (!accelerationModes.includes(acceleration) || (kind !== "queue-risk" && acceleration !== "cpu")) {
         throw problem(400, "Choose an accelerator supported by this workload.");
@@ -529,7 +548,8 @@ export function makeRenders({ store, brokers, changed, workerPool, projectCapaci
       if (strategy !== "fixed" && !planned) throw problem(400, "No execution plan fits the parameters and available capacity.");
       const parameters = planned?.parameters ?? model.parameters(input);
       if (!parameters) throw problem(400, kind === "queue-risk" ? "Choose valid simulation parameters within the replication and batch limits."
-        : "Choose a supported scene, resolution and partition within the render limits.");
+        : kind === "voxel-chunk" ? "Choose a valid seed, preset and up to 25 distinct terrain chunks."
+          : "Choose a supported scene, resolution and partition within the render limits.");
       const slots = planned?.decision.slots ?? available;
       if (!slots) throw problem(409, "Start sharing on a browser first.");
       const tiles = model.partition(parameters).map((item) => ({
@@ -539,7 +559,7 @@ export function makeRenders({ store, brokers, changed, workerPool, projectCapaci
         total: tiles.length, completed: 0, reassignments: 0, elapsedMs: 0, finishedAt: null, error: null, contributors: [], tiles,
         durable: true, persistence: { writes: 1, coalescedDispatches: 0 }, peakAssignments: {}, lossesByWorker: {}, backends: { cpu: 0, gpu: 0 } };
       if (acceleration !== "cpu" && (strategy === "fixed" || planned?.decision.allowGPU)) job.acceleration = acceleration;
-      job.costProfile = costProfile(kind, parameters, tiles, planned?.decision.route ?? "distributed",
+      if (kind !== "voxel-chunk") job.costProfile = costProfile(kind, parameters, tiles, planned?.decision.route ?? "distributed",
         planned?.decision.participants ?? workers.filter((entry) => entry.slots > 0));
       if (planned) job.strategy = planned.decision;
       if (kind === "queue-risk") job.statistics = emptyStatistics();

@@ -74,9 +74,14 @@ export type RenderTile = {
   timing?: import("../live/render-timings.mts").TileTimings;
 } & ({ x: number; y: number; width: number; height: number } | { first: number; count: number; outcomes?: SimulationPoint });
 export type RenderDetail = RenderSummary & { tiles: RenderTile[] };
+export type TerrainTile = Omit<Extract<RenderTile, { x: number }>, "y" | "width" | "height"> & { z: number };
+export type TerrainDetail = Omit<RenderSummary, "kind" | "parameters"> & {
+  kind: "voxel-chunk"; parameters: import("../live/voxel-world.mjs").VoxelParameters; tiles: TerrainTile[];
+};
 export type LiveSnapshot = {
   cluster: LiveCluster; broker: "standby" | "running"; workers: LiveWorker[]; events: LiveEvent[];
   running: boolean; referenceRunning: boolean; renders: RenderSummary[]; currentRender: RenderDetail | null;
+  terrain?: TerrainDetail | null;
 };
 export type DeviceStatus = Omit<LiveWorker, "id" | "capability"> & { cluster: string };
 
