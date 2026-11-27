@@ -3,7 +3,6 @@
   --panel: #0c151a;
   --topbar: #090f12;
   --line: #293a43;
-  --chart-grid: rgb(123 197 216 / .14);
   --route: #5a93a4;
   --warning: #e8bb90;
   --workspace-art: url("/images/network-field-dark.webp");
@@ -17,7 +16,6 @@
   --panel: #e8eef1;
   --topbar: #dfe6e9;
   --line: #a9bcc5;
-  --chart-grid: rgb(46 96 115 / .19);
   --route: #456e81;
   --warning: #874721;
   --workspace-art: url("/images/network-field-light.webp");
@@ -171,30 +169,14 @@
   position: relative;
   isolation: isolate;
   height: clamp(20rem, 30.5vw, 26rem);
-  background: var(--field);
+  background: var(--field) var(--workspace-art) center / cover no-repeat;
 }
-.network-field__art, .network-field::after, .network-field__lines {
+.network-field__lines {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   pointer-events: none;
-}
-.network-field__art {
-  z-index: -2;
-  background: var(--workspace-art) center / cover no-repeat;
-}
-.network-field::after {
-  content: "";
-  z-index: -1;
-  background:
-    radial-gradient(ellipse at 50% 48%, transparent 40%, color-mix(in srgb, var(--field) 62%, transparent) 97%),
-    radial-gradient(var(--chart-grid) .68px, transparent 1px) 1px 1px / 21px 21px;
-}
-.map-contour {
-  stroke: var(--route);
-  stroke-opacity: .42;
-  stroke-dasharray: 1 7;
 }
 .map-route {
   stroke: var(--route);
@@ -213,23 +195,9 @@
   stroke-dasharray: .085 .915;
 }
 .map-arrival {
+  --signal-width: 2.45rem;
+  --signal-height: .78rem;
   position: absolute;
-  inset: -2px auto auto -2px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--ivory);
-  box-shadow: 0 0 7px var(--cyan);
-  opacity: 0;
-  pointer-events: none;
-}
-.map-arrival::after {
-  content: "";
-  position: absolute;
-  inset: 1px 2px auto auto;
-  width: 1.45rem;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan));
 }
 .network-field[data-running] [data-working] .map-packet {
   display: initial;
@@ -272,7 +240,7 @@
   border-radius: 50%;
   transform: scale(1.32);
   border-color: var(--cyan);
-  box-shadow: 0 0 0 6px color-mix(in srgb, var(--cyan) 13%, transparent);
+  outline: 6px solid color-mix(in srgb, var(--cyan) 13%, transparent);
 }
 .map-node__anchor img { width: 70%; height: auto; }
 .map-node__wake {

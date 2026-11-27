@@ -7,7 +7,8 @@ import { pointAt, type Curve } from "./tile-choreography";
 
 type Point = { x: number; y: number };
 type Navigation = { path: string; origin: Point | null; compact: boolean; animate: boolean; expires: number };
-const Entry = createContext<((href: string, pointer: boolean) => void) | null>(null);
+type Trigger = { pointer: boolean; source: HTMLElement };
+const Entry = createContext<((href: string, trigger: Trigger | null) => void) | null>(null);
 const isWorkspace = (path: string) => path === "/workspace" || path.startsWith("/workspace/");
 const motionAllowed = () => !document.hidden && !matchMedia("(prefers-reduced-motion: reduce), (update: slow)").matches;
 
@@ -15,8 +16,9 @@ function visible(point: Point) {
   return point.x > 0 && point.x < innerWidth && point.y > 0 && point.y < innerHeight;
 }
 
-function anchor(): Point | null {
-  const node = document.querySelector("[data-network-origin]")?.getBoundingClientRect();
+function anchor(trigger?: HTMLElement): Point | null {
+  const source = trigger?.closest("[data-signal-scope]")?.querySelector("[data-signal-source]");
+  const node = (source ?? document.querySelector("[data-network-origin]"))?.getBoundingClientRect();
   if (node) {
     const point = { x: node.left + node.width / 2, y: node.top + node.height / 2 };
     return visible(point) ? point : null;
@@ -65,14 +67,14 @@ function frames(point: (t: number) => Point) {
 
 export function NetworkLink({ href, onClick, onNavigate, ...props }: Omit<ComponentProps<typeof Link>, "href"> & { href: string }) {
   const prepare = useContext(Entry);
-  const pointer = useRef(false);
+  const trigger = useRef<Trigger | null>(null);
   return (
     <Link {...props} href={href} onClick={(event) => {
-      pointer.current = event.detail > 0;
+      trigger.current = { pointer: event.detail > 0, source: event.currentTarget };
       onClick?.(event);
     }} onNavigate={(event) => {
-      prepare?.(href, pointer.current);
-      pointer.current = false;
+      prepare?.(href, trigger.current);
+      trigger.current = null;
       onNavigate?.(event);
     }} />
   );
@@ -83,15 +85,15 @@ export function Arrival({ children }: { children: ReactNode }) {
   const pending = useRef<Navigation | null>(null);
   const signal = useRef<HTMLSpanElement>(null);
 
-  function prepare(href: string, pointer: boolean) {
+  function prepare(href: string, trigger: Trigger | null) {
     const target = new URL(href, location.href).pathname;
     if (isWorkspace(target) === isWorkspace(path)) return;
-    const animate = pointer && motionAllowed();
+    const animate = Boolean(trigger?.pointer) && motionAllowed();
     const physicalPixels = innerWidth * innerHeight * (devicePixelRatio || 1) ** 2;
     const overloaded = document.querySelector('[data-quality="balanced"], [data-quality="low"]');
     pending.current = {
       path: target,
-      origin: animate ? anchor() : null,
+      origin: animate ? anchor(trigger?.source) : null,
       compact: physicalPixels > 1_600_000 || Boolean(overloaded),
       animate,
       expires: performance.now() + 1500,
@@ -169,7 +171,7 @@ export function Arrival({ children }: { children: ReactNode }) {
   return (
     <Entry.Provider value={prepare}>
       {children}
-      <span className="route-signal" ref={signal} aria-hidden="true" />
+      <span className="route-signal signal-sprite" ref={signal} aria-hidden="true" />
     </Entry.Provider>
   );
 }

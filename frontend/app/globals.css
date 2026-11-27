@@ -51,29 +51,21 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.signal-sprite {
+  --signal-width: 4.75rem;
+  --signal-height: 1.5rem;
+  inset: calc(var(--signal-height) * -.5) auto auto calc(var(--signal-width) * -.85);
+  width: var(--signal-width);
+  height: var(--signal-height);
+  background: url("/images/swarm-signal.webp") center top / 100% 200% no-repeat;
+  opacity: 0;
+  transform-origin: 85% 50%;
+  pointer-events: none;
+}
+:root[data-theme="light"] .signal-sprite { background-position: center bottom; }
 .route-signal {
   position: fixed;
   z-index: 50;
-  top: -4px;
-  left: -4px;
-  width: 8px;
-  height: 8px;
-  border: 1px solid var(--cyan);
-  border-radius: 50%;
-  opacity: 0;
-  background: var(--ivory);
-  box-shadow: 0 0 10px var(--cyan);
-  pointer-events: none;
-}
-.route-signal::after {
-  content: "";
-  position: absolute;
-  right: 4px;
-  top: 2px;
-  width: 3rem;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan));
 }
 
 @media (prefers-reduced-motion: reduce) {

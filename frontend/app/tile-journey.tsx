@@ -195,7 +195,7 @@ export function TileJourney() {
           <p className="story-label">The journey of tile 06</p>
           <span className="lab-tag"><i /> Simulation</span>
         </header>
-        <div className="tile-film__scene">
+        <div className="tile-film__scene" data-signal-scope>
           <div className="tile-film__caption">
             <p className="tile-film__chapter">{step.label}</p>
             <h2>{step.title}</h2>
@@ -204,7 +204,7 @@ export function TileJourney() {
           </div>
           <div className="tile-film__stage" ref={stage} aria-hidden="true" data-assembled="false" data-offline="false">
             <canvas ref={canvas} className="tile-film__routes" />
-            <div className="tile-film__sheet">
+            <div className="tile-film__sheet" data-signal-source>
               {Array.from({ length: 9 }, (_, i) => (
                 <div key={i} className={i === 5 ? "tile-film__cell tile-film__socket" : "tile-film__cell"}
                   style={{ "--col": i % 3 - 1, "--row": Math.floor(i / 3) - 1, backgroundPosition: `${i % 3 * 50}% ${Math.floor(i / 3) * 50}%` } as CSSProperties} />

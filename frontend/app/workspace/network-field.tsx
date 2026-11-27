@@ -46,12 +46,7 @@ export function NetworkField() {
             <span className="workspace-mode"><span /> Local rehearsal</span>
           </div>
           <div className="network-field" data-running={running && !session.paused ? "" : undefined}>
-            <div className="network-field__art" aria-hidden="true" />
             <svg className="network-field__lines" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true">
-              {[14, 22, 32, 42].map((radius) => (
-                <ellipse key={radius} cx="50" cy="53" rx={radius} ry={radius * .58}
-                  className="map-contour" transform="rotate(-9 50 53)" vectorEffect="non-scaling-stroke" />
-              ))}
               {devices.map(({ id }) => {
                 const working = simulation.tiles.some((tile) => tile.device === id && tile.state === "running");
                 const offline = simulation.retired.includes(id);
@@ -62,7 +57,7 @@ export function NetworkField() {
                 </g>;
               })}
             </svg>
-            {devices.map(({ id }) => <span key={id} className="map-arrival" data-entry-marker={id} aria-hidden="true" />)}
+            {devices.map(({ id }) => <span key={id} className="map-arrival signal-sprite" data-entry-marker={id} aria-hidden="true" />)}
             {(["host", ...devices.map(({ id }) => id)] as const).map((id) => {
               const name = id === "host" ? "Local browser" : devices.find((item) => item.id === id)?.name;
               return (

@@ -6,7 +6,7 @@ The landing page combines the Phase 1A hero with the Phase 1B product story. The
 
 The workspace is directly available at `/workspace`, with separate routes for workloads and activity. Its map, tile queue, and event log read the same browser-local rehearsal. Run the example and disconnect the example desktop to see a tile reassign. The workspace keeps the current run while you move among these routes and clears it on refresh or exit. The live broker status remains offline.
 
-Entry opens the route without waiting for an animation. After a pointer-initiated route change, a signal travels from the public cloud's junction to the local browser node, then splits along the three example worker links. High-density displays and the hero's lower quality tiers start the effect at the local node. Keyboard entry, direct loads, history, and reduced motion use immediate navigation. Escape stops the decorative signal.
+Entry opens the route without waiting for an animation. After a pointer-initiated route change, a signal travels from the public cloud's junction or the story's completed image to the local browser node, then splits along the three example worker links. High-density displays and the hero's lower quality tiers start the effect at the local node. Keyboard entry, direct loads, history, and reduced motion use immediate navigation. Escape stops the decorative signal. Both themes use one small WebP sprite for the moving glow.
 
 The topology uses two WebP textures under `public/images` for its dark and light themes. The built-in image generator created both from the public cloud as a style reference. Only the active map texture is requested. The nodes, route geometry, and state are rendered separately.
 
