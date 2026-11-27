@@ -63,6 +63,9 @@
 .console-cluster-select{display:flex;min-width:0;align-items:center;gap:.5rem;font-size:.8rem;color:var(--muted)}
 .console-cluster-select svg{flex:none;color:var(--cyan)}
 .console-cluster-select select{max-width:min(40vw,17rem);min-width:0;color:var(--ivory);background-color:var(--field);border:1px solid var(--line);padding:.3rem .55rem}
+@supports not (appearance:base-select){
+ .console-cluster-select select{padding-inline-end:1.55rem}
+}
 .console-connection{display:flex;align-items:center;gap:.37rem;margin-inline:.25rem;color:var(--muted);font-size:.76rem}
 .console-connection i,.console-device-row i{display:inline-block;flex:none;width:.42rem;height:.42rem;border-radius:50%;background:var(--console-scroll)}
 .console-connection[data-state="connected"] i,.console-device-row i[data-online="true"]{background:var(--cyan)}

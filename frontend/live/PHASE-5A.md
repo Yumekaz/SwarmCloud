@@ -54,11 +54,12 @@ Source landmarks are [gateway routing](server.mjs), [worker protocol](worker-soc
 | Second candidate Windows run saw the verified handoff but timed out waiting for all background prefetch counters to reach zero. | Bound the CI renderer to a two-chunk view. Assert completion of the interrupted job, then close the world and verify the broker is released. The test no longer uses completion of unrelated background streaming as proof of recovery. |
 | Parallel manual QA on a fixed port exposed an isolated test reading the wrong gateway's HTTP response. | Require readiness through the specific child process's IPC connection. A bind error now terminates that child with a clear diagnostic. |
 | Performance highlighted earlier results while omitting later verification rounds. | Use one session per chart. Load earlier, full and bounded policy sessions and the archived laptop study. Old records without exact revisions say “unrecorded.” No cross-session winner is shown. |
+| Firefox's CSS select arrow could overlap the cluster name. | Reserve end padding in the fallback select. |
 | No first-party license or served font notices. | Applied approved MIT license for Yumekaz. Added supplied font notices and a component-level redistribution review. |
 
 The local evidence root is .live/phase-5a. It contains screenshots, test logs and temporary fixture data. Keep raw credentials, invites, databases and local evidence private.
 
-Local checks covered the production build, type generation, 19 unit tests, admission and lifecycle, rendering, gameplay, hardware WebGPU and injected CPU fallback. A separate Chrome pass checked 13 routes in two themes at four widths (104 checks). A four-cycle gameplay teardown test returned to zero child frames every time. The parent renderer heap after explicit GC rose from 5.68 MiB after the first close to 6.03 MiB after the fourth. This short check cannot establish long-run memory stability or account for GPU memory.
+Local checks covered the production build, type generation, 19 unit tests, admission and lifecycle, rendering, gameplay, hardware WebGPU and injected CPU fallback. A separate Chrome pass checked 13 routes in two themes at four widths (104 checks). The HTTPS guest and loopback operator split passed without physical guests. Firefox 148 exercised reduced-motion entry, the live network and benchmark sessions at phone width. A four-cycle gameplay teardown test returned to zero child frames every time. The parent renderer heap after explicit GC rose from 5.68 MiB after the first close to 6.03 MiB after the fourth. This short check cannot establish long-run memory stability or account for GPU memory.
 
 ## Crossover and cost results
 
