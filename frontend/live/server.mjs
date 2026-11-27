@@ -1,7 +1,8 @@
+import { benchmarkCatalog } from "./benchmark-catalog.mjs";
 import { createServer, request } from "node:http";
 import { createServer as createHttpsServer } from "node:https";
 import { randomUUID, timingSafeEqual } from "node:crypto";
-import { readFile, readdir, stat, writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import next from "next";
 import QRCode from "qrcode";
@@ -341,40 +342,7 @@ async function api(req, res, path, requestOrigin) {
     res.writeHead(200, { "Content-Type": "application/wasm", "Cache-Control": "no-store" });
     return res.end(path === "/benchmark/kernel" ? fractal : guestKernels.get(path.slice("/benchmark".length)));
   }
-  if (path === "/benchmark/reports" && req.method === "GET") {
-    const directory = resolve(runtime, "benchmarks");
-    const names = await readdir(directory).catch((error) => {
-      if (error.code === "ENOENT") return [];
-      throw error;
-    });
-    const reports = [];
-    for (const name of names.filter((item) => /^(baseline|physical|recovery)(-[a-z0-9-]+)?\.json$/.test(item)).sort().slice(0, 8)) {
-      const file = resolve(directory, name);
-      try {
-        if ((await stat(file)).size > 512 * 1024) continue;
-        const result = JSON.parse(await readFile(file, "utf8"));
-        if (result.schema === 1 && result.kernel === fractalRef && Array.isArray(result.cases)) reports.push(result);
-      } catch (error) {
-        console.warn("Could not load benchmark report:", name, error.code || error.name);
-      }
-    }
-    for (const [directory, suite, trusted, names] of [
-      ["phase-4b", "webgpu", simulationRef, ["gpu-baseline", "gpu-physical", "gpu-paired-extended"]],
-      ["phase-4d", "ray-trace", rayRef, ["baseline", "physical"]],
-    ]) for (const name of names) {
-      const file = resolve(runtime, directory, name + ".json");
-      try {
-        if ((await stat(file)).size > 512 * 1024) continue;
-        const result = JSON.parse(await readFile(file, "utf8"));
-        if (result.schema !== 1 || result.kernel !== trusted || result.suite !== suite || !Array.isArray(result.cases)) continue;
-        if (name === "gpu-paired-extended") result.cases = result.cases.map((row) => ({ ...row, settings: { ...row.settings, id: row.settings.id + "-recheck" } }));
-        reports.push(result);
-      } catch (error) {
-        if (error.code !== "ENOENT") console.warn("Could not load benchmark report:", name, error.code || error.name);
-      }
-    }
-    return json(res, reports);
-  }
+  if (path === "/benchmark/reports" && req.method === "GET") return json(res, await benchmarkCatalog(frontend, runtime));
   if (path === "/clusters") {
     if (req.method === "GET") return json(res, { clusters: store.clusters(), phoneReachable: conf.proxied || conf.secure && conf.host !== "127.0.0.1" });
     if (store.clusters().length >= 8) throw failure(409, "This workstation supports up to eight live clusters.");

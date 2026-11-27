@@ -18,3 +18,5 @@ On Linux, use `npm` in place of `npm.cmd`. Setup fetches and builds the pinned W
 See the [benchmark archive](frontend/live/benchmark-evidence/) for measured results, reproduction commands, and verification scope.
 
 [SwarmCraft and the compute playground](frontend/live/SWARMCRAFT.md) show which devices generated the terrain while you explore an editable voxel world. Open Playground in the workspace to launch it or use the existing render and simulation workloads.
+
+SwarmCloud's first-party code is available under the [MIT license](LICENSE). Upstream components, datasets and fonts retain their own terms. See the [third-party and distribution notes](frontend/live/THIRD-PARTY.md).

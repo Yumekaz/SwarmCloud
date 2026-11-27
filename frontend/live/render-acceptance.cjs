@@ -61,6 +61,7 @@ async function worker(cluster, name, slots) {
       constructor(url, protocols) {
         super(url, protocols);
         if (new URL(url).pathname !== "/api/live/worker") return;
+        window.testWorkerSocket = this;
         this.addEventListener("message", ({ data }) => {
           if (typeof data !== "string") return;
           const packet = JSON.parse(data);
@@ -79,6 +80,11 @@ async function worker(cluster, name, slots) {
               return super.send(JSON.stringify(packet));
             }
             if (window.tileResponseDelay) {
+              if (window.holdTileResponse) {
+                window.heldTileResponse = true;
+                window.heldReplies.push(() => { if (this.readyState === WebSocket.OPEN) super.send(data); });
+                return;
+              }
               setTimeout(() => { if (this.readyState === WebSocket.OPEN) super.send(data); }, window.tileResponseDelay);
               return;
             }
@@ -416,19 +422,36 @@ function oracle(x, y, p) {
   assert.equal(remoteComplete.strategy.route, "distributed");
   assert(remoteComplete.contributors.every(({ id }) => remoteComplete.strategy.participants.some((item) => item.id === id)));
   for (const { id, slots } of remoteComplete.strategy.participants) assert((remoteComplete.peakAssignments[id] ?? 0) <= slots);
-  await Promise.all([alpha.device, beta.device].map((device) => device.evaluate(() => { window.tileResponseDelay = 180; })));
+  await Promise.all([alpha.device, beta.device].map((device) => device.evaluate(() => {
+    window.tileResponseDelay = 180;
+    window.holdTileResponse = true;
+    window.heldTileResponse = false;
+    window.heldReplies = [];
+  })));
   const adaptiveRecovery = await api(cluster + "/renders", { ...simulationParameters, replications: 4096, strategy: "adaptive" });
   const adaptiveRecoveryPath = cluster + "/renders/" + adaptiveRecovery.id;
   const assigned = await until(async () => (await api(adaptiveRecoveryPath)).tiles.find((task) => task.status === "running"), "adaptive recovery assignment");
   assert.notEqual(assigned.workerName, "Gateway workstation");
   const departing = assigned.workerName === "Chrome A" ? alpha.device : beta.device;
-  await departing.evaluate(() => { window.dropOnTile = 1; });
+  const surviving = departing === alpha.device ? beta.device : alpha.device;
+  await departing.waitForFunction(() => window.heldTileResponse && window.testWorkerSocket?.readyState === WebSocket.OPEN);
+  await surviving.evaluate(() => {
+    window.holdTileResponse = false;
+    window.heldReplies.splice(0).forEach((reply) => reply());
+  });
+  await departing.evaluate(() => {
+    window.holdTileResponse = false;
+    window.heldReplies.length = 0;
+    window.testWorkerSocket.close(4000, "Test: disconnected with an unreturned assignment");
+  });
   const recoveredAdaptive = await until(async () => {
     const value = await api(adaptiveRecoveryPath);
     if (value.status === "failed") throw Error(value.error);
     return value.status === "completed" && value;
   }, "adaptive job restored eligible capacity");
   assert(recoveredAdaptive.strategy.adjustments.some((note) => /disconnected/.test(note)));
+  const adaptiveEvents = await api(adaptiveRecoveryPath + "/events");
+  assert(adaptiveEvents.some((event) => event.kind === "retry" && event.worker && event.tile));
   assert.equal(recoveredAdaptive.statistics.n, 4096);
   await Promise.all([alpha.device, beta.device].map((device) => device.evaluate(() => { window.tileResponseDelay = 0; })));
   await api(localHoldPath + "/cancel", {});

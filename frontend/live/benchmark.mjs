@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { spawn } from "node:child_process";
+import { execFileSync, spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdir, mkdtemp, readFile, rename, writeFile } from "node:fs/promises";
 import { cpus, platform, arch } from "node:os";
@@ -14,30 +14,33 @@ import { simulationRef, defaultSimulation, countOutcomes } from "./queue-simulat
 import { defaultRay, placeRGBA, rayRef } from "./ray-scene.mjs";
 
 const mode = process.argv[2] ?? "baseline";
-if (!["baseline", "physical", "recovery"].includes(mode)) throw Error("Use baseline, physical, or recovery.");
-const base = mode === "baseline" ? "http://127.0.0.1:3016" : process.env.SWARMCLOUD_BENCH_URL ?? "http://127.0.0.1:3000";
+if (!["baseline", "physical", "recovery", "lab"].includes(mode)) throw Error("Use baseline, physical, recovery, or lab.");
+const lab = mode === "lab";
+const isolated = lab || mode === "baseline";
+const base = isolated ? "http://127.0.0.1:3016" : process.env.SWARMCLOUD_BENCH_URL ?? "http://127.0.0.1:3000";
 if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(base)) throw Error("Use the operator loopback origin.");
-const repeats = Number(process.env.SWARMCLOUD_BENCH_REPEATS || "5");
+const repeats = Number(process.env.SWARMCLOUD_BENCH_REPEATS || (lab ? "8" : "5"));
 if (!Number.isInteger(repeats) || repeats < 3 || repeats > 12) throw Error("Benchmark repetition count must be 3–12.");
+if (lab && repeats % 4) throw Error("Use 4, 8 or 12 lab blocks for balanced order.");
 const suite = process.env.SWARMCLOUD_BENCH_SUITE;
 const scheduling = suite === "scheduling";
 const calibration = suite === "calibration";
-const webgpu = suite === "webgpu";
+const webgpu = suite === "webgpu" || lab;
 const ray = suite === "ray-trace";
 const monteCarlo = suite === "monte-carlo" || scheduling || calibration || webgpu;
-const compareStrategy = scheduling && process.env.SWARMCLOUD_BENCH_COMPARE === "1";
+const compareStrategy = lab || scheduling && process.env.SWARMCLOUD_BENCH_COMPARE === "1";
 const paired = (monteCarlo || ray) && mode === "physical" && process.env.SWARMCLOUD_BENCH_PAIRED === "1";
-const compareGPU = webgpu && mode === "physical";
+const compareGPU = webgpu && (mode === "physical" || lab);
 const capacitySuite = suite === "capacity" || monteCarlo || ray;
 const optimization = suite === "optimization" || capacitySuite;
 const skipLocal = capacitySuite && mode === "baseline" && process.env.SWARMCLOUD_BENCH_LOCAL === "0";
 const resultFormat = process.env.SWARMCLOUD_BENCH_FORMAT || (optimization ? "binary" : "json");
 if (resultFormat !== "json" && resultFormat !== "binary") throw Error("Use JSON or binary benchmark results.");
-const reportDirectory = ray ? "phase-4d" : calibration || webgpu ? "phase-4b" : scheduling ? "phase-4a" : monteCarlo ? "phase-3e"
+const reportDirectory = lab ? "phase-5a" : ray ? "phase-4d" : calibration || webgpu ? "phase-4b" : scheduling ? "phase-4a" : monteCarlo ? "phase-3e"
   : capacitySuite ? "phase-3d" : optimization ? "phase-3c" : "benchmarks";
 const output = resolve(process.env.SWARMCLOUD_BENCH_OUTPUT || resolve(runtime, reportDirectory, mode + ".json"));
-const workers = (process.env.SWARMCLOUD_BENCH_WORKERS || "").split(",").map((item) => item.trim()).filter(Boolean);
-const counts = (process.env.SWARMCLOUD_BENCH_SLOTS || "").split(",").filter(Boolean).map(Number);
+const workers = lab ? ["Laptop CPU browser", "Laptop GPU browser"] : (process.env.SWARMCLOUD_BENCH_WORKERS || "").split(",").map((item) => item.trim()).filter(Boolean);
+const counts = (process.env.SWARMCLOUD_BENCH_SLOTS || (lab ? "6,6" : "")).split(",").filter(Boolean).map(Number);
 const namedSlots = counts.length ? new Map((mode === "baseline" ? ["Host Chrome"] : workers).map((name, index) => [name, counts[index]])) : null;
 if (counts.length && (counts.length !== namedSlots.size || counts.some((count) => !Number.isInteger(count) || count < 1 || count > maxBrowserSlots) ||
     counts.reduce((sum, count) => sum + count, 0) > maxRenderFanout)) throw Error("Supply one valid slot count per worker in the recorded order.");
@@ -61,7 +64,10 @@ const optimizationScenes = [
 ];
 const edges = (process.env.SWARMCLOUD_BENCH_EDGES || "64").split(",").map(Number);
 if (optimization && !monteCarlo && !edges.every((edge) => tileSizes.includes(edge))) throw Error("Choose supported benchmark tile edges.");
-const simulationCases = (webgpu ? [
+const simulationCases = (lab ? [
+  { id: "heldout-short", seed: 5173, replications: 2304, arrivals: 8192, sizes: [128] },
+  { id: "heldout-heavy", seed: 7253, replications: 12288, arrivals: 32768, sizes: [512] },
+] : webgpu ? [
   { id: "standard", replications: 2048, arrivals: 8192, sizes: [128] },
   { id: "long", replications: 8192, arrivals: 32768, sizes: [256, 512] },
   { id: "extended", replications: 16384, arrivals: 32768, sizes: [512] },
@@ -92,11 +98,20 @@ const onlyCase = process.env.SWARMCLOUD_BENCH_CASE;
 const cases = onlyCase ? selectedCases.filter(({ id }) => id === onlyCase) : selectedCases;
 if (!cases.length) throw Error("No matching benchmark case.");
 const kernel = ray ? rayRef : monteCarlo ? simulationRef : fractalRef;
+function provenance() {
+  try {
+    const git = (...args) => execFileSync("git", args, { cwd: frontend, encoding: "utf8", windowsHide: true }).trim();
+    return { commit: git("rev-parse", "HEAD"), sourceState: git("status", "--porcelain") ? "dirty" : "clean" };
+  } catch { return { commit: null, sourceState: "unrecorded" }; }
+}
 const report = { schema: 1, kernel, created: new Date().toISOString(), mode,
+  provenance: { ...provenance(), ...(isolated ? { verification: process.env.SWARMCLOUD_VERIFICATION === "legacy"
+    ? "Legacy sampling (comparison control)" : "Strong spot checks and bounded replay" } : {}),
+    cohort: lab ? "One physical laptop · two opted-in Chrome contexts" : mode === "baseline" ? "One physical host · browser" : "Named physical cohort" },
   host: { os: platform(), architecture: arch(), cpu: cpus()[0]?.model, logicalThreads: cpus().length }, browser: null,
   ...(optimization ? { suite, stage: process.env.SWARMCLOUD_BENCH_STAGE ?? "unspecified", resultFormat, threads: [] } : {}),
   ...(namedSlots ? { plannedSlots: Object.fromEntries(namedSlots) } : {}),
-  ...(paired ? { paired: true } : {}),
+  ...(paired || lab ? { paired: true } : {}),
   ...(compareStrategy ? { compareStrategy: true } : {}),
   cases: [], failures: [] };
 const round = (n) => Math.round(n * 1000) / 1000;
@@ -225,7 +240,8 @@ async function brokerTrial(settings, names, injectedWorker) {
   const measuredCohort = localExecution ? [{ id: "workstation", name: "Gateway workstation", slots: details.strategy.slots }]
     : cohort.map((worker) => ({ ...worker, slots: details.strategy && !details.strategy.adjustments.length
       ? details.strategy.participants.find(({ id }) => id === worker.id)?.slots ?? 0 : worker.slots }));
-  const trial = { jobId: details.id, serviceMs: details.elapsedMs, assemblyMs, submitMs, readyMs: round(planningMs + details.elapsedMs + assemblyMs), resultBodyBytes,
+  const trial = { jobId: details.id, serviceMs: details.elapsedMs, assemblyMs, submitMs, readyMs: round(planningMs + details.elapsedMs + assemblyMs),
+    observedMs: round(performance.now() - submitted), resultBodyBytes,
     strategy: details.strategy,
     hash: createHash("sha256").update(full).digest("hex"), statistics, tiles: details.total, phases: phases(details.tiles),
     backends: details.backends, gpuPhases: phases(details.tiles.filter(({ timing }) => timing?.backend === "gpu")),
@@ -253,8 +269,9 @@ async function localTrial(settings, threads) {
 }
 
 async function begin() {
-  const data = mode === "baseline" ? await mkdtemp(resolve(runtime, "benchmark-")) : resolve(process.env.SWARMCLOUD_DATA_DIR || runtime);
-  if (mode === "baseline") {
+  const data = isolated ? await mkdtemp(resolve(runtime, "benchmark-")) : resolve(process.env.SWARMCLOUD_DATA_DIR || runtime);
+  if (isolated) {
+    const started = performance.now();
     gateway = spawn(process.execPath, ["live/server.mjs"], { cwd: frontend, windowsHide: true,
       env: { ...process.env, SWARMCLOUD_ORIGIN: base, SWARMCLOUD_BIND: "127.0.0.1", SWARMCLOUD_DATA_DIR: data,
         SWARMCLOUD_TLS_KEY: "", SWARMCLOUD_TLS_CERT: "", SWARMCLOUD_PROXY_PORT: "", SWARMCLOUD_OPERATOR_LOOPBACK_PORT: "" },
@@ -263,15 +280,16 @@ async function begin() {
       if (gateway.exitCode !== null) throw Error("Benchmark gateway exited.");
       try { return (await fetch(base + "/workspace/live", { signal: AbortSignal.timeout(1000) })).ok; } catch { return false; }
     }, "benchmark gateway");
+    report.gatewayStartupMs = round(performance.now() - started);
   }
   const key = (await readFile(resolve(data, "operator-key.txt"), "utf8")).trim();
   const credential = await request("/owner", { key });
   session = credential.cookie.split(";")[0];
-  const cluster = mode === "baseline" ? await api("/clusters", { name: clusterName })
+  const cluster = isolated ? await api("/clusters", { name: clusterName })
     : (await api("/clusters")).clusters.find(({ name }) => name === clusterName);
   assert(cluster?.id, "Benchmark cluster does not exist.");
   path = "/clusters/" + cluster.id;
-  if (mode !== "baseline" && !paired) return;
+  if (!isolated && !paired) return;
 
   browser = await chromium.launch({ ...(process.env.SWARMCLOUD_CHROME
     ? { executablePath: process.env.SWARMCLOUD_CHROME }
@@ -282,13 +300,16 @@ async function begin() {
     await operator.addCookies([{ name: "sc_owner", value: session.slice("sc_owner=".length), url: base }]);
     localPage = await operator.newPage();
     await localPage.goto(base + "/workspace/live");
-    const logicalThreads = await localPage.evaluate(async ({ parallel, monteCarlo, ray }) => {
+    const initialization = await localPage.evaluate(async ({ parallel, monteCarlo, ray }) => {
+      const started = performance.now();
       const provider = await import("/live-runtime/provider.js");
       window.scBenchmark = await (parallel ? provider.openParallelBenchmark(ray ? "ray-trace" : monteCarlo ? "queue-risk" : "mandelbrot") : provider.openLocalBenchmark());
-      return window.scBenchmark.logicalThreads;
+      return { logicalThreads: window.scBenchmark.logicalThreads, ms: performance.now() - started };
     }, { parallel: optimization, monteCarlo, ray });
-    if (optimization) report.threads = paired ? [logicalThreads] : [...new Set((ray ? [1, 8, logicalThreads] : [1, 4, 8, logicalThreads]).filter((n) => n <= logicalThreads))];
-    if (webgpu) {
+    const { logicalThreads } = initialization;
+    report.localInitializationMs = round(initialization.ms);
+    if (optimization) report.threads = paired || lab ? [logicalThreads] : [...new Set((ray ? [1, 8, logicalThreads] : [1, 4, 8, logicalThreads]).filter((n) => n <= logicalThreads))];
+    if (webgpu && !lab) {
       report.localGPU = await localPage.evaluate(async () => {
         const provider = await import("/live-runtime/provider.js");
         window.scGPU = await provider.openGPUBenchmark();
@@ -298,16 +319,24 @@ async function begin() {
     }
   }
   if (paired) return;
-  const device = await (await browser.newContext()).newPage();
-  const { link } = await api(path + "/invite", {});
-  await device.goto(link);
-  await device.getByLabel("Device name").fill("Host Chrome");
-  await device.getByRole("button", { name: "Join cluster" }).click();
-  const slots = namedSlots?.get("Host Chrome") ?? 1;
-  await device.getByLabel("CPU slots").selectOption(String(slots));
-  await device.getByRole("checkbox", { name: /I agree to run/ }).check();
-  await device.getByRole("button", { name: "Start sharing" }).click();
-  await waitFor(async () => (await api(path)).workers[0]?.slots === slots, "host worker");
+  report.providerSetup = [];
+  for (const name of lab ? workers : ["Host Chrome"]) {
+    const device = await (await browser.newContext()).newPage();
+    const { link } = await api(path + "/invite", {});
+    await device.goto(link);
+    await device.getByLabel("Device name").fill(name);
+    await device.getByRole("button", { name: "Join cluster" }).click();
+    const slots = namedSlots?.get(name) ?? 1;
+    await device.getByLabel("CPU slots").selectOption(String(slots));
+    await device.getByRole("checkbox", { name: /I agree to run/ }).check();
+    const gpu = lab && name === workers[1];
+    if (gpu) await device.getByRole("checkbox", { name: /Allow one WebGPU/ }).check();
+    const started = performance.now();
+    await device.getByRole("button", { name: "Start sharing" }).click();
+    const entry = await waitFor(async () => (await api(path)).workers.find((worker) => worker.name === name && worker.slots === slots), name);
+    report.providerSetup.push({ name, slots, gpuStatus: entry.gpuStatus, consentToRegisteredMs: round(performance.now() - started) });
+    if (gpu) assert.equal(entry.gpuStatus, "ready", "The lab requires a real WebGPU provider.");
+  }
 }
 
 await mkdir(runtime, { recursive: true });
@@ -327,29 +356,42 @@ try {
       const localModes = !localPage ? [] : optimization ? report.threads : [undefined];
       const localKey = (threads) => threads === undefined || threads === 1 ? "local" : "local" + threads;
       const row = { settings, runs: { [kind]: [], ...(compareStrategy ? { adaptive: [] } : {}),
-        ...(compareGPU ? { heterogeneous: [] } : {}), ...(webgpu && localPage ? { localGPU: [] } : {}),
+        ...(compareGPU ? { heterogeneous: [] } : {}), ...(webgpu && localPage && !lab ? { localGPU: [] } : {}),
         ...Object.fromEntries(localModes.map((threads) => [localKey(threads), []])) } };
       report.cases.push(row);
       const warm = await brokerTrial(settings, cohort);
       if (expected) assert.equal(warm.hash, expected.get(settings.id), "Broker output differs from the direct baseline");
-      const adaptiveTrial = () => brokerTrial({ ...settings, strategy: "adaptive" }, cohort);
+      const adaptiveTrial = () => brokerTrial({ ...settings, strategy: "adaptive", ...(lab ? { acceleration: "auto" } : {}) }, cohort);
       const heterogeneous = () => brokerTrial({ ...settings, acceleration: "auto" }, cohort);
       const localGPU = () => localPage.evaluate((input) => window.scGPU.render(input), settings);
-      if (compareStrategy) assert.equal((await adaptiveTrial()).hash, warm.hash, "Adaptive warm-up hash mismatch");
-      if (compareGPU) assert.equal((await heterogeneous()).hash, warm.hash, "Heterogeneous warm-up hash mismatch");
-      if (webgpu && localPage) {
+      const firstAdaptive = compareStrategy ? await adaptiveTrial() : null;
+      const firstMixed = compareGPU ? await heterogeneous() : null;
+      if (firstAdaptive) assert.equal(firstAdaptive.hash, warm.hash, "Adaptive warm-up hash mismatch");
+      if (firstMixed) assert.equal(firstMixed.hash, warm.hash, "Heterogeneous warm-up hash mismatch");
+      if (webgpu && localPage && !lab) {
         const first = await localGPU();
         assert.equal(first.hash, warm.hash, "GPU warm-up hash mismatch");
         row.gpuWarmup = first;
       }
-      for (const threads of localModes) assert.equal((await localTrial(settings, threads)).hash, warm.hash, "Warm-up hash mismatch");
+      const firstDirect = [];
+      for (const threads of localModes) {
+        const first = await localTrial(settings, threads);
+        assert.equal(first.hash, warm.hash, "Warm-up hash mismatch");
+        firstDirect.push(first);
+      }
+      if (lab) {
+        row.firstRun = { fixed: warm, adaptive: firstAdaptive, heterogeneous: firstMixed, direct: firstDirect[0] };
+        row.orders = [];
+      }
       for (let i = 0; i < repeats; i++) {
         const methods = [[kind, () => brokerTrial(settings, cohort)], ...(compareStrategy ? [["adaptive", adaptiveTrial]] : []),
-          ...(compareGPU ? [["heterogeneous", heterogeneous]] : []), ...(webgpu && localPage ? [["localGPU", localGPU]] : []), ...localModes.map((threads) => [
+          ...(compareGPU ? [["heterogeneous", heterogeneous]] : []), ...(webgpu && localPage && !lab ? [["localGPU", localGPU]] : []), ...localModes.map((threads) => [
           localKey(threads), () => localTrial(settings, threads),
         ])];
         const offset = i % methods.length;
-        for (const [key, run] of [...methods.slice(offset), ...methods.slice(0, offset)]) row.runs[key].push(await run());
+        const ordered = lab ? [0, 1, 3, 2].map((step) => methods[(offset + step) % 4]) : [...methods.slice(offset), ...methods.slice(0, offset)];
+        if (lab) row.orders.push(ordered.map(([key]) => key));
+        for (const [key, run] of ordered) row.runs[key].push(await run());
         assert(Object.values(row.runs).flat().every((trial) => trial.hash === warm.hash), "Pixel hash mismatch");
         await sleep(120);
       }
