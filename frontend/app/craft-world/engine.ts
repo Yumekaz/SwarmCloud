@@ -1,6 +1,6 @@
 import { Engine } from "noa-engine";
 import { chunkKey, voxelAt, voxelEdge, voxelHeight, voxelVersion, voxelCoordinateLimit, voxelWindow,
-  type ChunkCoordinate } from "../../live/voxel-world.mjs";
+  type ChunkCoordinate } from "../../../shared/voxel-world.mjs";
 import { makeAtmosphere } from "./atmosphere";
 import { buildingMaterials, registerMaterials } from "./materials";
 import type { FrameInput, FrameOutput, InWorld, Quality } from "./wire";

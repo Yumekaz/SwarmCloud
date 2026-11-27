@@ -1,5 +1,5 @@
 import type { RayParameters } from "../../live-client";
-import { rayDepths, rayEdges, raySamples, rayScenes, raySizes } from "../../../live/ray-scene.mjs";
+import { rayDepths, rayEdges, raySamples, rayScenes, raySizes } from "../../../../shared/ray-scene.mjs";
 
 export function RayFields({ value, onChange, fixed }: { value: RayParameters; onChange: (value: RayParameters) => void; fixed: boolean }) {
   function field<K extends keyof RayParameters>(key: K, next: RayParameters[K]) {

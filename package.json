@@ -1,0 +1,37 @@
+{
+  "name": "swarmcloud",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend"
+  ],
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace swarmcloud-frontend --",
+    "build": "npm run build --workspace swarmcloud-frontend --",
+    "start": "npm run start --workspace swarmcloud-frontend --",
+    "check": "npm run check --workspace swarmcloud-frontend --",
+    "live:setup": "npm run live:setup --workspace swarmcloud-backend --",
+    "live:prepare": "npm run live:prepare --workspace swarmcloud-backend --",
+    "live:start": "npm run live:start --workspace swarmcloud-backend --",
+    "live:lan": "npm run live:lan --workspace swarmcloud-backend --",
+    "live:test": "npm run live:test --workspace swarmcloud-backend --",
+    "live:test:render": "npm run live:test:render --workspace swarmcloud-backend --",
+    "live:test:gpu": "npm run live:test:gpu --workspace swarmcloud-backend --",
+    "live:test:craft": "npm run live:test:craft --workspace swarmcloud-backend --",
+    "live:test:unit": "npm run live:test:unit --workspace swarmcloud-backend --",
+    "live:bench": "npm run live:bench --workspace swarmcloud-backend --",
+    "live:analyze": "npm run live:analyze --workspace swarmcloud-backend --",
+    "live:calibrate": "npm run live:calibrate --workspace swarmcloud-backend --",
+    "live:cold": "npm run live:cold --workspace swarmcloud-backend --"
+  },
+  "overrides": {
+    "noa-engine": {
+      "aabb-3d": "https://codeload.github.com/fenomas/aabb-3d/tar.gz/b928d0a65f64d0014e36231f94f401967a3b49ef",
+      "box-intersect": "https://codeload.github.com/fenomas/box-intersect/tar.gz/383cb9bef2cf7140ca6ca9b705669fb108d1357f"
+    }
+  }
+}

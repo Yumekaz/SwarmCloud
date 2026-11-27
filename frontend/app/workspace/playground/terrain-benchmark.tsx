@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { voxelRef, voxelWindow, type WorldSpec } from "../../../live/voxel-world.mjs";
+import { voxelRef, voxelWindow, type WorldSpec } from "../../../../shared/voxel-world.mjs";
 import { adaptiveTerrain, measureTerrain, openLocalTerrain, type Mode, type TerrainFeed, type Trial } from "./terrain-client";
 import { WorkspaceIcon } from "../icons";
 

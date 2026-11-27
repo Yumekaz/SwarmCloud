@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { browserCapabilities, browserCapacity, liveApi, LiveError, type Capability, type DeviceStatus } from "../live-client";
 import { ThemeToggle } from "../theme";
-import { slotPolicy } from "../../live/capacity.mjs";
+import { slotPolicy } from "../../../shared/capacity.mjs";
 
 type ProviderModule = {
   startProvider(slots: number, signal: AbortSignal, onClose: () => void, gpuSlots?: number): Promise<void>;

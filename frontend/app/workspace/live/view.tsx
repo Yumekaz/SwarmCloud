@@ -12,8 +12,8 @@ import { BenchmarkComparisons } from "./benchmarks";
 import { JobTraffic } from "./job-traffic";
 import { ActionItem, ActionMenu, WorkspaceDialog } from "../controls";
 import { DevicePanel, WorkerDetails } from "./device-panel";
-import { rayScenes } from "../../../live/ray-scene.mjs";
-import { scenes } from "../../../live/mandelbrot.mjs";
+import { rayScenes } from "../../../../shared/ray-scene.mjs";
+import { scenes } from "../../../../shared/mandelbrot.mjs";
 
 type ClusterList = { clusters: LiveCluster[]; phoneReachable: boolean };
 type Invitation = { link: string; localLink?: string | null; expires: number; qr: string };

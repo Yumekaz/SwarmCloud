@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { batchSizes, demandLevels, eventCounts, responseTargets, wilson } from "../../../live/queue-simulation.mjs";
+import { batchSizes, demandLevels, eventCounts, responseTargets, wilson } from "../../../../shared/queue-simulation.mjs";
 import type { RenderSummary, SimulationParameters } from "../../live-client";
 
 const whole = (number: number) => number.toLocaleString("en-US");

@@ -1,6 +1,6 @@
 # SwarmCloud frontend
 
-See [the live workspace guide](./live/README.md) for Wasimoff setup, operator access, and physical-device onboarding.
+See [the live workspace guide](../docs/README.md) for Wasimoff setup, operator access, and physical-device onboarding.
 
 The landing page combines the Phase 1A hero with the Phase 1B product story. The hero metrics show unavailable values and a Preview label. Its primary action opens the live workspace. The Technology link opens the scroll-controlled journey of tile 06, which leads to the browser-local swarm simulation.
 
@@ -34,7 +34,7 @@ The topology uses two WebP textures under `public/images` for its dark and light
 
 ## Run locally
 
-Use Node.js 22.20 or newer. Run these commands from the frontend directory.
+Use Node.js 22.20 or newer. Run these commands from the repository root.
 
 ```powershell
 npm ci

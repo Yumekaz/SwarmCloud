@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { liveApi } from "../../live-client";
-import { rayScenes } from "../../../live/ray-scene.mjs";
+import { rayScenes } from "../../../../shared/ray-scene.mjs";
 
 type Kind = "local" | "localCPU" | "localGPU" | "single" | "physical" | "heterogeneous" | "recovery" | "adaptive";
 type Trial = {

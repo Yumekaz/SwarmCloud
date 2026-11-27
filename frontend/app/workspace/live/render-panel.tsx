@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
-import { defaultRender, resolutions, scenes, colorTile, tileSize, tileSizes, supportsTileSize } from "../../../live/mandelbrot.mjs";
-import { tileBatchType, unpackTileBatch } from "../../../live/tile-batch.mjs";
+import { defaultRender, resolutions, scenes, colorTile, tileSize, tileSizes, supportsTileSize } from "../../../../shared/mandelbrot.mjs";
+import { tileBatchType, unpackTileBatch } from "../../../../shared/tile-batch.mjs";
 import { liveApi, type LiveEvent, type RenderDetail, type RenderParameters, type RenderSummary, type RenderStatus, type RenderTile } from "../../live-client";
 import { WorkspaceIcon } from "../icons";
-import { batchSizes, defaultSimulation, simulationParameters } from "../../../live/queue-simulation.mjs";
+import { batchSizes, defaultSimulation, simulationParameters } from "../../../../shared/queue-simulation.mjs";
 import { QueueRiskFields, QueueRiskResult } from "./queue-risk";
 import { ExecutionPlan } from "./execution-plan";
 import { RayFields } from "./ray-fields";
-import { defaultRay, rayEdges, rayParameters, rayScenes } from "../../../live/ray-scene.mjs";
+import { defaultRay, rayEdges, rayParameters, rayScenes } from "../../../../shared/ray-scene.mjs";
 
 const names: Record<RenderStatus, string> = {
   queued: "Queued", running: "Rendering", waiting: "Waiting to resume", cancelling: "Cancelling", completed: "Completed", cancelled: "Cancelled", failed: "Failed",

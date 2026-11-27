@@ -6,23 +6,7 @@
     "dev": "next dev --hostname 127.0.0.1",
     "build": "next build",
     "start": "next start --hostname 127.0.0.1",
-    "check": "next typegen && tsc --noEmit",
-    "live:setup": "node live/bootstrap.mjs",
-    "live:prepare": "node live/prepare.mjs",
-    "live:start": "node live/server.mjs",
-    "live:lan": "node live/lan.mjs",
-    "live:test": "node live/acceptance.cjs",
-    "live:test:render": "node live/render-acceptance.cjs",
-    "live:test:gpu": "node live/gpu-acceptance.cjs",
-    "live:test:craft": "node live/craft-acceptance.cjs",
-    "live:test:unit": "node --test live/checkpoint.test.mjs",
-    "live:bench": "node live/benchmark.mjs"
-  },
-  "overrides": {
-    "noa-engine": {
-      "aabb-3d": "https://codeload.github.com/fenomas/aabb-3d/tar.gz/b928d0a65f64d0014e36231f94f401967a3b49ef",
-      "box-intersect": "https://codeload.github.com/fenomas/box-intersect/tar.gz/383cb9bef2cf7140ca6ca9b705669fb108d1357f"
-    }
+    "check": "next typegen && tsc --noEmit"
   },
   "engines": {
     "node": ">=22.20.0"
@@ -38,11 +22,8 @@
     "d3-zoom": "3.0.0",
     "next": "16.4.6",
     "noa-engine": "0.33.0",
-    "pngjs": "7.0.0",
-    "qrcode": "1.5.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "ws": "8.23.0"
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/d3-selection": "3.0.11",
@@ -50,9 +31,6 @@
     "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "assemblyscript": "0.28.9",
-    "playwright-core": "1.59.1",
-    "typescript": "~5.9.3",
-    "wabt": "1.0.39"
+    "typescript": "~5.9.3"
   }
 }

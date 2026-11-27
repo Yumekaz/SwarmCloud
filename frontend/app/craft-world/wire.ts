@@ -1,4 +1,4 @@
-import type { ChunkCoordinate, WorldSpec } from "../../live/voxel-world.mjs";
+import type { ChunkCoordinate, WorldSpec } from "../../../shared/voxel-world.mjs";
 
 export type Quality = "auto" | "detailed" | "lite";
 export type Atmosphere = "sunrise" | "night" | "cycle";

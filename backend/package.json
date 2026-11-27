@@ -1,0 +1,31 @@
+{
+  "name": "swarmcloud-backend",
+  "version": "0.1.0",
+  "private": true,
+  "dependencies": {
+    "next": "16.4.6",
+    "pngjs": "7.0.0",
+    "qrcode": "1.5.4",
+    "ws": "8.23.0"
+  },
+  "devDependencies": {
+    "assemblyscript": "0.28.9",
+    "playwright-core": "1.59.1",
+    "wabt": "1.0.39"
+  },
+  "scripts": {
+    "live:setup": "node bootstrap.mjs",
+    "live:prepare": "node prepare.mjs",
+    "live:start": "node server.mjs",
+    "live:lan": "node lan.mjs",
+    "live:test": "node tests/acceptance.cjs",
+    "live:test:render": "node tests/render-acceptance.cjs",
+    "live:test:gpu": "node tests/gpu-acceptance.cjs",
+    "live:test:craft": "node tests/craft-acceptance.cjs",
+    "live:test:unit": "node --test tests/checkpoint.test.mjs",
+    "live:bench": "node benchmarks/benchmark.mjs",
+    "live:analyze": "node benchmarks/analyze-lab.mjs",
+    "live:calibrate": "node benchmarks/calibrate-benchmark.mjs",
+    "live:cold": "node benchmarks/cold-lab.mjs"
+  }
+}

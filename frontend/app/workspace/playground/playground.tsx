@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { defaultVoxelSeed, voxelEdge, type WorldSpec } from "../../../live/voxel-world.mjs";
+import { defaultVoxelSeed, voxelEdge, type WorldSpec } from "../../../../shared/voxel-world.mjs";
 import { liveApi, LiveError, type LiveCluster, type LiveSnapshot } from "../../live-client";
 import type { Atmosphere, FrameInput, FrameOutput, FrameTiming, InWorld, Quality } from "../../craft-world/wire";
 import { WorkspaceIcon } from "../icons";

@@ -1,5 +1,5 @@
-import { chunkKey, voxelBytes, voxelInput, type ChunkCoordinate, type WorldSpec } from "../../../live/voxel-world.mjs";
-import { unpackTileBatch, tileBatchType } from "../../../live/tile-batch.mjs";
+import { chunkKey, voxelBytes, voxelInput, type ChunkCoordinate, type WorldSpec } from "../../../../shared/voxel-world.mjs";
+import { unpackTileBatch, tileBatchType } from "../../../../shared/tile-batch.mjs";
 import { liveApi, type TerrainDetail, type TerrainTile } from "../../live-client";
 
 export type Mode = "local" | "swarm" | "adaptive";

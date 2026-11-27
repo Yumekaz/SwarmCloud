@@ -1,4 +1,4 @@
-import { chunkKey, voxelCoordinateLimit, voxelWindowLimit, type ChunkCoordinate, type WorldSpec } from "../../../live/voxel-world.mjs";
+import { chunkKey, voxelCoordinateLimit, voxelWindowLimit, type ChunkCoordinate, type WorldSpec } from "../../../../shared/voxel-world.mjs";
 import type { LiveWorker, TerrainDetail } from "../../live-client";
 import { adaptiveTerrain, openLocalTerrain, runLocalTerrain, runSwarmTerrain, terrainActive,
   type LocalLanes, type Mode, type TerrainFeed, type TerrainResult } from "./terrain-client";

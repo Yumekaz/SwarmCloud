@@ -32,8 +32,6 @@
   ],
   "exclude": [
     "node_modules",
-    "live/provider.ts",
-    "live/ray-kernel.ts",
-    "live/voxel-kernel.ts"
+    "worker/provider.ts"
   ]
 }

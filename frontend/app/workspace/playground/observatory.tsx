@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import { chunkKey, voxelEdge } from "../../../live/voxel-world.mjs";
+import { chunkKey, voxelEdge } from "../../../../shared/voxel-world.mjs";
 import type { LiveWorker } from "../../live-client";
 import type { InWorld } from "../../craft-world/wire";
 import { WorkspaceIcon } from "../icons";

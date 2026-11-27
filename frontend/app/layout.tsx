@@ -4,20 +4,20 @@ import { Arrival } from "./arrival";
 import "./globals.css";
 
 const display = localFont({
-  src: "../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2",
+  src: "../../node_modules/@fontsource-variable/cormorant-garamond/files/cormorant-garamond-latin-wght-normal.woff2",
   variable: "--font-display",
   weight: "300 700",
   adjustFontFallback: "Times New Roman",
 });
 const sans = localFont({
-  src: "../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
+  src: "../../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2",
   variable: "--font-sans",
   weight: "100 1000",
 });
 const serif = localFont({
   src: [
-    { path: "../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-normal.woff2", weight: "400 900" },
-    { path: "../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-italic.woff2", weight: "400 900", style: "italic" },
+    { path: "../../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-normal.woff2", weight: "400 900" },
+    { path: "../../node_modules/@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-standard-italic.woff2", weight: "400 900", style: "italic" },
   ],
   variable: "--font-serif",
   preload: false,
