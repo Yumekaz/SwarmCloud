@@ -24,7 +24,7 @@ export function brokerManager(kernels, onExit) {
       if (brokers.size >= 8) return Promise.reject(new Error("The active broker limit has been reached."));
       const boot = (async () => {
         const address = "127.0.0.1:" + await freePort();
-        if (closing) throw new Error("The broker manager is shutting down.");
+        if (closing || brokers.get(cluster) !== boot) throw new Error("The private broker was stopped.");
         const base = "http://" + address;
         const env = Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.toUpperCase().startsWith("WASIMOFF_")));
         Object.assign(env, {
@@ -67,6 +67,7 @@ export function brokerManager(kernels, onExit) {
             const upload = await fetch(base + "/api/storage/upload", { method: "POST", body: kernel, signal: AbortSignal.timeout(3000) });
             if (!upload.ok || (await upload.text()).trim() !== ref) throw new Error("The broker rejected a trusted kernel.");
           }
+          if (closing || brokers.get(cluster) !== boot) throw new Error("The private broker was stopped.");
           ready.add(cluster);
           return { base, address, child };
         } catch (error) {
@@ -80,6 +81,12 @@ export function brokerManager(kernels, onExit) {
     },
     online(cluster) { return ready.has(cluster); },
     async interrupt(cluster) { (await brokers.get(cluster))?.child.kill(); },
+    retire(cluster) {
+      const boot = brokers.get(cluster);
+      brokers.delete(cluster);
+      ready.delete(cluster);
+      void boot?.then(({ child }) => child.kill(), () => {});
+    },
     close() {
       closing = true;
       return Promise.all([...children].map((child) => new Promise((resolve) => {

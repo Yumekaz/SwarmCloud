@@ -6,6 +6,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import next from "next";
 import QRCode from "qrcode";
+import { strToU8, zipSync } from "fflate";
 import { configuration, expectedDistance, frontend, hash, kernelArgs, kernelInput, kernelRef, loadKernel, revision, runtime } from "./config.mjs";
 import { brokerManager } from "./broker.mjs";
 import { makeStore, token } from "./store.mjs";
@@ -22,6 +23,7 @@ import { makeHostPool } from "./host-pool.mjs";
 import { gpuBenchmarkProfile } from "../shared/gpu-policy.mjs";
 import { claimDataDirectory } from "./data-directory.mjs";
 import { assertPrepared } from "./preflight.mjs";
+import { activeClusterLimit } from "../shared/cluster-policy.mjs";
 
 const conf = await configuration();
 await assertPrepared();
@@ -94,6 +96,16 @@ async function body(req) {
     if (result && typeof result === "object" && !Array.isArray(result)) return result;
   } catch {}
   throw failure(400, "Invalid request.");
+}
+function requireActiveCluster(id) {
+  if (store.cluster(id)?.archivedAt != null) throw failure(409, "This cluster is archived and read-only.");
+}
+function simulationResult(job) {
+  const { n, baseline, expanded, checkpoints } = job.statistics;
+  return { model: "queue-risk-v1", kernel: simulationRef, parameters: job.parameters, replications: n,
+    baseline: { breaches: baseline, interval95: wilson(baseline, n) },
+    expanded: { breaches: expanded, interval95: wilson(expanded, n) },
+    prevented: { breaches: baseline - expanded, interval95: wilson(baseline - expanded, n) }, checkpoints };
 }
 function nameOf(value, label) {
   if (typeof value !== "string" || !value.trim() || value.trim().length > 48 || /[\u0000-\u001f\u007f]/.test(value)) {
@@ -309,6 +321,7 @@ async function api(req, res, path, requestOrigin) {
     }
     if (path === "/sharing" && req.method === "POST") {
       const input = await body(req);
+      if (device(req)?.id !== member.id) throw failure(401, "Join through a cluster invitation.");
       if (!["start", "pause", "stop"].includes(input.action)) throw failure(400, "Invalid sharing action.");
       const current = sessions.get(member.id);
       let acceptedSlots = 0;
@@ -348,16 +361,21 @@ async function api(req, res, path, requestOrigin) {
   }
   if (path === "/benchmark/reports" && req.method === "GET") return json(res, await benchmarkCatalog());
   if (path === "/clusters") {
-    if (req.method === "GET") return json(res, { clusters: store.clusters(), phoneReachable: conf.proxied || conf.secure && conf.host !== "127.0.0.1" });
-    if (store.clusters().length >= 8) throw failure(409, "This workstation supports up to eight live clusters.");
+    if (req.method === "GET") return json(res, { clusters: store.clusters(), archivedClusters: store.archivedClusters(),
+      phoneReachable: conf.proxied || conf.secure && conf.host !== "127.0.0.1" });
     const { name } = await body(req);
+    if (store.clusters().length >= activeClusterLimit) throw failure(409, "Archive an inactive cluster to make room for a new one.");
     return json(res, { id: store.create(nameOf(name, "cluster name")) }, 201);
   }
-  const render = path.match(/^\/clusters\/([a-f0-9-]{36})\/renders(?:\/([a-f0-9-]{36})(?:\/(tiles|events|cancel|image\.png|simulation\.json|timings\.json))?)?$/);
+  const render = path.match(/^\/clusters\/([a-f0-9-]{36})\/renders(?:\/([a-f0-9-]{36})(?:\/(tiles|events|cancel|image\.png|simulation\.json|timings\.json|export\.zip))?)?$/);
   if (render) {
     const [, cluster, id, action] = render;
     if (!store.cluster(cluster)) throw failure(404, "Cluster not found.");
-    if (!id && req.method === "POST") return json(res, renders.start(cluster, await body(req)), 202);
+    if (!id && req.method === "POST") {
+      const input = await body(req);
+      requireActiveCluster(cluster);
+      return json(res, renders.start(cluster, input), 202);
+    }
     const job = id && store.renders.get(cluster, id);
     if (!job) throw failure(404, "Render not found in this cluster.");
     if (!action && req.method === "GET") return json(res, job);
@@ -367,6 +385,7 @@ async function api(req, res, path, requestOrigin) {
     if (action === "events" && req.method === "GET") return json(res, store.events(cluster, id));
     if (action === "cancel" && req.method === "POST") {
       await body(req);
+      requireActiveCluster(cluster);
       renders.cancel(cluster, id);
       return json(res, { cancelled: true }, 202);
     }
@@ -392,16 +411,22 @@ async function api(req, res, path, requestOrigin) {
     }
     if (action === "simulation.json" && req.method === "GET") {
       if (job.kind !== "queue-risk" || job.status !== "completed") throw failure(409, "Complete a simulation to export its results.");
-      const { n, baseline, expanded, checkpoints } = job.statistics;
-      return json(res, { model: "queue-risk-v1", kernel: simulationRef, parameters: job.parameters, replications: n,
-        baseline: { breaches: baseline, interval95: wilson(baseline, n) },
-        expanded: { breaches: expanded, interval95: wilson(expanded, n) },
-        prevented: { breaches: baseline - expanded, interval95: wilson(baseline - expanded, n) }, checkpoints },
+      return json(res, simulationResult(job),
       200, { "Content-Disposition": 'attachment; filename="swarmcloud-queue-risk-' + id.slice(0, 8) + '.json"' });
+    }
+    if (action === "export.zip" && req.method === "GET") {
+      if (job.kind === "voxel-chunk") throw failure(404, "Terrain chunks do not have a workload export.");
+      if (job.status !== "completed") throw failure(409, "Complete the workload before exporting its result and timings.");
+      const result = job.kind === "queue-risk" ? { "simulation.json": strToU8(JSON.stringify(simulationResult(job), null, 2)) }
+        : { "image.png": renderDownload(job, store.renders.all(id)) };
+      const zip = zipSync({ ...result, "timings.json": strToU8(JSON.stringify(job, null, 2)) }, { level: 0 });
+      res.writeHead(200, { "Content-Type": "application/zip", "Content-Length": zip.byteLength,
+        "Content-Disposition": `attachment; filename="swarmcloud-${job.kind}-${id.slice(0, 8)}.zip"`, "Cache-Control": "no-store" });
+      return res.end(zip);
     }
     throw failure(405, "Render method not supported.");
   }
-  const match = path.match(/^\/clusters\/([a-f0-9-]{36})(?:\/(events|invite|clear-invites|run|revoke))?$/);
+  const match = path.match(/^\/clusters\/([a-f0-9-]{36})(?:\/(events|invite|clear-invites|run|revoke|archive))?$/);
   const cluster = match && store.cluster(match[1]);
   if (!cluster) throw failure(404, "Cluster not found.");
   const action = match[2];
@@ -420,24 +445,30 @@ async function api(req, res, path, requestOrigin) {
   }
   if (action === "invite" && req.method === "POST") {
     if (Object.keys(await body(req)).length) throw failure(400, "Invitations use the cluster’s fixed admission policy.");
+    requireActiveCluster(cluster.id);
     const invitation = store.invite(cluster.id);
     if (!invitation) throw failure(429, "Too many outstanding invitations. Clear unused invites or wait for expiry.");
     const { value, expires } = invitation;
     const link = origin.origin + "/join#invite=" + value;
     const localLink = conf.operatorOrigin && requestOrigin.origin === conf.operatorOrigin.origin
       ? conf.operatorOrigin.origin + "/join#invite=" + value : null;
-    return json(res, { link, localLink, expires, qr: await QRCode.toDataURL(link, { width: 280, margin: 2 }) }, 201);
+    const qr = await QRCode.toDataURL(link, { width: 280, margin: 2 });
+    requireActiveCluster(cluster.id);
+    return json(res, { link, localLink, expires, qr }, 201);
   }
   if (action === "clear-invites" && req.method === "POST") {
     await body(req);
+    requireActiveCluster(cluster.id);
     return json(res, { revoked: store.clearInvites(cluster.id) });
   }
   if (action === "run" && req.method === "POST") {
     if (Object.keys(await body(req)).length) throw failure(400, "This endpoint runs only the built-in reference task.");
+    requireActiveCluster(cluster.id);
     return json(res, await runReference(cluster.id));
   }
   if (action === "revoke" && req.method === "POST") {
     const { worker } = await body(req);
+    requireActiveCluster(cluster.id);
     if (typeof worker !== "string" || !store.revoke(cluster.id, worker)) throw failure(404, "Worker not found in this cluster.");
     const session = sessions.get(worker);
     if (session) { session.sharing = false; session.socket?.terminate(); }
@@ -445,6 +476,28 @@ async function api(req, res, path, requestOrigin) {
     // The socket close handler must still see this session so it can mark in-flight work for reassignment.
     if (!session?.socket) sessions.delete(worker);
     return json(res, { revoked: true });
+  }
+  if (action === "archive" && req.method === "POST") {
+    if (Object.keys(await body(req)).length) throw failure(400, "Archiving takes no options.");
+    if (jobs.has(cluster.id) || renders.active(cluster.id)) {
+      throw failure(409, "Finish or cancel the cluster’s workload before archiving.");
+    }
+    for (const session of sessions.values()) {
+      if (session.cluster === cluster.id && session.sharing && session.socket) {
+        throw failure(409, "Ask the sharing browsers to pause or stop before archiving.");
+      }
+    }
+    if (store.archive(cluster.id)) {
+      for (const [id, session] of sessions) {
+        if (session.cluster !== cluster.id) continue;
+        session.sharing = false;
+        if (session.socket) session.socket.terminate();
+        else sessions.delete(id);
+      }
+      brokers.retire(cluster.id);
+      changed(cluster.id);
+    }
+    return json(res, { archived: true });
   }
   throw failure(404, "Live endpoint unavailable.");
 }

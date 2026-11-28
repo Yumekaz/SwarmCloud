@@ -26,6 +26,12 @@ Open the operator URL printed in the terminal, normally [the loopback workspace]
 
 Create a cluster in **Live → Network**, then create one invite per worker. For a quick check on the host, open the local invite in a separate tab, choose one slot, grant consent and start sharing. Run the reference task. The result should be **38.57884543**. The Workloads, Activity, and Performance pages then show confirmed compute and publication history. Rehearsal is a browser-only simulation.
 
+### Archive a cluster and keep its results
+
+The workstation allows eight active clusters. Finish or cancel the cluster’s workload and ask sharing devices to pause or stop. Select the cluster, open **Workspace actions → Archive cluster**, and confirm. This frees an active slot and revokes device access and outstanding invitations. Choose the cluster from the **Archived** group to view its preserved history and download completed results. An archived cluster is read-only.
+
+Workload history retains the latest 12 runs per cluster. Once it is full, starting another workload removes the oldest run and its stored result. In **Workloads**, select a completed run and choose **Export run (.zip)** for its PNG or simulation JSON along with its timing and assignment data. Use these archives for records you want to retain.
+
 ## Invite LAN workers
 
 1. Stop the loopback server. Connect the operator and guests to the same trusted network. Start PowerShell with .\swarmcloud.ps1 lan or use sh ./swarmcloud.sh lan on Linux. If more than one private IPv4 address is available, use lan --list and supply the address of the interface shared with your guests.
@@ -59,6 +65,10 @@ SWARMCLOUD_DATA_DIR="$PWD/restored-data" sh ./swarmcloud.sh start
 ~~~
 
 Stop the original gateway before starting a restored one on the same port. Restore always creates a new directory, verifies SQLite and invalidates old sessions and invites. It preserves cluster and workload data. The restored gateway creates a new operator key and guests need fresh invitations. The source data and original snapshot remain available. TLS trust material, browser-local SwarmCraft edits, and private benchmark scratch files are outside the SQLite backup. The release includes the sanitized benchmark archive separately.
+
+### Confirm a handover on a second computer
+
+Start with the release ZIP and its checksum. Follow the install and start commands above with a fresh data directory. Run the reference task in two tabs, then complete a small Mandelbrot render and export its run ZIP. Confirm the ZIP contains `image.png` and `timings.json`. Pause the worker and archive the cluster. Create a backup, restore it to a new folder, and confirm that the archived result is still downloadable after signing in with the restored installation’s new operator key. Record the release commit, OS, browser, result, and any step that needed help. This workflow uses one physical computer and loopback. Use the LAN procedure separately when another device is available.
 
 ## Troubleshoot and maintain
 

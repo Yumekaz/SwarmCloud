@@ -11,7 +11,7 @@ export function makeStore(directory) {
   const db = new DatabaseSync(resolve(directory, "clusters.sqlite"));
   db.exec("PRAGMA journal_mode = WAL; PRAGMA synchronous = FULL; PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 2500;");
   db.exec([
-    "CREATE TABLE IF NOT EXISTS clusters (id TEXT PRIMARY KEY, name TEXT NOT NULL, created INTEGER NOT NULL);",
+    "CREATE TABLE IF NOT EXISTS clusters (id TEXT PRIMARY KEY, name TEXT NOT NULL, created INTEGER NOT NULL, archived_at INTEGER);",
     "CREATE TABLE IF NOT EXISTS invites (hash TEXT PRIMARY KEY, cluster TEXT NOT NULL REFERENCES clusters(id), expires INTEGER NOT NULL);",
     "CREATE TABLE IF NOT EXISTS owners (hash TEXT PRIMARY KEY, expires INTEGER NOT NULL);",
     "CREATE TABLE IF NOT EXISTS devices (id TEXT PRIMARY KEY, cluster TEXT NOT NULL REFERENCES clusters(id), hash TEXT UNIQUE NOT NULL, name TEXT NOT NULL, expires INTEGER NOT NULL, revoked INTEGER NOT NULL DEFAULT 0, capability TEXT);",
@@ -19,6 +19,9 @@ export function makeStore(directory) {
     "CREATE INDEX IF NOT EXISTS events_cluster ON events(cluster, id DESC);",
     "CREATE TABLE IF NOT EXISTS worker_health(device TEXT PRIMARY KEY REFERENCES devices(id), accepted INTEGER NOT NULL DEFAULT 0, invalid INTEGER NOT NULL DEFAULT 0, strikes INTEGER NOT NULL DEFAULT 0, blocked_until INTEGER NOT NULL DEFAULT 0);",
   ].join("\n"));
+  if (!db.prepare("PRAGMA table_info(clusters)").all().some(({ name }) => name === "archived_at")) {
+    db.exec("ALTER TABLE clusters ADD COLUMN archived_at INTEGER");
+  }
 
   const insertEvent = db.prepare("INSERT INTO events(cluster, at, data) VALUES (?,?,?)");
   const pruneEvents = db.prepare("DELETE FROM events WHERE cluster=? AND id <= (SELECT id FROM events WHERE cluster=? ORDER BY id DESC LIMIT 1 OFFSET 600)");
@@ -55,12 +58,29 @@ export function makeStore(directory) {
     revokeOwner(value) {
       if (value) db.prepare("DELETE FROM owners WHERE hash=?").run(hash(value));
     },
-    clusters: () => db.prepare("SELECT * FROM clusters ORDER BY created DESC").all(),
-    cluster: (id) => db.prepare("SELECT * FROM clusters WHERE id=?").get(id),
+    clusters: () => db.prepare("SELECT id, name, created, archived_at AS archivedAt FROM clusters WHERE archived_at IS NULL ORDER BY created DESC").all(),
+    archivedClusters: () => db.prepare("SELECT id, name, created, archived_at AS archivedAt FROM clusters WHERE archived_at IS NOT NULL ORDER BY archived_at DESC").all(),
+    cluster: (id) => db.prepare("SELECT id, name, created, archived_at AS archivedAt FROM clusters WHERE id=?").get(id),
     create(name) {
       const id = randomUUID();
-      db.prepare("INSERT INTO clusters VALUES (?,?,?)").run(id, name, Date.now());
+      db.prepare("INSERT INTO clusters (id, name, created) VALUES (?,?,?)").run(id, name, Date.now());
       return id;
+    },
+    archive(cluster) {
+      db.exec("BEGIN IMMEDIATE");
+      try {
+        const changed = db.prepare("UPDATE clusters SET archived_at=? WHERE id=? AND archived_at IS NULL").run(Date.now(), cluster).changes;
+        if (changed) {
+          db.prepare("DELETE FROM invites WHERE cluster=?").run(cluster);
+          db.prepare("UPDATE devices SET revoked=1 WHERE cluster=? AND revoked=0").run(cluster);
+          appendEvent(cluster, { kind: "archive", text: "Cluster archived. Invitations and device access revoked." });
+        }
+        db.exec("COMMIT");
+        return changed > 0;
+      } catch (error) {
+        db.exec("ROLLBACK");
+        throw error;
+      }
     },
     invite(cluster) {
       const value = token();

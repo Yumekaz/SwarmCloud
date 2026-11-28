@@ -40,6 +40,13 @@ async function post(origin, path, payload, cookie) {
   const copied = join(fixture, "restored");
   const backup = join(fixture, "backup.sqlite");
   const origin = "http://127.0.0.1:3025";
+  const oldCluster = "33333333-3333-4333-8333-333333333333";
+  await mkdir(data);
+  const oldDatabase = new DatabaseSync(join(data, "clusters.sqlite"));
+  try {
+    oldDatabase.exec("CREATE TABLE clusters (id TEXT PRIMARY KEY, name TEXT NOT NULL, created INTEGER NOT NULL)");
+    oldDatabase.prepare("INSERT INTO clusters VALUES (?, ?, ?)").run(oldCluster, "Pre-upgrade cluster", Date.now());
+  } finally { oldDatabase.close(); }
   const child = boot(data, origin);
   await ready(child);
   const key = (await readFile(join(data, "operator-key.txt"), "utf8")).trim();
@@ -50,6 +57,7 @@ async function post(origin, path, payload, cookie) {
   assert.equal(cluster.status, 201);
   const { id } = await cluster.json();
   assert.equal((await post(origin, "/clusters/" + id + "/invite", {}, cookie)).status, 201);
+  assert.equal((await post(origin, "/clusters/" + oldCluster + "/archive", {}, cookie)).status, 200);
   const duplicate = boot(data, "http://127.0.0.1:3026");
   await assert.rejects(ready(duplicate), /exited before listening/);
   assert.match(duplicate.diagnostics, /data directory is already in use/i);
@@ -63,6 +71,9 @@ async function post(origin, path, payload, cookie) {
   const restored = new DatabaseSync(join(copied, "clusters.sqlite"), { readOnly: true });
   try {
     assert.equal(restored.prepare("SELECT name FROM clusters WHERE id=?").get(id).name, "Release recovery fixture");
+    const migrated = restored.prepare("SELECT name, archived_at FROM clusters WHERE id=?").get(oldCluster);
+    assert.equal(migrated.name, "Pre-upgrade cluster");
+    assert(Number.isSafeInteger(migrated.archived_at));
     assert.equal(restored.prepare("SELECT count(*) AS n FROM owners").get().n, 0);
     assert.equal(restored.prepare("SELECT count(*) AS n FROM invites").get().n, 0);
   } finally { restored.close(); }
@@ -75,6 +86,6 @@ async function post(origin, path, payload, cookie) {
   assert.notEqual((await readFile(join(copied, "operator-key.txt"), "utf8")).trim(), key);
   assert.equal((await fetch(origin + "/api/live/clusters", { headers: { cookie } })).status, 401);
   assert.equal(await stop(restoredServer), 0);
-  console.log("Release acceptance passed: writer lock, online backup, safe restore, credential invalidation and clean shutdown/restart.");
+  console.log("Release acceptance passed: existing database upgrade, archive persistence, writer lock, online backup, safe restore, credential invalidation and clean shutdown/restart.");
 })().catch((error) => { console.error(error); process.exitCode = 1; })
   .finally(() => Promise.all([...active].map(stop)));

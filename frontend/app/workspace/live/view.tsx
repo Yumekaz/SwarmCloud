@@ -15,12 +15,13 @@ import { DevicePanel, WorkerDetails } from "./device-panel";
 import { rayScenes } from "../../../../shared/ray-scene.mjs";
 import { scenes } from "../../../../shared/mandelbrot.mjs";
 
-type ClusterList = { clusters: LiveCluster[]; phoneReachable: boolean };
+type ClusterList = { clusters: LiveCluster[]; archivedClusters: LiveCluster[]; phoneReachable: boolean };
 type Invitation = { link: string; localLink?: string | null; expires: number; qr: string };
 
 export function LiveWorkspace() {
   const [access, setAccess] = useState<"loading" | "locked" | "ready" | "offline">("loading");
   const [clusters, setClusters] = useState<LiveCluster[]>([]);
+  const [archivedClusters, setArchivedClusters] = useState<LiveCluster[]>([]);
   const [current, setCurrent] = useState("");
   const [snapshot, setSnapshot] = useState<LiveSnapshot | null>(null);
   const [selected, setSelected] = useState("host");
@@ -33,6 +34,7 @@ export function LiveWorkspace() {
   const [error, setError] = useState("");
   const [pending, setPending] = useState(false);
   const [creating, setCreating] = useState(false);
+  const [archiving, setArchiving] = useState<LiveCluster | null>(null);
   const [revoke, setRevoke] = useState<LiveWorker | null>(null);
   const [allNodes, setAllNodes] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -45,11 +47,13 @@ export function LiveWorkspace() {
       const list = await liveApi<ClusterList>("/clusters");
       setAccess("ready");
       setClusters(list.clusters);
+      setArchivedClusters(list.archivedClusters);
       setPhoneReachable(list.phoneReachable);
       const remembered = sessionStorage.getItem("swarmcloud-live-cluster");
       setCurrent((id) => {
         const target = preferred || id || remembered;
-        return list.clusters.some((cluster) => cluster.id === target) ? target! : list.clusters[0]?.id ?? "";
+        return [...list.clusters, ...list.archivedClusters].some((cluster) => cluster.id === target)
+          ? target! : list.clusters[0]?.id ?? "";
       });
     } catch (issue) {
       setAccess(issue instanceof LiveError && issue.status === 401 ? "locked" : "offline");
@@ -61,11 +65,17 @@ export function LiveWorkspace() {
     if (!current || access !== "ready") return;
     sessionStorage.setItem("swarmcloud-live-cluster", current);
     setStream("connecting");
+    let archiveObserved = false;
     const source = new EventSource("/api/live/clusters/" + current + "/events");
     source.onmessage = ({ data }) => {
       const next = JSON.parse(data) as LiveSnapshot;
       setSnapshot(next);
       setStream("connected");
+      if (next.cluster.archivedAt != null && !archiveObserved) {
+        archiveObserved = true;
+        setInvite(null);
+        void load(current);
+      }
     };
     source.onerror = () => setStream("interrupted");
     return () => source.close();
@@ -100,6 +110,7 @@ export function LiveWorkspace() {
   }
 
   const live = snapshot?.cluster.id === current ? snapshot : null;
+  const archived = live?.cluster.archivedAt != null || archivedClusters.some(({ id }) => id === current);
   const member = live?.workers.find(({ id }) => id === selected);
   const ready = live?.workers.filter(({ slots }) => slots > 0) ?? [];
   const free = ready.reduce((count, worker) => count + worker.slots - worker.busy, 0);
@@ -159,8 +170,11 @@ export function LiveWorkspace() {
     <header className="workspace-heading">
       <div><h1 data-workspace-title tabIndex={-1}>{title}</h1><p>{description}</p></div>
       {access === "ready" && <div className="workspace-actions">
-        {live && (view === "" || view === "/devices") && <button ref={inviteTrigger} className="workspace-button workspace-button--primary" type="button" disabled={pending} onClick={createInvite}><WorkspaceIcon name="plus" size={16} />Create invite</button>}
-        <ActionMenu label="Workspace actions"><ActionItem className="console-menu-item" onSelect={() => { setError(""); setCreating(true); }}><WorkspaceIcon name="plus" size={16} />New cluster</ActionItem>
+        {live && !archived && (view === "" || view === "/devices") && <button ref={inviteTrigger} className="workspace-button workspace-button--primary" type="button" disabled={pending} onClick={createInvite}><WorkspaceIcon name="plus" size={16} />Create invite</button>}
+        <ActionMenu label="Workspace actions"><ActionItem className="console-menu-item" disabled={pending} onSelect={() => { setError(""); setCreating(true); }}><WorkspaceIcon name="plus" size={16} />New cluster</ActionItem>
+        {live && !archived && <ActionItem className="console-menu-item" disabled={pending} onSelect={() => { setError(""); setArchiving(live.cluster); }}>
+          <WorkspaceIcon name="archive" size={16} />Archive cluster
+        </ActionItem>}
         <ActionItem className="console-menu-item" disabled={pending} onSelect={() => void perform(async () => {
         await liveApi("/owner/signout", {});
         setAccess("locked");
@@ -186,14 +200,18 @@ export function LiveWorkspace() {
     </section>}
     {access === "ready" && <>
       <section className="console-cluster-bar" aria-label="Cluster management">
-        <label className="console-cluster-select"><WorkspaceIcon name="network" size={16} /><span>Active cluster</span>
+        <label className="console-cluster-select"><WorkspaceIcon name="network" size={16} /><span>{archived ? "Cluster" : "Active cluster"}</span>
           <select value={current} onChange={(event) => { setCurrent(event.target.value); setSelected("host"); setRenderId(""); setAllNodes(false); setInvite(null); setError(""); }}>
             {!clusters.length && <option value="">Create a cluster to begin</option>}
-            {clusters.map(({ id, name: clusterName }) => <option value={id} key={id}>{clusterName}</option>)}
+            <optgroup label="Active">{clusters.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}</optgroup>
+            {archivedClusters.length > 0 && <optgroup label="Archived">
+              {archivedClusters.map(({ id, name }) => <option value={id} key={id}>{name}</option>)}
+            </optgroup>}
           </select>
         </label>
-        <div className="console-connection" role="status" data-state={current ? stream : "connecting"}><i />{!current ? "No active cluster" : stream === "connected" ? "Connected" : stream === "interrupted" ? "Reconnecting…" : "Connecting…"}</div>
+        <div className="console-connection" role="status" data-state={current && !archived ? stream : "connecting"}><i />{archived ? "Archived" : !current ? "No active cluster" : stream === "connected" ? "Connected" : stream === "interrupted" ? "Reconnecting…" : "Connecting…"}</div>
       </section>
+      {archived && <p className="workspace-inline-note">This cluster is read-only. Its workload history and downloads are still available.</p>}
       {!current && <section className="workspace-surface live-card console-state"><h2>Create your first cluster</h2><p>Invite browsers to share CPU or GPU capacity.</p><button className="workspace-button workspace-button--primary" onClick={() => setCreating(true)}>New cluster</button></section>}
       {current && !live && <p role="status" className="workspace-inline-note">{stream === "interrupted" ? "Waiting for the gateway to reconnect." : "Loading cluster state…"}</p>}
       {live && stream === "interrupted" && <p className="live-error" role="status">Connection interrupted. Displaying the last received cluster state.</p>}
@@ -211,7 +229,7 @@ export function LiveWorkspace() {
         <div><dt>Available slots</dt><dd>{live ? free : "—"}</dd></div>
         <div><dt>Wasimoff broker</dt><dd className="workspace-stat-state">{live?.broker === "running" ? "Running" : live ? "Standby" : "—"}</dd></div>
       </dl>}
-      {live && view === "/workloads" && <LiveWorkloads endpoint={endpoint} jobs={live.renders} selected={render} select={setRenderId}
+      {live && view === "/workloads" && <LiveWorkloads endpoint={endpoint} jobs={live.renders} selected={render} select={setRenderId} archived={archived}
         currentRender={live.currentRender}
         running={live.running} pending={pending} connected={stream === "connected"} free={free} perform={perform} referenceResult={result} />}
       {live && view === "/performance" && <div className="console-performance">
@@ -230,11 +248,11 @@ export function LiveWorkspace() {
               run={1} paused={stream !== "connected"} events={traffic} handoff={handoff} coordinator="Wasimoff broker" empty="Share compute on an invited browser to see it here." />
             {live.renders[0] && <JobTraffic job={live.renders[0]} events={live.events} streaming={stream === "connected"} />}
             <RenderRecovery job={live.renders[0]} />
-            <div className="live-map-foot">
+            {!archived && <div className="live-map-foot">
               <Link className="workspace-button" href="/workspace/live/devices"><WorkspaceIcon name="devices" size={16} />Manage devices</Link>
               <button className="workspace-button workspace-button--primary" type="button" disabled={!free || pending || live.running || stream !== "connected"}
                 onClick={() => void perform(async () => { await liveApi(endpoint + "/run", {}); })}>{live.referenceRunning ? "Running reference task…" : "Run reference task"}</button>
-            </div>
+            </div>}
           </section>
           <aside className="network-inspector" aria-label="Live node details">
             <div className="deck-bar"><h2>Node details</h2></div>
@@ -280,6 +298,21 @@ export function LiveWorkspace() {
         <button className="workspace-button console-danger" disabled={pending} onClick={() => void perform(async () => { await liveApi(endpoint + "/revoke", { worker: revoke.id }); setRevoke(null); })}>Revoke access</button></div>
       {error && <p className="live-error" role="alert">{error}</p>}
     </WorkspaceDialog>}
-    {error && !creating && !invite && !revoke && <p className="live-error" role="alert">{error}</p>}
+    {archiving && <WorkspaceDialog title="Archive cluster?"
+      description={`Archive ${archiving.name} to free an active cluster slot. Its workload history stays available. Device access and unused invitations will be revoked.`}
+      onClose={() => setArchiving(null)}>
+      <div className="live-actions">
+        <button autoFocus className="workspace-button" disabled={pending} onClick={() => setArchiving(null)}>Cancel</button>
+        <button className="workspace-button console-danger" disabled={pending} onClick={() => void perform(async () => {
+          await liveApi("/clusters/" + archiving.id + "/archive", {});
+          setArchiving(null);
+          setInvite(null);
+          setSelected("host");
+          await load(archiving.id);
+        })}>Archive cluster</button>
+      </div>
+      {error && <p className="live-error" role="alert">{error}</p>}
+    </WorkspaceDialog>}
+    {error && !creating && !invite && !revoke && !archiving && <p className="live-error" role="alert">{error}</p>}
   </>;
 }

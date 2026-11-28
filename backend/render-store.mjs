@@ -1,3 +1,5 @@
+import { workloadHistoryLimit } from "../shared/cluster-policy.mjs";
+
 export function renderStore(db, appendEvent, acceptedBy = () => {}) {
   db.exec([
     "CREATE TABLE IF NOT EXISTS render_jobs (id TEXT PRIMARY KEY, cluster TEXT NOT NULL REFERENCES clusters(id), created INTEGER NOT NULL, summary TEXT NOT NULL, detail TEXT NOT NULL);",
@@ -7,7 +9,7 @@ export function renderStore(db, appendEvent, acceptedBy = () => {}) {
   ].join("\n"));
 
   const update = db.prepare("UPDATE render_jobs SET summary=?, detail=? WHERE id=? AND cluster=? AND COALESCE(json_extract(summary,'$.revision'),0)=?");
-  const summaries = db.prepare("SELECT summary FROM render_jobs WHERE cluster=? AND json_extract(summary,'$.kind') IS NOT 'voxel-chunk' ORDER BY created DESC, rowid DESC LIMIT 12");
+  const summaries = db.prepare("SELECT summary FROM render_jobs WHERE cluster=? AND json_extract(summary,'$.kind') IS NOT 'voxel-chunk' ORDER BY created DESC, rowid DESC LIMIT ?");
   const terrain = db.prepare("SELECT detail FROM render_jobs WHERE cluster=? AND json_extract(summary,'$.kind') IS 'voxel-chunk' ORDER BY created DESC, rowid DESC LIMIT 1");
   const detail = db.prepare("SELECT detail FROM render_jobs WHERE id=? AND cluster=?");
   const recent = db.prepare("SELECT detail FROM render_jobs WHERE cluster=? AND json_extract(summary,'$.kind') IS NOT 'voxel-chunk' ORDER BY created DESC, rowid DESC LIMIT 8");
@@ -74,8 +76,9 @@ export function renderStore(db, appendEvent, acceptedBy = () => {}) {
       const { tiles, ...summary } = job;
       transaction(() => {
         db.prepare("INSERT INTO render_jobs VALUES (?,?,?,?,?)").run(job.id, job.cluster, job.created, JSON.stringify(summary), JSON.stringify(job));
-        db.prepare("DELETE FROM render_jobs WHERE cluster=? AND (json_extract(summary,'$.kind') IS 'voxel-chunk')=? AND id NOT IN (SELECT id FROM render_jobs WHERE cluster=? AND (json_extract(summary,'$.kind') IS 'voxel-chunk')=? ORDER BY created DESC, rowid DESC LIMIT 12)")
-          .run(job.cluster, Number(job.kind === "voxel-chunk"), job.cluster, Number(job.kind === "voxel-chunk"));
+        const terrainKind = Number(job.kind === "voxel-chunk");
+        db.prepare("DELETE FROM render_jobs WHERE cluster=? AND (json_extract(summary,'$.kind') IS 'voxel-chunk')=? AND id NOT IN (SELECT id FROM render_jobs WHERE cluster=? AND (json_extract(summary,'$.kind') IS 'voxel-chunk')=? ORDER BY created DESC, rowid DESC LIMIT ?)")
+          .run(job.cluster, terrainKind, job.cluster, terrainKind, workloadHistoryLimit);
         if (event) appendEvent(job.cluster, { ...event, revision: 1 });
       });
     },
@@ -83,7 +86,7 @@ export function renderStore(db, appendEvent, acceptedBy = () => {}) {
     reserve(job, number, token, worker, expires) { assign.run(job, number, token, worker, expires); },
     invalidate(job, number, token) { if (token) revokeLease.run(job, number, token); },
     waiting() { return unfinished.all().map(({ detail }) => decode(detail)).filter(({ status }) => status === "waiting"); },
-    list(cluster) { return summaries.all(cluster).map(({ summary }) => decode(summary)); },
+    list(cluster) { return summaries.all(cluster, workloadHistoryLimit).map(({ summary }) => decode(summary)); },
     latestTerrain(cluster) {
       const row = terrain.get(cluster);
       return row ? decode(row.detail) : null;

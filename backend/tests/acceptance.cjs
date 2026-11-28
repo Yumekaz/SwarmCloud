@@ -216,6 +216,7 @@ function API(context, endpoint, input) {
   assert.equal(otherRun.worker, isolated.workers[0].id);
   assert.notEqual(firstRun.worker, otherRun.worker);
   assert.equal((await request(operatorContext, otherEndpoint + "/revoke", { worker: firstRun.worker })).status(), 404);
+  assert.equal((await request(operatorContext, otherEndpoint + "/archive", {})).status(), 409);
   evidence.isolatedResults = [firstRun, otherRun];
   const oldDevice = (await otherContext.cookies()).find(({ name }) => name === "sc_device");
   await API(operatorContext, otherEndpoint + "/revoke", { worker: otherRun.worker });
@@ -281,6 +282,40 @@ function API(context, endpoint, input) {
   assert.equal(persisted.events.find(({ kind }) => kind === "return").worker, registered.workers[0].id);
   assert.equal((await request(operatorContext, "/clusters/" + another.id)).status(), 200);
   evidence.checks.push("Cluster scope, expiration, and cluster/device/history persistence across gateway restart");
+
+  const lateInvite = await API(operatorContext, cluster + "/invite", {});
+  const lateCode = new URLSearchParams(new URL(lateInvite.link).hash.slice(1)).get("invite");
+  for (let i = 0; i < 6; i++) await API(operatorContext, "/clusters", { name: "Capacity fixture " + (i + 1) });
+  assert.equal((await request(operatorContext, "/clusters", { name: "Over capacity" })).status(), 409);
+  assert.equal((await request(workerContext, cluster + "/archive", {})).status(), 401);
+  await operator.goto(base + "/workspace/live");
+  await operator.getByRole("button", { name: "Create invite" }).waitFor();
+  await operator.getByRole("button", { name: "Workspace actions" }).click();
+  await operator.getByRole("menuitem", { name: "Archive cluster" }).click();
+  const archiveDialog = operator.getByRole("dialog", { name: "Archive cluster?" });
+  await archiveDialog.getByRole("button", { name: "Archive cluster", exact: true }).click();
+  await operator.getByText("This cluster is read-only.", { exact: false }).waitFor();
+  assert.equal(await operator.getByRole("button", { name: "Create invite" }).count(), 0);
+  const archived = await API(operatorContext, cluster);
+  assert(Number.isSafeInteger(archived.cluster.archivedAt));
+  assert.equal(archived.workers.length, 0);
+  assert.equal(archived.broker, "standby");
+  assert(archived.events.some(({ kind }) => kind === "return"));
+  assert.equal((await request(workerContext, "/device")).status(), 401);
+  assert.equal((await request(workerContext, "/join", { name: "Archived invite", invite: lateCode })).status(), 410);
+  for (const route of ["/invite", "/run", "/renders"]) {
+    assert.equal((await request(operatorContext, cluster + route, {})).status(), 409);
+  }
+  assert.deepEqual(await API(operatorContext, cluster + "/archive", {}), { archived: true });
+  await API(operatorContext, "/clusters", { name: "Reclaimed slot" });
+  const lists = await API(operatorContext, "/clusters");
+  assert.equal(lists.clusters.length, 8);
+  assert.deepEqual(lists.archivedClusters.map(({ id }) => id), [clusterId]);
+  await stop();
+  await launch();
+  assert.equal((await API(operatorContext, cluster)).cluster.archivedAt, archived.cluster.archivedAt);
+  evidence.checks.push("Browser archiving reclaims capacity, preserves history, revokes credentials, and persists across restart; sharing blocks archive");
+
   const ownerCookie = (await operatorContext.cookies()).find(({ name }) => name === "sc_owner");
   assert(ownerCookie.httpOnly && ownerCookie.sameSite === "Strict");
   await API(operatorContext, "/owner/signout", {});

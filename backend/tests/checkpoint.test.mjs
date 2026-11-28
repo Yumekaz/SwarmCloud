@@ -21,6 +21,31 @@ import { calibrateService, serviceSample } from "../strategy-calibration.mjs";
 import { gpuBenchmarkProfile, gpuCost, gpuTracePrefix, readGPUTiming } from "../../shared/gpu-policy.mjs";
 import { acceptsRay, defaultRay, rayInput, rayParameters } from "../../shared/ray-scene.mjs";
 import { acceptsVoxel, partitionVoxel, voxelInput, voxelParameters, voxelWindow } from "../../shared/voxel-world.mjs";
+import { workloadHistoryLimit } from "../../shared/cluster-policy.mjs";
+
+test("workload history prunes only the oldest run and keeps separate terrain and cluster budgets", () => {
+  const db = new DatabaseSync(":memory:");
+  try {
+    db.exec("PRAGMA foreign_keys=ON; CREATE TABLE clusters (id TEXT PRIMARY KEY); INSERT INTO clusters VALUES ('a'), ('b');");
+    const store = renderStore(db, () => {});
+    const add = (cluster, id, kind, created) => {
+      const job = { id, cluster, kind, created, completed: 1, status: "completed", tiles: [] };
+      store.create(job);
+      assert(store.save(job, { number: 1, counts: Uint8Array.of(1, 0) }));
+    };
+    for (let index = 1; index <= workloadHistoryLimit; index++) add("a", "run-" + index, "mandelbrot", index);
+    add("a", "terrain", "voxel-chunk", 20);
+    add("b", "other-cluster", "mandelbrot", 20);
+    assert.equal(store.all("run-1").length, 1);
+    add("a", "next", "ray-trace", 21);
+    assert.equal(store.list("a").length, workloadHistoryLimit);
+    assert.equal(store.get("a", "run-1"), null);
+    assert.equal(store.all("run-1").length, 0);
+    assert.equal(store.all("run-2").length, 1);
+    assert.equal(store.latestTerrain("a").id, "terrain");
+    assert.equal(store.get("b", "other-cluster").id, "other-cluster");
+  } finally { db.close(); }
+});
 
 const payload = (name, fields = {}) => ({ "@type": "wasimoff/" + name, ...fields });
 const response = (sequence, name) => decodeEnvelope(JSON.stringify({

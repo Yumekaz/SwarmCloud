@@ -10,5 +10,6 @@ The repository license covers first-party SwarmCloud code. Preserve the followin
 | NOA and Babylon.js | The viewport uses NOA under MIT and Babylon.js under Apache 2.0. Both pinned packages have checked-in license copies served by the app. [NOA](../frontend/public/noa-engine-license.txt) · [Babylon.js](../frontend/public/babylon-js-license.txt) |
 | D3, Radix, Next.js, React and other npm packages | Package and transitive versions come from the lockfile. Preserve each shipped dependency's applicable terms. D3's notices are already served by the app. [Package lock](../package-lock.json) · [D3 notices](../frontend/public/third-party-notices.txt) |
 | Fontsource fonts | Bodoni Moda, Cormorant Garamond and DM Sans use the SIL Open Font License. The browser serves their bundled WOFF2 files and [font notices](../frontend/public/font-licenses.txt). |
+| fflate | The gateway uses this MIT-licensed package to export completed workloads as ZIP files. npm installs the pinned dependency and its license from the lockfile. [Source](https://github.com/101arrowz/fflate) |
 
 For a release bundle, inventory the assets actually shipped, including generated provider dependencies and native broker dependencies. Keep their applicable notices with the bundle. The first-party MIT license leaves the underlying upstream terms in force.

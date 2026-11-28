@@ -10,6 +10,7 @@ import { QueueRiskFields, QueueRiskResult } from "./queue-risk";
 import { ExecutionPlan } from "./execution-plan";
 import { RayFields } from "./ray-fields";
 import { defaultRay, rayEdges, rayParameters, rayScenes } from "../../../../shared/ray-scene.mjs";
+import { workloadHistoryLimit } from "../../../../shared/cluster-policy.mjs";
 
 const names: Record<RenderStatus, string> = {
   queued: "Queued", running: "Rendering", waiting: "Waiting to resume", cancelling: "Cancelling", completed: "Completed", cancelled: "Cancelled", failed: "Failed",
@@ -115,9 +116,10 @@ type WorkloadProps = {
   free: number;
   perform: (fn: () => Promise<void>) => Promise<void>;
   referenceResult?: LiveEvent;
+  archived: boolean;
 };
 
-export function LiveWorkloads({ endpoint, jobs, selected, currentRender, select, running, pending, connected, free, perform, referenceResult }: WorkloadProps) {
+export function LiveWorkloads({ endpoint, jobs, selected, currentRender, select, running, pending, connected, free, perform, referenceResult, archived }: WorkloadProps) {
   const [method, setMethod] = useState("mandelbrot");
   useEffect(() => {
     const target = new URLSearchParams(location.search).get("workload");
@@ -174,14 +176,18 @@ export function LiveWorkloads({ endpoint, jobs, selected, currentRender, select,
 
   const picture = selected && selected.kind !== "queue-risk";
   const rendering = picture && ["running", "queued", "waiting"].includes(selected.status);
-  const resultAction = selected?.status === "completed" ? <a className="workspace-button" href={"/api/live" + jobEndpoint + (queueRisk ? "/simulation.json" : "/image.png")}>
-    {queueRisk ? "Download results" : "Download PNG"}</a>
+  const resultAction = selected?.status === "completed" ? <div className="render-export-actions">
+    <a className="workspace-button" href={"/api/live" + jobEndpoint + (queueRisk ? "/simulation.json" : "/image.png")}>
+      {queueRisk ? "Download results" : "Download PNG"}</a>
+    <a className="workspace-button" href={"/api/live" + jobEndpoint + "/export.zip"}>
+      <WorkspaceIcon name="download" size={15} />Export run (.zip)</a>
+  </div>
     : selected && ["queued", "running", "waiting", "cancelling"].includes(selected.status) ? <button className="workspace-button" type="button"
       disabled={pending || selected.status === "cancelling"} onClick={() => void perform(async () => { await liveApi(jobEndpoint + "/cancel", {}); })}>
       {selected.status === "cancelling" ? "Cancelling…" : queueRisk ? "Cancel simulation" : "Cancel render"}</button> : null;
   return <div className="render-composer" data-focus={focused && picture || undefined} data-rendering={rendering || undefined}>
     <div className="console-workload-setup" hidden={focused && picture || undefined}>
-    <section className="workspace-surface" aria-labelledby="configure-workload">
+    {!archived && <section className="workspace-surface" aria-labelledby="configure-workload">
       <div className="deck-bar"><h2 id="configure-workload"><WorkspaceIcon name="sliders" size={17} /> Configure workload</h2><span className="live-tag">Live</span></div>
       <form className="render-form" onSubmit={run}>
         <label className="workspace-field">Workload<select value={method} onChange={(event) => setMethod(event.target.value)}>
@@ -219,6 +225,9 @@ export function LiveWorkloads({ endpoint, jobs, selected, currentRender, select,
             <option value="auto">Use WebGPU when measured faster</option>
             <option value="prefer-gpu">Prefer WebGPU · benchmark</option>
           </select></label>}
+        {method !== "reference" && jobs.length >= workloadHistoryLimit && <p className="render-history-limit">
+          History is full. Starting a workload removes the oldest result and its timings. Export any run you want to keep.
+        </p>}
         <div className="render-form__footer">
           <span>{running ? "One workload at a time per cluster."
             : fixed && free <= 0 ? "Start sharing on an admitted browser to submit."
@@ -236,10 +245,14 @@ export function LiveWorkloads({ endpoint, jobs, selected, currentRender, select,
         <strong>Verified distance {referenceResult.distance?.toFixed(8)}</strong>
         <small>{referenceResult.totalMs} ms end to end</small>
       </div>}
-    </section>
+    </section>}
 
-    <details className="workspace-surface console-history">
-      <summary className="deck-bar" id="render-history"><strong>Workload history</strong><span>{jobs.length} jobs <WorkspaceIcon name="chevron" size={12} /></span></summary>
+    <details className="workspace-surface console-history" open={archived || undefined}>
+      <summary className="deck-bar" id="render-history"><strong>Workload history</strong><span>{jobs.length} / {workloadHistoryLimit} runs <WorkspaceIcon name="chevron" size={12} /></span></summary>
+      <p className="render-history-note">
+        {archived ? "Retained runs from this cluster can still be downloaded."
+          : `The latest ${workloadHistoryLimit} workloads are kept. Export a completed run to save its result and timings together.`}
+      </p>
       {jobs.length ? <ul className="render-history">{jobs.map((job) => <li key={job.id}>
         <button type="button" aria-pressed={job.id === id} onClick={() => select(job.id)}>
           <span><strong>{job.kind === "queue-risk" ? "Queue risk · seed " + job.parameters.seed
@@ -278,7 +291,7 @@ export function LiveWorkloads({ endpoint, jobs, selected, currentRender, select,
         {selected.status === "waiting" && <p role="status" className="workspace-inline-note">Committed results are saved. This workload resumes when an eligible worker shares again.</p>}
         <RenderRecovery job={selected} />
         <ExecutionPlan job={selected} />
-      </> : <p className="render-empty">Submit a render to see returned tiles assemble here.</p>}
+      </> : <p className="render-empty">{archived ? "This cluster has no saved results." : "Submit a render to see returned tiles assemble here."}</p>}
     </section>
 
     <section className="workspace-surface" aria-labelledby="tile-assignments">

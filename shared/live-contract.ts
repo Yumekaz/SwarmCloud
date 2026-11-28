@@ -25,7 +25,7 @@ export type LiveWorker = {
 export type LiveEvent = {
   id: number;
   at: number;
-  kind: "queued" | "admit" | "join" | "leave" | "reconnect" | "disconnect" | "dispatch" | "return" | "retry" | "failed" | "cancelled" | "finished";
+  kind: "queued" | "admit" | "join" | "leave" | "reconnect" | "disconnect" | "dispatch" | "return" | "retry" | "failed" | "cancelled" | "finished" | "archive";
   text: string;
   worker?: string;
   tile?: number;
@@ -39,7 +39,7 @@ export type LiveEvent = {
   brokerTask?: string;
 };
 
-export type LiveCluster = { id: string; name: string; created: number };
+export type LiveCluster = { id: string; name: string; created: number; archivedAt: number | null };
 export type RenderParameters = { width: number; height: number; scene: string; iterations: number; tileSize?: number };
 export type RayParameters = typeof import("./ray-scene.mjs").defaultRay;
 export type SimulationParameters = typeof import("./queue-simulation.mjs").defaultSimulation;

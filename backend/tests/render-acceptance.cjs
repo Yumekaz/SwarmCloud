@@ -6,6 +6,7 @@ const { join, resolve } = require("node:path");
 const { setTimeout: sleep } = require("node:timers/promises");
 const { chromium } = require("playwright-core");
 const { PNG } = require("pngjs");
+const { unzipSync, strFromU8 } = require("fflate");
 
 const frontend = resolve(__dirname, "../../frontend");
 const base = "http://127.0.0.1:3014";
@@ -230,9 +231,21 @@ function oracle(x, y, p) {
   const download = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download PNG" }).click();
   await (await download).saveAs(join(output, "mandelbrot-400x256.png"));
-  const png = PNG.sync.read(await readFile(join(output, "mandelbrot-400x256.png")));
+  const pngBytes = await readFile(join(output, "mandelbrot-400x256.png"));
+  const png = PNG.sync.read(pngBytes);
   assert.equal(png.width, parameters.width);
   assert.equal(png.height, parameters.height);
+  const exportDownload = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Export run (.zip)", exact: true }).click();
+  const archivedExportPath = join(output, "mandelbrot-run.zip");
+  await (await exportDownload).saveAs(archivedExportPath);
+  const bundle = unzipSync(await readFile(archivedExportPath));
+  assert.deepEqual(Object.keys(bundle).sort(), ["image.png", "timings.json"]);
+  assert.deepEqual(Buffer.from(bundle["image.png"]), pngBytes);
+  const exportedJob = JSON.parse(strFromU8(bundle["timings.json"]));
+  assert.equal(exportedJob.id, job.id);
+  assert.equal(exportedJob.revision, job.revision);
+  assert.equal(exportedJob.tiles.length, job.total);
   const {colorTile} = await import("../../shared/mandelbrot.mjs");
   for (const tile of job.tiles) {
     const colors = Buffer.from(colorTile(rendered.get(tile.number), parameters.iterations));
@@ -374,6 +387,12 @@ function oracle(x, y, p) {
   assert.equal(simulationResult.baseline.breaches, stats.baseline);
   assert.equal(simulationResult.expanded.breaches, stats.expanded);
   assert.equal(simulationResult.prevented.breaches, stats.baseline - stats.expanded);
+  const simBundleResponse = await request(operatorContext, simulationPath + "/export.zip");
+  assert.equal(simBundleResponse.headers()["content-type"], "application/zip");
+  const simBundle = unzipSync(await simBundleResponse.body());
+  assert.deepEqual(Object.keys(simBundle).sort(), ["simulation.json", "timings.json"]);
+  assert.deepEqual(JSON.parse(strFromU8(simBundle["simulation.json"])), simulationResult);
+  assert.equal(JSON.parse(strFromU8(simBundle["timings.json"])).id, simulated.id);
   await page.getByRole("slider", { name: "Inspect checkpoint" }).press("Home");
   await page.getByText(/16 of 512 verified replications/).waitFor();
   await page.getByRole("button", { name: "Latest estimate" }).click();
@@ -384,12 +403,14 @@ function oracle(x, y, p) {
   await capture("queue-risk-mobile");
   await page.setViewportSize({ width: 1440, height: 960 });
   assert.equal((await request(alpha.context, resultPath)).status(), 401);
+  assert.equal((await request(alpha.context, simulationPath + "/export.zip")).status(), 401);
   assert.equal((await request(operatorContext, simulationPath + "/image.png")).status(), 404);
   await until(async () => (await api(cluster)).workers.every(({ slots, busy }) => slots > 0 && busy === 0), "capacity after simulation loss");
   await Promise.all([alpha.device, beta.device].map((device) => device.evaluate(() => { window.tileResponseDelay = 700; })));
   const stoppedSim = await api(cluster + "/renders", simulationParameters);
   const stoppedSimPath = cluster + "/renders/" + stoppedSim.id;
   await until(async () => (await api(stoppedSimPath)).tiles.some(({ status }) => status === "running"), "simulation cancellation target");
+  assert.equal((await request(operatorContext, cluster + "/archive", {})).status(), 409);
   await api(stoppedSimPath + "/cancel", {});
   const simulationCancelled = await until(async () => {
     const current = await api(stoppedSimPath);
@@ -398,6 +419,7 @@ function oracle(x, y, p) {
   await sleep(800);
   assert.deepEqual((await api(stoppedSimPath)).statistics, simulationCancelled.statistics);
   assert.equal((await request(operatorContext, stoppedSimPath + "/simulation.json")).status(), 409);
+  assert.equal((await request(operatorContext, stoppedSimPath + "/export.zip")).status(), 409);
   await until(async () => (await api(cluster)).workers.every(({ slots, busy }) => slots > 0 && busy === 0), "capacity after simulation cancellation");
   await Promise.all([alpha.device, beta.device].map((device) => device.evaluate(() => { window.tileResponseDelay = 0; })));
   evidence.simulation = { interimReplications: partialSimulation.statistics.n, final: stats, reassignments: simulated.reassignments };
