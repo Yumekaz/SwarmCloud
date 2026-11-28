@@ -4,7 +4,7 @@
 
 Host SwarmCloud on your computer, invite a phone or another PC by QR code, and watch the devices take on different parts of a real workload. The live workspace shows which browser ran each task, what it returned, and what happens if it disconnects.
 
-[Download v1.0.0-rc.1](https://github.com/Yumekaz/SwarmCloud/releases/tag/v1.0.0-rc.1) · [Setup and troubleshooting](docs/OPERATOR.md) · [Benchmark data](docs/benchmark-evidence/)
+[Download v1.0.0-rc.2](https://github.com/Yumekaz/SwarmCloud/releases/tag/v1.0.0-rc.2) · [Setup and troubleshooting](docs/OPERATOR.md) · [Benchmark data](docs/benchmark-evidence/)
 
 ![SwarmCloud Network workspace showing a Mandelbrot tile reassigned from Chrome A to Chrome B and verified](docs/images/swarmcloud-workspace.png)
 
@@ -14,7 +14,7 @@ Host SwarmCloud on your computer, invite a phone or another PC by QR code, and w
 
 ### Host a cluster
 
-Run from a checkout of `main` for the latest features. To use the published v1.0.0-rc.1 package, download the source ZIP and SHA-256 checksum, verify the ZIP, and extract it into a writable folder. Windows 11 x64 and Ubuntu 24.04 x64 are the reference platforms. Install Node.js 22.20 or newer with npm, Git, Go 1.24 or newer, and Corepack. LAN mode also requires OpenSSL. The first install needs internet access to fetch dependencies and build the pinned Wasimoff broker. [Operator guide](docs/OPERATOR.md)
+Download the source ZIP and SHA-256 checksum from the release page, verify the ZIP, and extract it into a writable folder. Windows 11 x64 and Ubuntu 24.04 x64 are the reference platforms. Install Node.js 22.20 or newer with npm, Git, Go 1.24 or newer, and Corepack. LAN mode also requires OpenSSL. The first install needs internet access to fetch dependencies and build the pinned Wasimoff broker. [Operator guide](docs/OPERATOR.md)
 
 **Windows PowerShell**
 
@@ -47,7 +47,7 @@ For a trusted LAN, stop the loopback instance and start LAN mode using `.\swarmc
 
 Workloads shows run progress, execution strategy and results. Network shows device capacity and assignments. Activity records events such as reassignment. Performance shows measured runs and archived benchmarks.
 
-On `main`, completed runs can be exported with timings as a ZIP. Archiving an idle cluster frees an active slot while keeping its saved results accessible. [Cluster and history guide](docs/OPERATOR.md#archive-a-cluster-and-keep-its-results)
+Export completed runs and their timings together as a ZIP. Archiving an idle cluster frees an active slot while keeping its saved results accessible. [Cluster and history guide](docs/OPERATOR.md#archive-a-cluster-and-keep-its-results)
 
 ## How a job moves through the cluster
 
